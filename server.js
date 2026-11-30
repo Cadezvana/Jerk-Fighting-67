@@ -11,11 +11,11 @@ const PORT = Number(process.env.PORT) || 3000;
 const INDEX_PATH = path.join(__dirname, 'index.html');
 
 const rooms = new Map();
-const VALID_FIGHTERS = new Set(['juno', 'rook']);
+const VALID_FIGHTERS = new Set(['akuma', 'cammy', 'juri', 'ryu', 'chunli']);
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
 function sanitizeFighter(fighter) {
-  return VALID_FIGHTERS.has(fighter) ? fighter : 'juno';
+  return VALID_FIGHTERS.has(fighter) ? fighter : 'ryu';
 }
 
 function generateRoomCode() {
@@ -36,6 +36,25 @@ function sendJson(ws, payload) {
       ws.send(JSON.stringify(payload));
     } catch {
       // Ignore send errors on closing sockets
+    }
+  }
+}
+
+function getOpenPublicRooms() {
+  const list = [];
+  for (const room of rooms.values()) {
+    if (room.visibility === 'public' && room.clients[0] && !room.clients[1]) {
+      list.push({ code: room.code, hostFighter: room.fighters[0] });
+    }
+  }
+  return list;
+}
+
+function broadcastRoomList() {
+  const payload = { type: 'room-list', rooms: getOpenPublicRooms() };
+  for (const client of wss.clients) {
+    if (!client._roomCode && client.readyState === 1) {
+      sendJson(client, payload);
     }
   }
 }
@@ -124,12 +143,19 @@ wss.on('connection', (ws) => {
     if (!msg || typeof msg.type !== 'string') return;
 
     switch (msg.type) {
+      case 'list-rooms': {
+        sendJson(ws, { type: 'room-list', rooms: getOpenPublicRooms() });
+        break;
+      }
+
       case 'create': {
         removeFromRoom(ws, false);
         const code = generateRoomCode();
         const fighter = sanitizeFighter(msg.fighter);
+        const visibility = msg.visibility === 'public' ? 'public' : 'private';
         const room = {
           code,
+          visibility,
           clients: [ws, null],
           fighters: [fighter, null],
           rematchVotes: new Set(),
@@ -138,7 +164,8 @@ wss.on('connection', (ws) => {
         rooms.set(code, room);
         ws._roomCode = code;
         ws._slot = 0;
-        sendJson(ws, { type: 'room-created', room: code });
+        sendJson(ws, { type: 'room-created', room: code, visibility });
+        if (visibility === 'public') broadcastRoomList();
         break;
       }
 
@@ -165,6 +192,7 @@ wss.on('connection', (ws) => {
         const players = [room.fighters[0], room.fighters[1]];
         sendJson(room.clients[0], { type: 'match-ready', room: code, slot: 0, players });
         sendJson(room.clients[1], { type: 'match-ready', room: code, slot: 1, players });
+        if (room.visibility === 'public') broadcastRoomList();
         break;
       }
 
