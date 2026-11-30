@@ -259,6 +259,23 @@ wss.on('connection', (ws) => {
         break;
       }
 
+      case 'chat': {
+        const room = ws._roomCode ? rooms.get(ws._roomCode) : null;
+        if (!room) return;
+        const text = String(msg.text || '').trim().slice(0, 140);
+        if (!text) return;
+        const peer = room.clients[1 - ws._slot];
+        if (peer) {
+          sendJson(peer, {
+            type: 'chat',
+            slot: ws._slot,
+            fighter: room.fighters[ws._slot],
+            text,
+          });
+        }
+        break;
+      }
+
       case 'result': {
         const room = ws._roomCode ? rooms.get(ws._roomCode) : null;
         if (!room || room.resultReported) return;

@@ -117,6 +117,30 @@
     }
     #controls-button:hover { opacity: 1; background: rgba(72,224,238,.2); border-color: var(--cyan); }
     #controls-button[hidden] { display: none; }
+    #chat-dock[hidden] { display: none !important; }
+    #chat-dock {
+      position: absolute; z-index: 9; right: 2.8%; bottom: 2.5%; width: min(320px, 44%);
+      display: flex; flex-direction: column; gap: 5px; pointer-events: none;
+    }
+    #chat-log {
+      display: flex; flex-direction: column; gap: 3px; max-height: 112px; overflow: hidden;
+      justify-content: flex-end;
+    }
+    .chat-msg {
+      padding: 4px 8px; border-radius: 6px; background: rgba(6,9,20,.72);
+      border-left: 2px solid var(--cyan); color: #eef2ff; font-size: 11px; line-height: 1.35;
+      word-break: break-word; text-shadow: 0 1px 3px rgba(0,0,0,.8);
+    }
+    .chat-msg.remote { border-left-color: var(--pink); }
+    .chat-msg b { color: var(--cyan); font-size: 9px; letter-spacing: .08em; margin-right: 5px; text-transform: uppercase; }
+    .chat-msg.remote b { color: var(--pink); }
+    #chat-input {
+      pointer-events: auto; width: 100%; height: 32px; padding: 0 10px;
+      border: 1px solid var(--cyan); border-radius: 7px; background: rgba(6,10,24,.92);
+      color: #fff; font: 600 11px inherit; outline: none; user-select: text; -webkit-user-select: text;
+      box-shadow: 0 6px 20px rgba(0,0,0,.45), 0 0 12px rgba(75,231,244,.22);
+    }
+    #chat-input[hidden] { display: none; }
     #controls-screen { background: rgba(4,5,13,.76); backdrop-filter: blur(8px); }
     .controls-card {
       width: min(760px, 90%); max-height: 86%; overflow-y: auto;
@@ -371,6 +395,10 @@
     <button id="bot-toggle-button" type="button" aria-label="Toggle training bot" title="Toggle CPU Bot (T)" hidden>BOT: OFF</button>
     <button id="pause-button" type="button" aria-label="Pause match" title="Pause" hidden>Ⅱ</button>
     <button id="controls-button" type="button" aria-label="Open control manual" title="Control Manual" hidden>CONTROLS</button>
+    <div id="chat-dock" hidden aria-label="In-game chat">
+      <div id="chat-log" aria-live="polite"></div>
+      <input id="chat-input" type="text" maxlength="140" autocomplete="off" placeholder="Type message and press Enter…" hidden aria-label="Chat message">
+    </div>
     <div id="fight-hint" hidden></div>
     <aside id="input-dock" hidden aria-label="Directional input history using numpad notation">
       <div class="input-cap"><span>DIRECTION</span><small>NUMPAD</small></div>
@@ -589,6 +617,9 @@
     const overScreen = document.getElementById('over-screen');
     const controlsScreen = document.getElementById('controls-screen');
     const controlsButton = document.getElementById('controls-button');
+    const chatDock = document.getElementById('chat-dock');
+    const chatLog = document.getElementById('chat-log');
+    const chatInput = document.getElementById('chat-input');
     const touchControls = document.getElementById('touch-controls');
     const inputDock = document.getElementById('input-dock');
     const currentInputNumber = document.getElementById('current-input-number');
@@ -944,6 +975,7 @@
       state = 'fight';
       menuScreen.hidden = true; selectScreen.hidden = true; onlineScreen.hidden = true; pauseScreen.hidden = true; overScreen.hidden = true; controlsScreen.hidden = true;
       hud.hidden = false; document.getElementById('fight-hint').hidden = true; controlsButton.hidden = false;
+      chatDock.hidden = false; chatInput.hidden = true; chatInput.value = ''; chatLog.replaceChildren();
       document.getElementById('p1-tag').textContent = mode === 'training' ? 'PLAYER ONE' : 'YOU';
       document.getElementById('p2-tag').textContent = mode === 'training' ? 'TRAINING DUMMY' : 'OPPONENT';
       document.getElementById('ring-label').textContent = mode === 'training' ? 'TRAINING' : 'ONLINE';
@@ -994,7 +1026,7 @@
       onlineSetupNode.hidden = false; onlineWaitingNode.hidden = true;
       document.getElementById('online-leave-button').hidden = true;
       hud.hidden = true; document.getElementById('fight-hint').hidden = true;
-      document.getElementById('pause-button').hidden = true; botToggleButton.hidden = true; controlsButton.hidden = true; inputDock.hidden = true;
+      document.getElementById('pause-button').hidden = true; botToggleButton.hidden = true; controlsButton.hidden = true; chatDock.hidden = true; chatInput.hidden = true; inputDock.hidden = true;
       document.getElementById('pause-title').textContent = 'Take a breath.';
       document.getElementById('pause-copy').textContent = "The crowd's still waiting.";
       document.getElementById('resume-button').hidden = false; document.getElementById('pause-rematch').hidden = false;
@@ -1020,6 +1052,45 @@
     function closeControlsManual() {
       controlsScreen.hidden = true;
     }
+    function appendChatMessage(sender, text, isRemote = false) {
+      const row = document.createElement('div');
+      row.className = 'chat-msg' + (isRemote ? ' remote' : '');
+      const name = document.createElement('b');
+      name.textContent = sender;
+      const body = document.createElement('span');
+      body.textContent = text;
+      row.appendChild(name);
+      row.appendChild(body);
+      chatLog.appendChild(row);
+      while (chatLog.children.length > 5) chatLog.removeChild(chatLog.firstChild);
+    }
+    function openChatInput() {
+      if (state !== 'fight' || !controlsScreen.hidden) return;
+      keys.clear();
+      chatInput.hidden = false;
+      chatInput.value = '';
+      chatInput.focus();
+    }
+    function closeChatInput() {
+      chatInput.blur();
+      chatInput.hidden = true;
+      chatInput.value = '';
+    }
+    chatInput.addEventListener('keydown', e => {
+      e.stopPropagation();
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const text = chatInput.value.trim().slice(0, 140);
+        if (text) {
+          appendChatMessage(player?.meta?.name || 'YOU', text, false);
+          if (gameMode === 'online') sendOnlineMessage({ type: 'chat', text });
+        }
+        closeChatInput();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeChatInput();
+      }
+    });
     function pauseMatch() {
       if (state === 'fight') { setPaused(true); if (gameMode === 'online') sendOnlineMessage({ type: 'pause', paused: true }); }
       else if (state === 'paused') { setPaused(false); if (gameMode === 'online') sendOnlineMessage({ type: 'pause', paused: false }); }
@@ -1258,6 +1329,11 @@
         document.getElementById('result-copy').textContent = 'Rematch requested. Waiting for your opponent…'; return;
       }
       if (message.type === 'pause') { setPaused(Boolean(message.paused), true); return; }
+      if (message.type === 'chat' && typeof message.text === 'string') {
+        const sender = (FIGHTERS[message.fighter]?.name || rival?.meta?.name || 'OPPONENT');
+        appendChatMessage(sender, message.text.slice(0, 140), true);
+        return;
+      }
       if (message.type === 'opponent-left') { handleOnlineDisconnect('Your opponent left the room.'); return; }
       if (message.type === 'left-room') { setOnlineStatus('You left the room. Create another room or join with a code.'); return; }
       if (message.type === 'error') {
@@ -1443,6 +1519,12 @@
       } else lastDirectionTap[key] = now;
     }
     window.addEventListener('keydown', e => {
+      if (document.activeElement === chatInput) return;
+      if (state === 'fight' && e.key === '/' && controlsScreen.hidden) {
+        e.preventDefault();
+        openChatInput();
+        return;
+      }
       const k = normalizeKey(e);
       if (['space','left','right','up','down'].includes(k)) e.preventDefault();
       if (!onlineScreen.hidden && state === 'menu') {
