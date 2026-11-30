@@ -52,7 +52,7 @@
     }
 
     /* Match HUD */
-    #hud[hidden], #menu-screen[hidden], #select-screen[hidden], #online-screen[hidden], #pause-screen[hidden], #over-screen[hidden], #controls-screen[hidden], #touch-controls[hidden] { display: none !important; }
+    #hud[hidden], #menu-screen[hidden], #username-screen[hidden], #select-screen[hidden], #online-screen[hidden], #pause-screen[hidden], #over-screen[hidden], #controls-screen[hidden], #touch-controls[hidden] { display: none !important; }
     #hud {
       position: absolute; z-index: 5; top: 3.2%; left: 4.15%; right: 4.15%;
       display: grid; grid-template-columns: minmax(0,1fr) 120px minmax(0,1fr); gap: 2.6%;
@@ -66,16 +66,21 @@
     .health-fill { height: 100%; width: 100%; transition: width .12s linear; background: linear-gradient(90deg, #ffb867, #fff0b1); box-shadow: 0 0 18px rgba(255,213,130,.46); }
     .side-hud.right .health-track { transform: skewX(12deg); }
     .side-hud.right .health-fill { margin-left: auto; background: linear-gradient(90deg, #ff83ad, #fff0c8); }
-    .resource-row { display: flex; align-items: center; gap: 7px; margin-top: 5px; color: rgba(232,236,255,.64); font-size: clamp(6px, .68vw, 9px); font-weight: 900; letter-spacing: .16em; }
-    .resource-track { flex: 1; height: 5px; background: rgba(4,6,15,.88); border: 1px solid rgba(255,255,255,.18); overflow: hidden; }
+    .resource-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; color: rgba(232,236,255,.72); font-size: clamp(6px, .68vw, 9px); font-weight: 900; letter-spacing: .16em; }
+    .resource-row.expended { color: #ff6e8e; }
+    .resource-track { flex: 1; height: clamp(10px, 1.35vw, 15px); background: rgba(4,6,15,.9); border: 1.5px solid rgba(255,255,255,.32); transform: skewX(-20deg); overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.42); }
+    .side-hud.right .resource-track { transform: skewX(20deg); }
+    .resource-track.expended { border-color: #ff4d73; box-shadow: 0 0 12px rgba(255,77,115,.55); }
     .resource-fill { width: 100%; height: 100%; background: linear-gradient(90deg, #19d9e9, #abfff2); box-shadow: 0 0 12px rgba(56,231,245,.72); transition: width .14s linear; }
     .side-hud.right .resource-fill { margin-left: auto; background: linear-gradient(90deg, #fa4f92, #ffbf92); box-shadow: 0 0 12px rgba(255,86,156,.65); }
-    .super-row { display: flex; align-items: center; gap: 7px; margin-top: 4px; color: rgba(232,236,255,.48); font-size: clamp(6px, .65vw, 8px); font-weight: 900; letter-spacing: .16em; }
-    .super-track { height: 6px; flex: 1; position: relative; background: rgba(4,6,15,.9); border: 1px solid rgba(255,255,255,.18); overflow: hidden; }
-    .super-track::before, .super-track::after { content: ""; position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.35); z-index: 2; }
+    .resource-track.expended .resource-fill { background: linear-gradient(90deg, #7d1935, #ff4d73); box-shadow: 0 0 10px rgba(255,77,115,.65); }
+    .super-row { display: flex; align-items: center; gap: 8px; margin-top: 5px; color: rgba(232,236,255,.64); font-size: clamp(6px, .66vw, 8.5px); font-weight: 900; letter-spacing: .16em; }
+    .super-track { height: clamp(10px, 1.35vw, 15px); flex: 1; position: relative; background: rgba(4,6,15,.92); border: 1.5px solid rgba(255,255,255,.32); transform: skewX(-20deg); overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.42); }
+    .side-hud.right .super-track { transform: skewX(20deg); }
+    .super-track::before, .super-track::after { content: ""; position: absolute; top: 0; bottom: 0; width: 1.5px; background: rgba(255,255,255,.45); z-index: 2; }
     .super-track::before { left: 33.333%; }
     .super-track::after { left: 66.666%; }
-    .super-fill { width: 0; height: 100%; background: linear-gradient(90deg, #9c69ff, #56ddff, #fff4a8); box-shadow: 0 0 11px rgba(104,184,255,.7); transition: width .14s linear; }
+    .super-fill { width: 0; height: 100%; background: linear-gradient(90deg, #9c69ff, #56ddff, #fff4a8); box-shadow: 0 0 12px rgba(104,184,255,.75); transition: width .14s linear; }
     .side-hud.right .super-fill { margin-left: auto; }
     .center-hud { padding: 0 3px; text-align: center; color: rgba(240,243,255,.62); font-size: clamp(6px, .69vw, 9px); font-weight: 900; letter-spacing: .18em; text-shadow: 0 2px 8px #050611; }
     .center-hud .ring-label { white-space: nowrap; }
@@ -142,6 +147,36 @@
     }
     #chat-input[hidden] { display: none; }
     #controls-screen { background: rgba(4,5,13,.76); backdrop-filter: blur(8px); }
+    #username-screen { z-index: 20; background: rgba(4,6,16,.92); backdrop-filter: blur(12px); }
+    .username-card {
+      width: min(440px, 90%); padding: 28px 26px; border-radius: 16px;
+      border: 1px solid rgba(75,231,244,.32);
+      background: linear-gradient(155deg, rgba(16,22,44,.97), rgba(7,9,20,.98));
+      box-shadow: 0 28px 80px rgba(0,0,0,.7), 0 0 36px rgba(75,231,244,.14);
+      text-align: left;
+    }
+    .username-card h2 { margin: 6px 0 8px; font-size: clamp(22px, 3vw, 30px); font-weight: 1000; letter-spacing: -.03em; text-transform: uppercase; }
+    .username-card p { margin: 0 0 16px; color: #b5bcda; font-size: 12px; line-height: 1.5; }
+    .username-input {
+      width: 100%; height: 44px; padding: 0 14px; margin-bottom: 12px;
+      border: 1.5px solid rgba(75,231,244,.45); border-radius: 9px;
+      background: rgba(5,8,20,.9); color: #fff; font: 800 14px inherit; letter-spacing: .06em;
+      outline: none; user-select: text; -webkit-user-select: text;
+    }
+    .username-input:focus { border-color: var(--cyan); box-shadow: 0 0 16px rgba(75,231,244,.28); }
+    .profile-pill {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 12px; padding: 8px 11px; border-radius: 9px;
+      border: 1px solid rgba(75,231,244,.24); background: rgba(75,231,244,.07);
+      font-size: 10px; color: #d5e5ff;
+    }
+    .profile-pill b { color: var(--cyan); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .profile-pill button {
+      padding: 4px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.07); color: #fff; font-size: 9px; font-weight: 800;
+      letter-spacing: .1em; cursor: pointer;
+    }
+    .profile-pill button:hover { border-color: var(--cyan); color: var(--cyan); }
     .controls-card {
       width: min(760px, 90%); max-height: 86%; overflow-y: auto;
       padding: clamp(18px, 3vw, 32px); border: 1px solid rgba(103,226,245,.28); border-radius: 16px;
@@ -380,14 +415,14 @@
       <div class="side-hud left">
         <div class="name-row"><span class="fighter-name" id="p1-name">JUNO</span><span class="fighter-tag" id="p1-tag">PLAYER ONE</span></div>
         <div class="health-track"><div class="health-fill" id="p1-health"></div></div>
-        <div class="resource-row"><span>SURGE</span><div class="resource-track"><div class="resource-fill" id="p1-drive"></div></div></div>
+        <div class="resource-row" id="p1-drive-row"><span id="p1-drive-label">SURGE</span><div class="resource-track" id="p1-drive-track"><div class="resource-fill" id="p1-drive"></div></div></div>
         <div class="super-row"><span id="p1-super-label">SUPER LV 0</span><div class="super-track"><div class="super-fill" id="p1-super"></div></div></div>
       </div>
       <div class="center-hud"><div class="ring-label" id="ring-label">TRAINING</div><div id="timer">∞</div><div id="round-label">FREE PRACTICE</div></div>
       <div class="side-hud right">
         <div class="name-row"><span class="fighter-tag" id="p2-tag">TRAINING DUMMY</span><span class="fighter-name" id="p2-name">ROOK</span></div>
         <div class="health-track"><div class="health-fill" id="p2-health"></div></div>
-        <div class="resource-row"><span>SURGE</span><div class="resource-track"><div class="resource-fill" id="p2-drive"></div></div></div>
+        <div class="resource-row" id="p2-drive-row"><span id="p2-drive-label">SURGE</span><div class="resource-track" id="p2-drive-track"><div class="resource-fill" id="p2-drive"></div></div></div>
         <div class="super-row"><div class="super-track"><div class="super-fill" id="p2-super"></div></div><span id="p2-super-label">SUPER LV 0</span></div>
       </div>
     </section>
@@ -422,12 +457,26 @@
           <div class="menu-note">TRAINING MODE · FREE PRACTICE</div>
         </div>
         <div class="menu-panel">
+          <div class="profile-pill" id="profile-pill">
+            <div><b id="profile-username">PLAYER</b> <span id="profile-stats">0W - 0L · BEST COMBO 0</span></div>
+            <button id="switch-user-button" type="button">SWITCH USER</button>
+          </div>
           <div class="panel-heading"><strong><span class="step-number">01</span>Select Mode</strong><small>5 FIGHTERS · FULL MOVESETS</small></div>
           <p style="margin:0 0 14px;color:#aeb4cf;font-size:12px;line-height:1.5">Pick your mode below, then choose from <strong>Akuma, Cammy, Juri, Ryu, or Chun-Li</strong> on the character select screen.</p>
           <button id="start-button" class="start-button" type="button">TRAINING MODE <span>↗</span></button>
           <button id="online-button" class="online-button" type="button">ONLINE ROOMS</button>
           <button id="menu-controls-button" class="online-button" type="button">CONTROL MANUAL</button>
         </div>
+      </div>
+    </section>
+
+    <section id="username-screen" class="screen" hidden aria-label="Player username">
+      <div class="username-card">
+        <div class="result-eyebrow">PLAYER PROFILE · SAVED DATA</div>
+        <h2>Enter Username</h2>
+        <p>Your username is shown in-game alongside your fighter name, and your wins, losses, best combo, and favorite fighter are saved automatically.</p>
+        <input id="username-input" class="username-input" type="text" maxlength="18" autocomplete="off" placeholder="Enter your tag (e.g. RYU_MAIN)">
+        <button id="username-submit" class="start-button" type="button" style="width:100%;margin-top:4px">ENTER RING <span>↗</span></button>
       </div>
     </section>
 
@@ -516,7 +565,7 @@
               <li><kbd>W</kbd>/<kbd>SPACE</kbd> Jump · Can jump over opponent</li>
               <li><kbd>S</kbd> Crouch · Locks movement · Crouch + Attack = Low</li>
               <li><b>Hold Back</b> (<kbd>A</kbd> left / <kbd>D</kbd> right) Blocks all damage (costs Surge)</li>
-              <li><kbd>R</kbd> Clean Parry · Restores Surge &amp; Super</li>
+              <li><kbd>P</kbd> Clean Parry · Restores Surge &amp; Super</li>
             </ul>
           </div>
           <div class="controls-section">
@@ -538,7 +587,6 @@
               <li><kbd>2</kbd>&gt;<kbd>1</kbd>&gt;<kbd>4</kbd> + <b>2 Punches</b> EX Fireball (25 Surge · Blockable)</li>
               <li><kbd>2</kbd>&gt;<kbd>1</kbd>&gt;<kbd>4</kbd> + <kbd>J</kbd>/<kbd>K</kbd>/<kbd>L</kbd> Spinning Tornado Kick (Light/Med/Heavy)</li>
               <li><kbd>2</kbd>&gt;<kbd>1</kbd>&gt;<kbd>4</kbd> + <b>2 Kicks</b> EX Tornado Kick (25 Surge · Knockdown)</li>
-              <li><kbd>P</kbd> Pulse Projectile (21 Surge)</li>
               <li><kbd>Y</kbd> Drive Impact (35 Surge · 1s startup · 3-hit armor)</li>
               <li><kbd>ENTER</kbd> Overdrive Super (100% Super)</li>
             </ul>
@@ -570,7 +618,6 @@
         <button class="touch-btn attack" data-action="light" aria-label="Light jab U; press with J for a block-beating grab and throw; hold Down for crouch jab; air attack is an overhead">U</button>
         <button class="touch-btn attack" data-action="medium" aria-label="Medium cross I; hold Down for crouch cross; attack in the air for overhead cross">I</button>
         <button class="touch-btn attack" data-action="heavy" aria-label="Heavy elbow O; hold Down for crouch elbow; attack in the air for overhead elbow">O</button>
-        <button class="touch-btn utility" data-action="special" aria-label="Pulse special; hold Down for low Pulse; attack in the air for overhead Pulse">PULSE</button>
         <button class="touch-btn utility" data-action="driveImpact" aria-label="Drive Impact Y; costs 35 Surge, has a 1 second startup, absorbs three hits, and can be blocked with knockback">Y/DI</button>
         <button class="touch-btn attack" data-action="lightKick" aria-label="Light snap kick J; press with U for a block-beating grab and throw; hold Down for low snap kick; air attack is an overhead">J</button>
         <button class="touch-btn attack" data-action="mediumKick" aria-label="Medium roundhouse K; hold Down for low roundhouse; attack in the air for overhead roundhouse">K</button>
@@ -620,6 +667,77 @@
     const chatDock = document.getElementById('chat-dock');
     const chatLog = document.getElementById('chat-log');
     const chatInput = document.getElementById('chat-input');
+    const usernameScreen = document.getElementById('username-screen');
+    const usernameInput = document.getElementById('username-input');
+    const usernameSubmit = document.getElementById('username-submit');
+    const profileUsernameEl = document.getElementById('profile-username');
+    const profileStatsEl = document.getElementById('profile-stats');
+    const switchUserButton = document.getElementById('switch-user-button');
+    const PROFILES_KEY = 'jf67_profiles_v1';
+    const CURRENT_USER_KEY = 'jf67_current_user_v1';
+    let currentUsername = '';
+    let onlineOpponentName = '';
+
+    function loadProfiles() {
+      try { return JSON.parse(localStorage.getItem(PROFILES_KEY) || '{}') || {}; }
+      catch { return {}; }
+    }
+    function saveProfiles(profiles) {
+      try { localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles)); } catch {}
+    }
+    function getProfile(name) {
+      const key = String(name || '').trim().toUpperCase().slice(0, 18) || 'PLAYER';
+      const profiles = loadProfiles();
+      if (!profiles[key]) {
+        profiles[key] = { username: key, wins: 0, losses: 0, matches: 0, bestCombo: 0, favoriteFighter: 'ryu' };
+        saveProfiles(profiles);
+      }
+      return profiles[key];
+    }
+    function updateProfile(mutator) {
+      if (!currentUsername) return;
+      const profiles = loadProfiles();
+      const key = currentUsername.toUpperCase();
+      const p = profiles[key] || { username: key, wins: 0, losses: 0, matches: 0, bestCombo: 0, favoriteFighter: selectedFighter };
+      mutator(p);
+      profiles[key] = p;
+      saveProfiles(profiles);
+      renderProfilePill();
+    }
+    function renderProfilePill() {
+      const p = getProfile(currentUsername || 'PLAYER');
+      profileUsernameEl.textContent = p.username;
+      profileStatsEl.textContent = `${p.wins}W - ${p.losses}L · BEST COMBO ${p.bestCombo}`;
+    }
+    function setActiveUsername(rawName) {
+      const clean = String(rawName || '').trim().replace(/[\r\n\t]+/g, ' ').slice(0, 18).toUpperCase();
+      if (!clean) return false;
+      currentUsername = clean;
+      try { localStorage.setItem(CURRENT_USER_KEY, clean); } catch {}
+      const p = getProfile(clean);
+      if (p.favoriteFighter && FIGHTERS[p.favoriteFighter]) selectedFighter = p.favoriteFighter;
+      renderProfilePill();
+      usernameScreen.hidden = true;
+      return true;
+    }
+    function openUsernamePrompt() {
+      usernameInput.value = currentUsername || '';
+      usernameScreen.hidden = false;
+      setTimeout(() => usernameInput.focus(), 30);
+    }
+    usernameSubmit.addEventListener('click', () => {
+      if (!setActiveUsername(usernameInput.value)) {
+        usernameInput.focus();
+      }
+    });
+    usernameInput.addEventListener('keydown', e => {
+      e.stopPropagation();
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        setActiveUsername(usernameInput.value);
+      }
+    });
+    switchUserButton.addEventListener('click', openUsernamePrompt);
     const touchControls = document.getElementById('touch-controls');
     const inputDock = document.getElementById('input-dock');
     const currentInputNumber = document.getElementById('current-input-number');
@@ -728,7 +846,7 @@
       const safeType = FIGHTERS[type] ? type : 'ryu';
       return {
         type: safeType, meta: FIGHTERS[safeType], isPlayer, x, y: FLOOR, vx: 0, vy: 0, facing: isPlayer ? 1 : -1,
-        health: MAX_HEALTH, drive: 100, super: 0, attack: null, stun: 0, parryTime: 0, invuln: 0,
+        health: MAX_HEALTH, drive: 100, expended: false, super: 0, attack: null, stun: 0, parryTime: 0, invuln: 0,
         dashTime: 0, dashDir: 0, blockTimer: 0, blocking: false, backWalking: false, crouching: false, moving: false,
         isTrainingDummy: Boolean(isDummy), trainingAnchor: isDummy ? x : null,
         aiThink: .2, aiBlock: 0, combo: 0, comboTime: 0, comboTarget: null,
@@ -1082,7 +1200,7 @@
         e.preventDefault();
         const text = chatInput.value.trim().slice(0, 140);
         if (text) {
-          appendChatMessage(player?.meta?.name || 'YOU', text, false);
+          appendChatMessage(currentUsername || player?.meta?.name || 'YOU', text, false);
           if (gameMode === 'online') sendOnlineMessage({ type: 'chat', text });
         }
         closeChatInput();
@@ -1195,7 +1313,7 @@
     function joinOnlineRoom() {
       const code = roomCodeInput.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
       if (code.length < 4) { setOnlineStatus('Enter the room code your friend shared.', true); return; }
-      if (!sendOnlineMessage({ type: 'join', room: code, fighter: selectedFighter })) {
+      if (!sendOnlineMessage({ type: 'join', room: code, fighter: selectedFighter, username: currentUsername || 'PLAYER' })) {
         setOnlineStatus('Waiting for the room-server connection…', true); return;
       }
       showWaitingRoom(code, 'Joining room…'); setOnlineStatus(`Joining room ${code}…`);
@@ -1224,7 +1342,7 @@
       const comboTargetSlot = f.comboTarget === player ? onlineLocalSlot : f.comboTarget === rival ? 1 - onlineLocalSlot : null;
       const throwOwnerSlot = f.throwOwner === player ? onlineLocalSlot : f.throwOwner === rival ? 1 - onlineLocalSlot : null;
       return {
-        x: f.x, y: f.y, vx: f.vx, vy: f.vy, facing: f.facing, health: f.health, drive: f.drive, super: f.super,
+        x: f.x, y: f.y, vx: f.vx, vy: f.vy, facing: f.facing, health: f.health, drive: f.drive, expended: Boolean(f.expended), super: f.super,
         attack: f.attack ? { ...f.attack } : null, stun: f.stun, parryTime: f.parryTime, invuln: f.invuln,
         dashTime: f.dashTime, dashDir: f.dashDir, blocking: f.blocking, backWalking: f.backWalking,
         crouching: f.crouching, moving: f.moving, state: f.state, combo: f.combo, comboTime: f.comboTime, comboTargetSlot,
@@ -1262,7 +1380,7 @@
       for (let slot = 0; slot < 2; slot++) {
         const f = onlineFighterForSlot(slot), snap = message.fighters[slot];
         if (!f || !snap) continue;
-        for (const key of ['x','y','vx','vy','facing','health','drive','super','stun','parryTime','invuln','dashTime','dashDir','blocking','backWalking','crouching','moving','state','combo','comboTime','knockdownTime','knockdownDuration','getupTime','jumpDirection','throwPhase','throwTime','throwPickupDuration','throwDirection','throwStartX','throwStartY','throwKnockoutPending']) {
+        for (const key of ['x','y','vx','vy','facing','health','drive','expended','super','stun','parryTime','invuln','dashTime','dashDir','blocking','backWalking','crouching','moving','state','combo','comboTime','knockdownTime','knockdownDuration','getupTime','jumpDirection','throwPhase','throwTime','throwPickupDuration','throwDirection','throwStartX','throwStartY','throwKnockoutPending']) {
           if (snap[key] !== undefined) f[key] = snap[key];
         }
         f.attack = snap.attack ? { ...snap.attack } : null;
@@ -1286,6 +1404,7 @@
         setOnlineStatus(`${isPublic ? 'Public' : 'Private'} room ${message.room} is ready.`); return;
       }
       if (message.type === 'match-ready') {
+        onlineOpponentName = Array.isArray(message.usernames) ? (message.usernames[1 - message.slot] || 'OPPONENT') : 'OPPONENT';
         onlineRoomCode = message.room; onlinePlayers = message.players || []; onlineLocalSlot = message.slot;
         startOnlineMatch(onlinePlayers, onlineLocalSlot); return;
       }
@@ -1330,7 +1449,7 @@
       }
       if (message.type === 'pause') { setPaused(Boolean(message.paused), true); return; }
       if (message.type === 'chat' && typeof message.text === 'string') {
-        const sender = (FIGHTERS[message.fighter]?.name || rival?.meta?.name || 'OPPONENT');
+        const sender = message.username || onlineOpponentName || (FIGHTERS[message.fighter]?.name || rival?.meta?.name || 'OPPONENT');
         appendChatMessage(sender, message.text.slice(0, 140), true);
         return;
       }
@@ -1412,7 +1531,7 @@
       });
     });
     document.getElementById('online-create-button').addEventListener('click', () => {
-      if (!sendOnlineMessage({ type: 'create', fighter: selectedFighter, visibility: roomVisibility })) setOnlineStatus('Connect to the room server before creating a room.', true);
+      if (!sendOnlineMessage({ type: 'create', fighter: selectedFighter, visibility: roomVisibility, username: currentUsername || 'PLAYER' })) setOnlineStatus('Connect to the room server before creating a room.', true);
       else setOnlineStatus(`Creating a ${roomVisibility} room…`);
     });
     document.getElementById('online-join-button').addEventListener('click', joinOnlineRoom);
@@ -1504,10 +1623,9 @@
         else if (k === 'k') tryAction(player, 'mediumKick');
         else tryAction(player, 'heavyKick');
       }
-      else if (k === 'p') tryAction(player, 'special');
       else if (k === 'y') tryAction(player, 'driveImpact');
       else if (k === 'enter') tryAction(player, 'super');
-      else if (k === 'r') tryAction(player, 'parry');
+      else if (k === 'p') tryAction(player, 'parry');
       else if (k === 'w' || k === 'space' || k === 'up') jump(player);
     }
     function registerDashTap(key) {
@@ -1519,7 +1637,7 @@
       } else lastDirectionTap[key] = now;
     }
     window.addEventListener('keydown', e => {
-      if (document.activeElement === chatInput) return;
+      if (document.activeElement === chatInput || document.activeElement === usernameInput) return;
       if (state === 'fight' && e.key === '/' && controlsScreen.hidden) {
         e.preventDefault();
         openChatInput();
@@ -1636,7 +1754,7 @@
       lightKick:  { family: 'kick',  power: 'light',  wind: .10, active: .12, recover: .19, range: 127, damage: 6,  stun: .48, gain: 7,  lunge: 19, label: 'LIGHT SNAP KICK' },
       mediumKick: { family: 'kick',  power: 'medium', wind: .16, active: .14, recover: .25, range: 146, damage: 8,  stun: .62, gain: 10, lunge: 31, label: 'MEDIUM ROUNDHOUSE' },
       heavyKick:  { family: 'kick',  power: 'heavy',  wind: .23, active: .16, recover: .35, range: 165, damage: 12, stun: .82, gain: 14, lunge: 46, label: 'HEAVY AXE KICK' },
-      grab:       { family: 'grab',  power: 'medium', wind: .12, active: .12, recover: .62, range: 122, damage: 12, stun: .82, gain: 10, lunge: 22, label: 'GRAB & THROW', knockdown: true },
+      grab:       { family: 'grab',  power: 'medium', wind: .12, active: .12, recover: .62, range: 122, damage: 16, stun: .82, gain: 10, lunge: 22, label: 'GRAB & THROW', knockdown: true },
       driveImpact:{ family: 'impact', power: 'heavy', wind: 1.0, active: .14, recover: .42, range: 174, damage: 12, stun: .86, gain: 8, lunge: 27, label: 'DRIVE IMPACT', knockdown: true, armorHits: 3 },
       uppercutLight:  { family: 'uppercut', power: 'light',  wind: .06, active: .18, recover: .42, range: 132, damage: 14, stun: .88, gain: 11, lunge: 32, launchVx: 135, launchVy: -720, label: 'LIGHT UPPERCUT',  knockdown: true, antiAir: true },
       uppercutMedium: { family: 'uppercut', power: 'medium', wind: .09, active: .21, recover: .46, range: 158, damage: 14, stun: .92, gain: 12, lunge: 48, launchVx: 180, launchVy: -830, label: 'MEDIUM UPPERCUT', knockdown: true, antiAir: true },
@@ -1924,7 +2042,16 @@
         f.attack = null; f.parryTime = 0; f.invuln = 0; f.dashTime = 0;
         f.blocking = false; f.backWalking = false; f.crouching = false;
       }
-      f.drive = Math.min(100, f.drive + (f.attack ? 1.5 : 4.5) * dt);
+      if (f.drive <= 0 && !f.expended) {
+        f.drive = 0;
+        f.expended = true;
+        spawnFloater(f.x, f.y - 156, 'EXPENDED!', '#ff5a7d');
+      }
+      f.drive = Math.min(100, f.drive + (f.expended ? 9 : (f.attack ? 1.5 : 4.5)) * dt);
+      if (f.expended && f.drive >= 100) {
+        f.expended = false;
+        spawnFloater(f.x, f.y - 156, 'SURGE RESTORED', '#4be7f4');
+      }
       f.parryTime = Math.max(0, f.parryTime - dt);
       f.invuln = Math.max(0, f.invuln - dt);
       f.fengShuiTime = Math.max(0, (f.fengShuiTime || 0) - dt);
@@ -2201,13 +2328,18 @@
         spawnFloater(target.x, target.y - 148, 'ANTI-AIR INVULN', '#77f6ff');
         return 'antiAir';
       }
-      if (target.parryTime > 0) {
+      if (target.parryTime > 0 && move.kind !== 'grab') {
         resetCombo(attacker); resetCombo(target);
         target.parryTime = 0; target.drive = Math.min(100, target.drive + 22); target.super = Math.min(MAX_SUPER, target.super + 9);
         attacker.attack = null; attacker.stun = .20; attacker.state = 'hit';
         attacker.vx = -attacker.facing * 190; attacker.vy = Math.min(attacker.vy, -115);
         spawnFloater(target.x, target.y - 148, 'CLEAN PARRY', '#77f6ff'); emitBurst(target.x, target.y - 85, '#74f3ff', 18); shake = Math.max(shake, 4); hitstop = .075;
         return 'parry';
+      }
+      if (move.kind === 'grab') {
+        target.parryTime = 0;
+        target.blocking = false;
+        target.backWalking = false;
       }
       const driveArmorActive = target.attack?.kind === 'driveImpact' && target.attack.armorHits > 0
         && target.attack.elapsed <= target.attack.wind + target.attack.active && move.kind !== 'grab' && move.kind !== 'super';
@@ -2231,16 +2363,26 @@
         resetCombo(attacker); resetCombo(target);
         target.blocking = true;
         target.state = target.crouching ? 'crouchGuard' : 'guard';
-        const surgeLoss = Math.max(4, Math.round((move.damage || 6) * 1.15));
-        target.drive = Math.max(0, target.drive - surgeLoss); attacker.super = Math.min(MAX_SUPER, attacker.super + 2);
+        if (target.expended) {
+          const chip = Math.max(2, Math.round((move.damage || 6) * 0.35));
+          target.health = Math.max(0, target.health - chip);
+          attacker.super = Math.min(MAX_SUPER, attacker.super + 2);
+        } else {
+          const surgeLoss = Math.max(4, Math.round((move.damage || 6) * 1.15));
+          target.drive = Math.max(0, target.drive - surgeLoss); attacker.super = Math.min(MAX_SUPER, attacker.super + 2);
+          if (target.drive <= 0) {
+            target.expended = true;
+            spawnFloater(target.x, target.y - 156, 'EXPENDED!', '#ff5a7d');
+          }
+        }
         if (move.kind === 'driveImpact') {
           target.vx = attacker.facing * (220 + Math.max(0, move.damage || 0) * 24); target.stun = .55;
           target.driveImpactWallStun = true; target.driveImpactWallTime = 1.2;
         } else {
           target.driveImpactWallStun = false; target.driveImpactWallTime = 0;
         }
-        spawnFloater(target.x, target.y - 129, move.kind === 'driveImpact' ? 'IMPACT BLOCK' : 'BACK-BLOCK', move.kind === 'driveImpact' ? '#ffd37d' : '#cad4f8');
-        emitBurst(target.x, target.y - 78, move.kind === 'driveImpact' ? '#ffd37d' : '#d9e6ff', move.kind === 'driveImpact' ? 12 : 7);
+        spawnFloater(target.x, target.y - 129, target.expended ? 'EXPENDED CHIP' : (move.kind === 'driveImpact' ? 'IMPACT BLOCK' : 'BACK-BLOCK'), target.expended ? '#ff6e8e' : (move.kind === 'driveImpact' ? '#ffd37d' : '#cad4f8'));
+        emitBurst(target.x, target.y - 78, target.expended ? '#ff5a7d' : (move.kind === 'driveImpact' ? '#ffd37d' : '#d9e6ff'), move.kind === 'driveImpact' ? 12 : 7);
         handleTargetDown(target);
         return 'block';
       }
@@ -2344,15 +2486,31 @@
         const winnerSlot = winner === player ? onlineLocalSlot : winner === rival ? 1 - onlineLocalSlot : null;
         sendOnlineMessage({ type: 'result', winnerSlot, timeout });
       }
+      if (gameMode === 'online' || !rival?.isTrainingDummy) {
+        updateProfile(p => {
+          p.matches += 1;
+          if (winner === player) p.wins += 1;
+          else if (winner === rival) p.losses += 1;
+          p.favoriteFighter = selectedFighter;
+        });
+      }
     }
     function updateHud() {
       if (!player || !rival) return;
-      document.getElementById('p1-name').textContent = player.meta.name;
-      document.getElementById('p2-name').textContent = rival.meta.name;
+      document.getElementById('p1-name').textContent = currentUsername || 'PLAYER';
+      document.getElementById('p1-tag').textContent = player.meta.name;
+      document.getElementById('p2-name').textContent = gameMode === 'online' ? (onlineOpponentName || 'OPPONENT') : (!rival.isTrainingDummy ? 'CPU BOT' : 'DUMMY');
+      document.getElementById('p2-tag').textContent = rival.meta.name;
       document.getElementById('p1-health').style.width = `${player.health / MAX_HEALTH * 100}%`;
       document.getElementById('p2-health').style.width = `${rival.health / MAX_HEALTH * 100}%`;
       document.getElementById('p1-drive').style.width = `${player.drive}%`;
       document.getElementById('p2-drive').style.width = `${rival.drive}%`;
+      document.getElementById('p1-drive-row').classList.toggle('expended', Boolean(player.expended));
+      document.getElementById('p1-drive-track').classList.toggle('expended', Boolean(player.expended));
+      document.getElementById('p1-drive-label').textContent = player.expended ? 'EXPENDED' : 'SURGE';
+      document.getElementById('p2-drive-row').classList.toggle('expended', Boolean(rival.expended));
+      document.getElementById('p2-drive-track').classList.toggle('expended', Boolean(rival.expended));
+      document.getElementById('p2-drive-label').textContent = rival.expended ? 'EXPENDED' : 'SURGE';
       document.getElementById('p1-super').style.width = `${(player.super / MAX_SUPER) * 100}%`;
       document.getElementById('p2-super').style.width = `${(rival.super / MAX_SUPER) * 100}%`;
       document.getElementById('p1-super-label').textContent = `SUPER LV ${Math.floor(player.super / 100)}`;
@@ -2361,6 +2519,12 @@
       const combo = document.getElementById('combo-callout');
       document.getElementById('combo-number').textContent = player.combo;
       combo.classList.toggle('show', player.combo >= 2 && player.comboTime > 0);
+      if (player.combo > 0 && currentUsername) {
+        const prof = getProfile(currentUsername);
+        if (player.combo > prof.bestCombo) {
+          updateProfile(p => { p.bestCombo = player.combo; });
+        }
+      }
       document.getElementById('p1-name').style.color = player.meta.glow;
       document.getElementById('p2-name').style.color = rival.meta.glow;
     }
@@ -3135,6 +3299,18 @@
       update(dt); draw(); requestAnimationFrame(loop);
     }
     document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'fight') pauseMatch(); });
+    (() => {
+      try {
+        const saved = localStorage.getItem(CURRENT_USER_KEY);
+        if (saved) {
+          currentUsername = saved;
+          const p = getProfile(saved);
+          if (p.favoriteFighter && FIGHTERS[p.favoriteFighter]) selectedFighter = p.favoriteFighter;
+          renderProfilePill();
+        }
+      } catch {}
+      openUsernamePrompt();
+    })();
     requestAnimationFrame(loop);
   })();
   </script>

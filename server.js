@@ -18,6 +18,11 @@ function sanitizeFighter(fighter) {
   return VALID_FIGHTERS.has(fighter) ? fighter : 'ryu';
 }
 
+function sanitizeUsername(value) {
+  const clean = String(value || '').trim().replace(/[\r\n\t]+/g, ' ').slice(0, 18);
+  return clean || 'PLAYER';
+}
+
 function generateRoomCode() {
   for (let attempt = 0; attempt < 20; attempt++) {
     let code = '';
@@ -152,12 +157,14 @@ wss.on('connection', (ws) => {
         removeFromRoom(ws, false);
         const code = generateRoomCode();
         const fighter = sanitizeFighter(msg.fighter);
+        const username = sanitizeUsername(msg.username);
         const visibility = msg.visibility === 'public' ? 'public' : 'private';
         const room = {
           code,
           visibility,
           clients: [ws, null],
           fighters: [fighter, null],
+          usernames: [username, null],
           rematchVotes: new Set(),
           resultReported: false,
         };
@@ -182,16 +189,19 @@ wss.on('connection', (ws) => {
           return;
         }
         const fighter = sanitizeFighter(msg.fighter);
+        const username = sanitizeUsername(msg.username);
         room.clients[1] = ws;
         room.fighters[1] = fighter;
+        room.usernames[1] = username;
         room.rematchVotes.clear();
         room.resultReported = false;
         ws._roomCode = code;
         ws._slot = 1;
 
         const players = [room.fighters[0], room.fighters[1]];
-        sendJson(room.clients[0], { type: 'match-ready', room: code, slot: 0, players });
-        sendJson(room.clients[1], { type: 'match-ready', room: code, slot: 1, players });
+        const usernames = [room.usernames[0], room.usernames[1]];
+        sendJson(room.clients[0], { type: 'match-ready', room: code, slot: 0, players, usernames });
+        sendJson(room.clients[1], { type: 'match-ready', room: code, slot: 1, players, usernames });
         if (room.visibility === 'public') broadcastRoomList();
         break;
       }
@@ -270,6 +280,7 @@ wss.on('connection', (ws) => {
             type: 'chat',
             slot: ws._slot,
             fighter: room.fighters[ws._slot],
+            username: room.usernames[ws._slot] || 'OPPONENT',
             text,
           });
         }
