@@ -52,7 +52,7 @@
     }
 
     /* Match HUD */
-    #hud[hidden], #menu-screen[hidden], #online-screen[hidden], #pause-screen[hidden], #over-screen[hidden], #controls-screen[hidden], #touch-controls[hidden] { display: none !important; }
+    #hud[hidden], #menu-screen[hidden], #select-screen[hidden], #online-screen[hidden], #pause-screen[hidden], #over-screen[hidden], #controls-screen[hidden], #touch-controls[hidden] { display: none !important; }
     #hud {
       position: absolute; z-index: 5; top: 3.2%; left: 4.15%; right: 4.15%;
       display: grid; grid-template-columns: minmax(0,1fr) 120px minmax(0,1fr); gap: 2.6%;
@@ -71,7 +71,10 @@
     .resource-fill { width: 100%; height: 100%; background: linear-gradient(90deg, #19d9e9, #abfff2); box-shadow: 0 0 12px rgba(56,231,245,.72); transition: width .14s linear; }
     .side-hud.right .resource-fill { margin-left: auto; background: linear-gradient(90deg, #fa4f92, #ffbf92); box-shadow: 0 0 12px rgba(255,86,156,.65); }
     .super-row { display: flex; align-items: center; gap: 7px; margin-top: 4px; color: rgba(232,236,255,.48); font-size: clamp(6px, .65vw, 8px); font-weight: 900; letter-spacing: .16em; }
-    .super-track { height: 4px; flex: 1; position: relative; background: rgba(4,6,15,.9); border: 1px solid rgba(255,255,255,.13); overflow: hidden; }
+    .super-track { height: 6px; flex: 1; position: relative; background: rgba(4,6,15,.9); border: 1px solid rgba(255,255,255,.18); overflow: hidden; }
+    .super-track::before, .super-track::after { content: ""; position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.35); z-index: 2; }
+    .super-track::before { left: 33.333%; }
+    .super-track::after { left: 66.666%; }
     .super-fill { width: 0; height: 100%; background: linear-gradient(90deg, #9c69ff, #56ddff, #fff4a8); box-shadow: 0 0 11px rgba(104,184,255,.7); transition: width .14s linear; }
     .side-hud.right .super-fill { margin-left: auto; }
     .center-hud { padding: 0 3px; text-align: center; color: rgba(240,243,255,.62); font-size: clamp(6px, .69vw, 9px); font-weight: 900; letter-spacing: .18em; text-shadow: 0 2px 8px #050611; }
@@ -127,6 +130,43 @@
     .controls-section h3 { margin: 0 0 8px; color: var(--cyan); font-size: 10px; font-weight: 950; letter-spacing: .18em; text-transform: uppercase; }
     .controls-section ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 11px; color: #cfd4ec; line-height: 1.4; }
     .controls-section kbd { display: inline-grid; min-width: 19px; height: 18px; padding: 0 5px; place-items: center; margin-right: 4px; border: 1px solid rgba(255,255,255,.2); border-radius: 4px; background: rgba(255,255,255,.07); color: #fff; font: 800 9px inherit; }
+    #select-screen { z-index: 12; background: rgba(4,6,16,.9); backdrop-filter: blur(10px); }
+    .select-card {
+      width: min(1060px, 92%); max-height: 88%; overflow-y: auto;
+      padding: clamp(18px, 2.6vw, 30px); border: 1px solid rgba(103,226,245,.25); border-radius: 17px;
+      background: linear-gradient(145deg, rgba(15,19,38,.96), rgba(7,9,20,.96));
+      box-shadow: 0 25px 80px rgba(0,0,0,.68);
+    }
+    .select-header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .select-header h2 { margin: 4px 0 0; font-size: clamp(22px, 3.2vw, 34px); line-height: 1; font-weight: 1000; letter-spacing: -.04em; text-transform: uppercase; }
+    .select-roster { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .select-fighter-btn {
+      position: relative; overflow: hidden; text-align: left; cursor: pointer; padding: 12px 11px; border-radius: 11px;
+      background: rgba(17,20,39,.86); border: 1px solid rgba(223,231,255,.15); color: #fff;
+      transition: transform .15s, border-color .15s, box-shadow .15s, background .15s;
+    }
+    .select-fighter-btn:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.38); }
+    .select-fighter-btn.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent), 0 0 22px color-mix(in srgb, var(--accent) 22%, transparent);
+      background: linear-gradient(155deg, color-mix(in srgb, var(--accent) 18%, #101326), rgba(14,16,31,.94));
+    }
+    .select-swatch { width: 100%; height: 6px; border-radius: 999px; background: var(--accent); margin-bottom: 10px; box-shadow: 0 0 12px var(--accent); }
+    .select-fighter-btn b { display: block; font-size: clamp(12px, 1.35vw, 16px); letter-spacing: .1em; text-transform: uppercase; }
+    .select-fighter-btn small { display: block; margin-top: 4px; color: #a3a8c4; font-size: clamp(7px, .72vw, 9px); letter-spacing: .05em; }
+    .select-detail {
+      margin-top: 14px; padding: 14px 16px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.035);
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; align-items: start;
+    }
+    .select-detail h3 { margin: 0 0 6px; font-size: 16px; letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); }
+    .select-detail p { margin: 0; color: #c4c9e2; font-size: 11px; line-height: 1.5; }
+    .select-moves-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; font-size: 10px; color: #d5dbf2; }
+    .select-moves-list b { color: #fff; }
+    .select-footer { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .select-opponent-row { display: flex; align-items: center; gap: 8px; font-size: 10px; color: #aab0cb; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .select-opponent-row select { background: #10152a; color: #fff; border: 1px solid rgba(255,255,255,.22); border-radius: 6px; padding: 6px 10px; font: inherit; }
+    @media (max-width: 720px) { .select-roster { grid-template-columns: repeat(2, minmax(0, 1fr)); } .select-detail { grid-template-columns: 1fr; } }
     #fight-hint {
       position: absolute; z-index: 5; bottom: 2.2%; left: 50%; transform: translateX(-50%); max-width: 94%;
       color: rgba(227,231,255,.62); font-size: clamp(6px, .72vw, 9px); font-weight: 800; letter-spacing: .16em;
@@ -230,6 +270,17 @@
     .online-card .online-row button.primary { background: #4be7f4; color: #071319; border-color: #4be7f4; }
     .room-code-input { flex: 1; min-width: 0; height: 42px; user-select: text; -webkit-user-select: text; padding: 0 12px; border: 1px solid rgba(255,255,255,.22); border-radius: 7px; background: rgba(3,6,16,.75); color: #fff; text-align: center; text-transform: uppercase; font: 900 15px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .2em; }
     .room-code-display { display: inline-block; margin: 4px 0 10px; padding: 10px 18px; border: 1px dashed rgba(75,231,244,.6); border-radius: 9px; background: rgba(30,57,74,.25); color: #b7fbff; font: 950 clamp(22px, 4vw, 32px) ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .24em; }
+    .visibility-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+    .visibility-btn { min-height: 34px; border-radius: 7px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); color: #b7bdd6; cursor: pointer; font-size: 9px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; transition: background .15s, border-color .15s, color .15s; }
+    .visibility-btn.active { background: rgba(75,231,244,.2); border-color: var(--cyan); color: #fff; }
+    .public-rooms { margin-top: 14px; text-align: left; border-top: 1px solid rgba(255,255,255,.1); padding-top: 12px; }
+    .public-rooms-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; color: rgba(225,233,255,.65); font-size: 8px; font-weight: 950; letter-spacing: .16em; text-transform: uppercase; }
+    .public-rooms-list { display: grid; gap: 6px; max-height: 112px; overflow-y: auto; }
+    .public-room-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.12); border-radius: 7px; background: rgba(255,255,255,.04); font-size: 10px; }
+    .public-room-item b { color: #b7fbff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .16em; }
+    .public-room-item span { color: #9ea4bf; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+    .public-room-item button { min-height: 28px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--cyan); background: rgba(75,231,244,.16); color: #e8fcff; cursor: pointer; font-size: 8px; font-weight: 950; letter-spacing: .12em; }
+    .public-room-empty { color: #878da8; font-size: 10px; text-align: center; padding: 8px 0; }
     .online-card button:disabled { opacity: .48; cursor: wait; }
     .online-card [hidden] { display: none !important; }
     .result-card { width: min(470px, 76%); padding: clamp(22px, 4vw, 42px); border: 1px solid rgba(223,231,255,.2); border-radius: 16px; text-align: center; background: linear-gradient(145deg, rgba(17,20,40,.96), rgba(7,9,20,.96)); box-shadow: 0 25px 80px rgba(0,0,0,.58); }
@@ -306,14 +357,14 @@
         <div class="name-row"><span class="fighter-name" id="p1-name">JUNO</span><span class="fighter-tag" id="p1-tag">PLAYER ONE</span></div>
         <div class="health-track"><div class="health-fill" id="p1-health"></div></div>
         <div class="resource-row"><span>SURGE</span><div class="resource-track"><div class="resource-fill" id="p1-drive"></div></div></div>
-        <div class="super-row"><span>SUPER</span><div class="super-track"><div class="super-fill" id="p1-super"></div></div></div>
+        <div class="super-row"><span id="p1-super-label">SUPER LV 0</span><div class="super-track"><div class="super-fill" id="p1-super"></div></div></div>
       </div>
       <div class="center-hud"><div class="ring-label" id="ring-label">TRAINING</div><div id="timer">∞</div><div id="round-label">FREE PRACTICE</div></div>
       <div class="side-hud right">
         <div class="name-row"><span class="fighter-tag" id="p2-tag">TRAINING DUMMY</span><span class="fighter-name" id="p2-name">ROOK</span></div>
         <div class="health-track"><div class="health-fill" id="p2-health"></div></div>
         <div class="resource-row"><span>SURGE</span><div class="resource-track"><div class="resource-fill" id="p2-drive"></div></div></div>
-        <div class="super-row"><span>SUPER</span><div class="super-track"><div class="super-fill" id="p2-super"></div></div></div>
+        <div class="super-row"><div class="super-track"><div class="super-fill" id="p2-super"></div></div><span id="p2-super-label">SUPER LV 0</span></div>
       </div>
     </section>
     <div id="combo-callout" aria-live="polite"><span id="combo-number">2</span> HIT COMBO<small>KEEP THE PRESSURE</small></div>
@@ -343,72 +394,71 @@
           <div class="menu-note">TRAINING MODE · FREE PRACTICE</div>
         </div>
         <div class="menu-panel">
-          <div class="panel-heading"><strong><span class="step-number">01</span>Choose your fighter</strong><small>PASSIVE TRAINING DUMMY</small></div>
-          <div class="roster">
-            <button class="fighter-card selected" style="--accent:#46e4f0" type="button" data-fighter="juno" aria-pressed="true">
-              <div class="portrait" aria-hidden="true">
-                <svg viewBox="0 0 130 110" fill="none">
-                  <path d="M28 100 37 70l7-23 15-11 25 5 14 17 7 42H28Z" fill="#103447" stroke="#55E8F0" stroke-width="3"/>
-                  <path d="m43 61 22 9 24-13 9 43H31l12-39Z" fill="#19BBD3"/>
-                  <path d="m43 78 25 8 18-8 6 22H36l7-22Z" fill="#101A30"/>
-                  <path d="M48 38c0-16 9-25 21-25 15 0 23 11 21 27L80 54H52l-4-16Z" fill="#D88A65" stroke="#10273A" stroke-width="3"/>
-                  <path d="M44 39c-1-19 7-32 24-32 14 0 24 10 26 25L81 27l-7 7-12-8-10 14-8-1Z" fill="#132339" stroke="#52E8F1" stroke-width="3"/>
-                  <path d="M83 41h5" stroke="#111B2B" stroke-width="3" stroke-linecap="round"/>
-                  <path d="m48 60-20 10 7 10 21-7M91 60l20 7-5 12-24-7" fill="#D88A65" stroke="#10273A" stroke-width="4" stroke-linejoin="round"/>
-                  <path d="m31 69 11 5-6 10-12-5 7-10Zm71-2 12 5-5 12-12-4 5-13Z" fill="#FFE08A"/>
-                  <path d="m45 93 14 2-1 7H39l6-9Zm35 0 13-3 5 12H79l1-9Z" fill="#17233A" stroke="#54E4F0" stroke-width="2"/>
-                </svg>
-              </div>
-              <div class="fighter-meta"><span class="selected-stamp">SELECTED</span><b>JUNO</b><small>Tempo striker · quick hands</small></div>
-            </button>
-            <button class="fighter-card" style="--accent:#ff5b9d" type="button" data-fighter="rook" aria-pressed="false">
-              <div class="portrait" aria-hidden="true">
-                <svg viewBox="0 0 130 110" fill="none">
-                  <path d="m26 100 9-33 6-17 20-10 29 5 14 18 4 37H26Z" fill="#321A31" stroke="#FF5C9E" stroke-width="3"/>
-                  <path d="m38 60 25 9 26-13 12 44H30l8-40Z" fill="#B43A6C"/>
-                  <path d="m37 78 28 9 27-9 7 22H30l7-22Z" fill="#241A2C"/>
-                  <path d="M47 38c0-18 8-28 21-28 16 0 24 12 22 29L81 55H52l-5-17Z" fill="#B9795C" stroke="#2C1A2C" stroke-width="3"/>
-                  <path d="M43 30c3-17 12-25 26-25 15 0 22 8 24 23l-14-7-11 7-13-4-12 11Z" fill="#E4D7CF" stroke="#342036" stroke-width="3"/>
-                  <path d="M79 42h7" stroke="#2C1A2C" stroke-width="3" stroke-linecap="round"/>
-                  <path d="m47 60-20 7 5 13 23-5m37-15 19 11-7 11-23-11" fill="#B9795C" stroke="#2C1A2C" stroke-width="4" stroke-linejoin="round"/>
-                  <path d="m25 65 13 3-4 14-13-4 4-13Zm80-1 12 8-8 12-12-7 8-13Z" fill="#E8C06F"/>
-                  <path d="m44 94 15 1-2 8H37l7-9Zm39-1 14-2 5 12H80l3-10Z" fill="#241A2C" stroke="#F5B95F" stroke-width="2"/>
-                </svg>
-              </div>
-              <div class="fighter-meta"><span class="selected-stamp">SELECTED</span><b>ROOK</b><small>Pressure breaker · heavy hits</small></div>
-            </button>
-          </div>
-          <button id="start-button" class="start-button" type="button">START TRAINING <span>↗</span></button>
-          <button id="online-button" class="online-button" type="button">PRIVATE ONLINE ROOM</button>
-          <div class="control-legend" aria-label="Keyboard controls">
-            <div><kbd>A</kbd>/<kbd>D</kbd> MOVE · CROUCH LOCKS · DOUBLE-TAP DASH</div>
-            <div><kbd>W</kbd>/<kbd>SPACE</kbd> JUMP · AIR DIRECTION LOCKED</div>
-            <div><kbd>S</kbd> CROUCH (NO MOVE) · CROUCH+ATTACK = LOW</div>
-            <div><kbd>U</kbd>/<kbd>I</kbd>/<kbd>O</kbd> JAB · CROSS · ELBOW</div>
-            <div><kbd>J</kbd>/<kbd>K</kbd>/<kbd>L</kbd> SNAP · ROUNDHOUSE · AXE</div>
-            <div style="grid-column:1/-1"><kbd>6</kbd>&gt;<kbd>2</kbd>&gt;<kbd>3</kbd> + <kbd>U</kbd>/<kbd>I</kbd>/<kbd>O</kbd> RISING UPPERCUT · COUNTERS JUMP-INS</div>
-            <div style="grid-column:1/-1"><kbd>2</kbd>&gt;<kbd>1</kbd>&gt;<kbd>4</kbd> + HOLD <kbd>U</kbd>/<kbd>I</kbd>/<kbd>O</kbd> CHARGEABLE BLUE FIREBALL</div>
-            <div style="grid-column:1/-1"><kbd>U</kbd> + <kbd>J</kbd> GRAB &amp; THROW (HOLD BACK TO SWITCH SIDES)</div>
-            <div style="grid-column:1/-1"><kbd>Y</kbd> DRIVE IMPACT · 1S STARTUP · 3-HIT ARMOR · 35 SURGE</div>
-            <div><kbd>P</kbd> PULSE · <kbd>ENTER</kbd> SUPER</div>
-            <div>BACKWALK BLOCKS ON HIT: <kbd>A</kbd> LEFT / <kbd>D</kbd> RIGHT · <kbd>R</kbd> PARRY</div>
-          </div>
+          <div class="panel-heading"><strong><span class="step-number">01</span>Select Mode</strong><small>5 FIGHTERS · FULL MOVESETS</small></div>
+          <p style="margin:0 0 14px;color:#aeb4cf;font-size:12px;line-height:1.5">Pick your mode below, then choose from <strong>Akuma, Cammy, Juri, Ryu, or Chun-Li</strong> on the character select screen.</p>
+          <button id="start-button" class="start-button" type="button">TRAINING MODE <span>↗</span></button>
+          <button id="online-button" class="online-button" type="button">ONLINE ROOMS</button>
+          <button id="menu-controls-button" class="online-button" type="button">CONTROL MANUAL</button>
         </div>
       </div>
     </section>
 
-    <section id="online-screen" class="screen" hidden aria-label="Online private room">
+    <section id="select-screen" class="screen" hidden aria-label="Character select">
+      <div class="select-card">
+        <div class="select-header">
+          <div>
+            <div class="result-eyebrow" id="select-eyebrow">TRAINING MODE · CHARACTER SELECT</div>
+            <h2>Choose Your Fighter</h2>
+          </div>
+          <button id="select-back-button" type="button" style="min-height:34px;padding:0 14px;border-radius:7px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);cursor:pointer;font-size:9px;font-weight:900;letter-spacing:.12em">BACK</button>
+        </div>
+        <div id="select-roster" class="select-roster" role="listbox" aria-label="Playable fighters"></div>
+        <div class="select-detail">
+          <div>
+            <h3 id="select-fighter-title">RYU</h3>
+            <p id="select-fighter-desc"></p>
+          </div>
+          <div>
+            <div class="result-eyebrow" style="margin-bottom:6px">SIGNATURE SPECIALS &amp; SUPER</div>
+            <ul id="select-fighter-moves" class="select-moves-list"></ul>
+          </div>
+        </div>
+        <div class="select-footer">
+          <div id="select-opponent-wrap" class="select-opponent-row">
+            <label for="select-opponent">OPPONENT:</label>
+            <select id="select-opponent">
+              <option value="akuma">AKUMA</option>
+              <option value="cammy">CAMMY</option>
+              <option value="juri">JURI</option>
+              <option value="ryu">RYU</option>
+              <option value="chunli">CHUN-LI</option>
+            </select>
+          </div>
+          <button id="select-confirm-button" class="start-button" type="button" style="margin-top:0;width:auto;min-width:220px">ENTER RING <span>↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="online-screen" class="screen" hidden aria-label="Online room">
       <div class="online-card">
-        <div class="result-eyebrow">ROOM-CODE MULTIPLAYER</div>
+        <div class="result-eyebrow">ONLINE MULTIPLAYER</div>
         <h2>Find a rival.</h2>
-        <p>Choose a fighter on the title screen, create a private room, then share its code. Your opponent can enter that code to join.</p>
+        <p>Choose your fighter, set your room to Private or Public, or join an open public room below.</p>
         <p id="online-status" class="online-status" aria-live="polite">Connecting to the room service…</p>
         <div id="online-setup">
+          <div class="visibility-toggle" role="group" aria-label="Room visibility">
+            <button id="vis-private-btn" class="visibility-btn active" type="button" data-vis="private" aria-pressed="true">PRIVATE (CODE ONLY)</button>
+            <button id="vis-public-btn" class="visibility-btn" type="button" data-vis="public" aria-pressed="false">PUBLIC (OPEN LIST)</button>
+          </div>
           <div class="online-row"><button id="online-create-button" class="primary" type="button">CREATE PRIVATE ROOM</button></div>
           <div class="online-row"><input id="room-code-input" class="room-code-input" type="text" inputmode="text" autocomplete="off" maxlength="8" placeholder="ROOM CODE" aria-label="Room code"><button id="online-join-button" type="button">JOIN ROOM</button></div>
+          <div class="public-rooms">
+            <div class="public-rooms-header"><span>OPEN PUBLIC ROOMS</span><span id="public-rooms-count">0 OPEN</span></div>
+            <div id="public-rooms-list" class="public-rooms-list"><div class="public-room-empty">No open public rooms right now.</div></div>
+          </div>
         </div>
         <div id="online-waiting" hidden>
-          <div class="result-eyebrow">SHARE THIS CODE</div>
+          <div class="result-eyebrow" id="online-waiting-eyebrow">SHARE THIS CODE</div>
           <div id="room-code-display" class="room-code-display">------</div>
           <div class="online-row"><button id="copy-room-code" type="button">COPY ROOM CODE</button></div>
           <p id="online-waiting-text">Waiting for your opponent to join…</p>
@@ -437,7 +487,7 @@
               <li><kbd>A</kbd>/<kbd>D</kbd> Move · Double-tap to Dash (17 Surge)</li>
               <li><kbd>W</kbd>/<kbd>SPACE</kbd> Jump · Can jump over opponent</li>
               <li><kbd>S</kbd> Crouch · Locks movement · Crouch + Attack = Low</li>
-              <li><b>Hold Back</b> (<kbd>A</kbd> left / <kbd>D</kbd> right) Blocks on hit</li>
+              <li><b>Hold Back</b> (<kbd>A</kbd> left / <kbd>D</kbd> right) Blocks all damage (costs Surge)</li>
               <li><kbd>R</kbd> Clean Parry · Restores Surge &amp; Super</li>
             </ul>
           </div>
@@ -458,6 +508,8 @@
               <li><kbd>6</kbd>&gt;<kbd>2</kbd>&gt;<kbd>3</kbd> + <kbd>U</kbd>/<kbd>I</kbd>/<kbd>O</kbd> Rising Uppercut (Light/Med/Heavy · Anti-Air)</li>
               <li><kbd>2</kbd>&gt;<kbd>1</kbd>&gt;<kbd>4</kbd> + Hold <kbd>U</kbd>/<kbd>I</kbd>/<kbd>O</kbd> Chargeable Blue Fireball</li>
               <li><kbd>2</kbd>&gt;<kbd>1</kbd>&gt;<kbd>4</kbd> + <b>2 Punches</b> EX Fireball (25 Surge · Blockable)</li>
+              <li><kbd>2</kbd>&gt;<kbd>1</kbd>&gt;<kbd>4</kbd> + <kbd>J</kbd>/<kbd>K</kbd>/<kbd>L</kbd> Spinning Tornado Kick (Light/Med/Heavy)</li>
+              <li><kbd>2</kbd>&gt;<kbd>1</kbd>&gt;<kbd>4</kbd> + <b>2 Kicks</b> EX Tornado Kick (25 Surge · Knockdown)</li>
               <li><kbd>P</kbd> Pulse Projectile (21 Surge)</li>
               <li><kbd>Y</kbd> Drive Impact (35 Surge · 1s startup · 3-hit armor)</li>
               <li><kbd>ENTER</kbd> Overdrive Super (100% Super)</li>
@@ -507,13 +559,16 @@
   <script>
   (() => {
     'use strict';
-    const W = 1280, H = 720, FLOOR = 580, MAX_HEALTH = 125;
+    const W = 1280, H = 720, FLOOR = 580, MAX_HEALTH = 125, MAX_SUPER = 300;
     const GRAB_PICKUP_TIME = .22, GRAB_TARGET_OFFSET = 54, GRAB_LIFT_HEIGHT = 104, GRAB_THROW_VX = 430, GRAB_THROW_VY = -540;
     const DRIVE_IMPACT_COST = 35;
     const CAMERA_ZOOM = 1.25, CAMERA_MIN_ZOOM = 1, CAMERA_FIT_PADDING = 130, PLAYFIELD_EDGE = 84;
     const FIGHTER_SCALE = 1.09 * 1.2;
     let gameMode = 'training';
     let onlineSocket = null, onlineRoomCode = '', onlineLocalSlot = 0, onlinePlayers = [];
+    let roomVisibility = 'private';
+    const publicRoomsListNode = document.getElementById('public-rooms-list');
+    const publicRoomsCountNode = document.getElementById('public-rooms-count');
     let onlineRemoteInput = { axis: 0, backHeld: false, crouch: false };
     let onlineRemoteInputAt = 0, onlineInputSeq = 0, onlineSnapshotSeq = 0;
     let onlineInputClock = 0, onlineSnapshotClock = 0, onlineRemoteApplying = false;
@@ -522,6 +577,9 @@
     const frame = document.getElementById('frame');
     const hud = document.getElementById('hud');
     const menuScreen = document.getElementById('menu-screen');
+    const selectScreen = document.getElementById('select-screen');
+    const selectRosterNode = document.getElementById('select-roster');
+    const selectOpponentSelect = document.getElementById('select-opponent');
     const onlineScreen = document.getElementById('online-screen');
     const onlineStatusNode = document.getElementById('online-status');
     const onlineSetupNode = document.getElementById('online-setup');
@@ -542,20 +600,81 @@
     const floaters = [];
     const projectiles = [];
     const FIGHTERS = {
-      juno: { name: 'JUNO', role: 'TEMPO STRIKER', primary: '#27cfe2', accent: '#ffe184', dark: '#10273a', skin: '#d68b68', hair: '#12243a', glow: '#42e9f2', stat: 'quick' },
-      rook: { name: 'ROOK', role: 'PRESSURE BREAKER', primary: '#d64077', accent: '#f6c16b', dark: '#2c1b31', skin: '#b9795c', hair: '#e5dcd0', glow: '#ff5c9e', stat: 'heavy' }
+      akuma: {
+        name: 'AKUMA', gender: 'male', role: 'SATSUI NO HADO', speed: 300,
+        primary: '#2c1f33', accent: '#ff3b5c', dark: '#140c1a', skin: '#c47b5c', hair: '#c92a3e', glow: '#ff4268', stat: 'heavy',
+        desc: 'Ruthless martial artist who has embraced the Satsui no Hado. Combines Gou Hadoken, airborne Zanku Hadoken, Gou Shoryuken, Tatsumaki, Demon Raid, Ashura Senku, and Adamant Flame.',
+        moves: [
+          '<b>Gou Hadoken:</b> 236 + U/I/O (Air: Zanku Hadoken)',
+          '<b>Gou Shoryuken:</b> 623 + U/I/O (Anti-Air)',
+          '<b>Tatsumaki:</b> 214 + J/K/L (+ EX with 2 Kicks)',
+          '<b>Demon Raid:</b> 236 + J/K/L · <b>Adamant Flame:</b> 214 + U/I/O',
+          '<b>Ashura Senku:</b> 22 + J/K/L (Teleport) · <b>Super:</b> ENTER'
+        ]
+      },
+      cammy: {
+        name: 'CAMMY', role: 'DELTA RED', speed: 326,
+        primary: '#1f7a58', accent: '#ff4f6d', dark: '#112a24', skin: '#e3ad8c', hair: '#f4d36c', glow: '#4cf2a8', stat: 'quick',
+        desc: 'British Delta Red special forces operative famed for blinding speed, Spiral Arrow ground drills, Cannon Spike anti-airs, Quick Spin Knuckle, and Hooligan Combination.',
+        moves: [
+          '<b>Spiral Arrow:</b> 236 + J/K/L (Low horizontal drill)',
+          '<b>Cannon Spike:</b> 623 + J/K/L (Rising anti-air kick)',
+          '<b>Quick Spin Knuckle:</b> 214 + U/I/O (Spinning backfist)',
+          '<b>Hooligan Combination:</b> 236 + U/I/O (Aerial leap)',
+          '<b>Delta Red Assault:</b> ENTER (Super Art)'
+        ]
+      },
+      juri: {
+        name: 'JURI', role: 'FUHA TAEKWONDO', speed: 316,
+        primary: '#78288c', accent: '#ff52c2', dark: '#1b0f26', skin: '#e2ae93', hair: '#1d1629', glow: '#df5cff', stat: 'quick',
+        desc: 'Unpredictable South Korean Taekwondo fighter powered by Fuha Stock. Mixes low Saihasho blasts, Ankensatsu dive axes, Go Ohsatsu overheads, Tensenrin rising spins, and Shiku-sen divekicks.',
+        moves: [
+          '<b>Saihasho / Ankensatsu / Go Ohsatsu:</b> 236 + J / K / L',
+          '<b>Fuhajin:</b> 214 + J/K/L (Builds Fuha Stock)',
+          '<b>Tensenrin:</b> 623 + U/I/O (Rising anti-air spin)',
+          '<b>Shiku-sen:</b> Air 214 + J/K/L (Diagonal divekick)',
+          '<b>Kaisen Dankai Raku:</b> ENTER (Super Art)'
+        ]
+      },
+      ryu: {
+        name: 'RYU', gender: 'male', role: 'ANSATSUKEN MASTER', speed: 294,
+        primary: '#e3e8f2', accent: '#e63946', dark: '#1a2030', skin: '#d89471', hair: '#1d1a21', glow: '#4be7f4', stat: 'balanced',
+        desc: 'Disciplined Ansatsuken martial artist focused on fundamentals, chargeable Hadoken fireballs, Shoryuken anti-airs, Tatsumaki kicks, High Blade Kick, Hashogeki palm bursts, and Denjin Charge.',
+        moves: [
+          '<b>Hadoken:</b> 236 or 214 + Hold U/I/O (Chargeable + EX)',
+          '<b>Shoryuken:</b> 623 + U/I/O (L/M/H Anti-Air)',
+          '<b>Tatsumaki:</b> 214 + J/K/L (+ EX with 2 Kicks)',
+          '<b>High Blade Kick:</b> 236 + J/K/L · <b>Denjin Charge:</b> 22 + U/I/O',
+          '<b>Shinku Hadoken:</b> ENTER (Super Art)'
+        ]
+      },
+      chunli: {
+        name: 'CHUN-LI', gender: 'female', role: 'INTERPOL KICKER', speed: 312,
+        primary: '#1f6bd6', accent: '#ffd86b', dark: '#10244a', skin: '#e2aa8b', hair: '#1b1621', glow: '#55c6ff', stat: 'quick',
+        desc: 'Interpol officer renowned for lightning-fast kicks, Kikoken projectiles, Hundred Lightning Kicks, Spinning Bird Kick, Hazanshu overheads, Tensho Kicks, and Serenity Stream.',
+        moves: [
+          '<b>Kikoken:</b> 236 + U/I/O (Blue energy projectile)',
+          '<b>Hundred Lightning Kicks:</b> 236 + J/K/L (Ground & Air)',
+          '<b>Spinning Bird Kick:</b> 623 + J/K/L (Anti-Air spin)',
+          '<b>Hazanshu:</b> 214 + J/K/L (Overhead) · <b>Tensho Kicks:</b> 22 + J/K/L',
+          '<b>Serenity Stream:</b> 214 + U/I/O · <b>Kikosho:</b> ENTER'
+        ]
+      }
     };
+    const FIGHTER_KEYS = Object.keys(FIGHTERS);
     const DIRECTIONS = {
       1: { name: 'BACK-DOWN', arrow: '↙' }, 2: { name: 'DOWN', arrow: '↓' }, 3: { name: 'DOWN-FWD', arrow: '↘' },
       4: { name: 'BACK', arrow: '←' }, 5: { name: 'NEUTRAL', arrow: '·' }, 6: { name: 'FORWARD', arrow: '→' },
       7: { name: 'UP-BACK', arrow: '↖' }, 8: { name: 'UP / JUMP', arrow: '↑' }, 9: { name: 'UP-FWD', arrow: '↗' }
     };
     let state = 'menu';
-    let selectedFighter = 'juno';
+    let selectedFighter = 'ryu';
+    let selectedOpponent = 'akuma';
+    let pendingSelectMode = 'training';
     let botActive = false;
     const botToggleButton = document.getElementById('bot-toggle-button');
     let player, rival;
-    let cameraX = W / 2, cameraZoom = CAMERA_ZOOM;
+    let cameraX = W / 2, cameraY = H / 2, cameraZoom = CAMERA_ZOOM, cameraLetterbox = 0;
     let timer = 90;
     let intro = 0;
     let shake = 0;
@@ -575,8 +694,9 @@
     const lastGrabKeyPress = { u: 0, j: 0 };
 
     function makeFighter(type, isPlayer, x, isDummy = gameMode === 'training' && !isPlayer) {
+      const safeType = FIGHTERS[type] ? type : 'ryu';
       return {
-        type, meta: FIGHTERS[type], isPlayer, x, y: FLOOR, vx: 0, vy: 0, facing: isPlayer ? 1 : -1,
+        type: safeType, meta: FIGHTERS[safeType], isPlayer, x, y: FLOOR, vx: 0, vy: 0, facing: isPlayer ? 1 : -1,
         health: MAX_HEALTH, drive: 100, super: 0, attack: null, stun: 0, parryTime: 0, invuln: 0,
         dashTime: 0, dashDir: 0, blockTimer: 0, blocking: false, backWalking: false, crouching: false, moving: false,
         isTrainingDummy: Boolean(isDummy), trainingAnchor: isDummy ? x : null,
@@ -584,11 +704,11 @@
         knockdownTime: 0, knockdownDuration: 0, getupTime: 0, jumpDirection: 0,
         throwPhase: null, throwTime: 0, throwPickupDuration: GRAB_PICKUP_TIME, throwOwner: null, throwDirection: 0,
         throwStartX: x, throwStartY: FLOOR, throwKnockoutPending: false,
-        driveImpactWallStun: false, driveImpactWallTime: 0, state: 'idle'
+        driveImpactWallStun: false, driveImpactWallTime: 0, fuhaStock: 0, denjinCharged: false, fengShuiTime: 0, state: 'idle'
       };
     }
     function resetPreview() {
-      const other = selectedFighter === 'juno' ? 'rook' : 'juno';
+      const other = selectedOpponent && FIGHTERS[selectedOpponent] ? selectedOpponent : (selectedFighter === 'ryu' ? 'akuma' : 'ryu');
       player = makeFighter(selectedFighter, true, 385);
       rival = makeFighter(other, false, 895);
       player.facing = 1; rival.facing = -1;
@@ -647,24 +767,137 @@
       }
       return false;
     }
-    function hasFireballMotion(f) {
-      if (!f || f.y < FLOOR - 1 || f.vy < 0) return false;
-      const now = performance.now(), windowMs = 450;
+    function hasMotionSequence(f, targetSeq, allowAir = false) {
+      if (!f) return false;
+      if (!allowAir && (f.y < FLOOR - 1 || f.vy < 0)) return false;
+      const now = performance.now(), windowMs = 460;
       const current = getDirectionNumber();
       const recent = motionBuffer.filter(e => now - e.time <= windowMs);
       if (!recent.length || recent[recent.length - 1].dir !== current) recent.push({ dir: current, time: now });
       const seq = recent.map(e => ({ dir: normalizeFacingDir(e.dir, f.facing), time: e.time }));
       let stage = 0, lastMatchTime = 0;
       for (const entry of seq) {
-        if (stage === 0 && entry.dir === 2) stage = 1;
-        else if (stage === 1 && entry.dir === 1) stage = 2;
-        else if (stage === 2 && entry.dir === 4) { stage = 3; lastMatchTime = entry.time; }
+        if (entry.dir === targetSeq[stage]) {
+          stage += 1;
+          lastMatchTime = entry.time;
+          if (stage >= targetSeq.length) break;
+        }
       }
-      if (stage === 3 && now - lastMatchTime <= 180) {
+      if (stage >= targetSeq.length && now - lastMatchTime <= 190) {
         motionBuffer.length = 0;
         return true;
       }
       return false;
+    }
+    function hasDoubleMotion(f, halfSeq, allowAir = false) {
+      if (!f) return false;
+      if (!allowAir && (f.y < FLOOR - 1 || f.vy < 0)) return false;
+      const now = performance.now(), windowMs = 760;
+      const current = getDirectionNumber();
+      const recent = motionBuffer.filter(e => now - e.time <= windowMs);
+      if (!recent.length || recent[recent.length - 1].dir !== current) recent.push({ dir: current, time: now });
+      const seq = recent.map(e => ({ dir: normalizeFacingDir(e.dir, f.facing), time: e.time }));
+      const full = [...halfSeq, ...halfSeq];
+      let stage = 0, lastMatchTime = 0;
+      for (const entry of seq) {
+        if (entry.dir === full[stage]) {
+          stage += 1;
+          lastMatchTime = entry.time;
+          if (stage >= full.length) break;
+        }
+      }
+      if (stage >= full.length && now - lastMatchTime <= 220) {
+        motionBuffer.length = 0;
+        return true;
+      }
+      return false;
+    }
+    function hasQcfMotion(f, allowAir = false) { return hasMotionSequence(f, [2, 3, 6], allowAir); }
+    function hasQcbMotion(f, allowAir = false) { return hasMotionSequence(f, [2, 1, 4], allowAir); }
+    function hasDoubleDownMotion(f) { return hasMotionSequence(f, [2, 5, 2], false) || hasMotionSequence(f, [2, 2], false); }
+    function resolveCharacterSpecial(f, k, isPunch, heldCount) {
+      const airborne = f.y < FLOOR - 1 || f.vy < 0;
+      const t = f.type;
+      // Check 236236 / 214214 Super Arts first (Levels 1, 2, 3)
+      const qcf2 = hasDoubleMotion(f, [2, 3, 6], true);
+      const qcb2 = hasDoubleMotion(f, [2, 1, 4], true);
+      if (qcf2 || qcb2) {
+        if (t === 'akuma') {
+          if (qcf2 && isPunch && f.super >= 100) return 'super1';
+          if (qcb2 && isPunch && !airborne && f.super >= 200) return 'super2';
+          if (qcf2 && !isPunch && !airborne && f.super >= 300) return 'super3';
+        } else if (t === 'cammy') {
+          if (qcf2 && !isPunch && !airborne && f.super >= 100) return 'super1';
+          if (qcb2 && !isPunch && f.super >= 200) return 'super2';
+          if (qcf2 && isPunch && !airborne && f.super >= 300) return 'super3';
+        } else if (t === 'juri') {
+          if (qcf2 && !isPunch && !airborne && f.super >= 100) return 'super1';
+          if (qcf2 && isPunch && !airborne && f.super >= 200) return 'super2';
+          if (qcb2 && !isPunch && !airborne && f.super >= 300) return 'super3';
+        } else if (t === 'chunli') {
+          if (qcf2 && isPunch && f.super >= 100) return 'super1';
+          if (qcf2 && !isPunch && !airborne && f.super >= 200) return 'super2';
+          if (qcb2 && !isPunch && !airborne && f.super >= 300) return 'super3';
+        } else {
+          // Ryu
+          if (qcf2 && isPunch && !airborne && f.super >= 100) return 'super1';
+          if (qcb2 && isPunch && !airborne && f.super >= 200) return 'super2';
+          if (qcf2 && !isPunch && !airborne && f.super >= 300) return 'super3';
+        }
+      }
+      const dp = hasUppercutMotion(f);
+      const qcf = hasQcfMotion(f, true);
+      const qcb = hasQcbMotion(f, true);
+      const dd = !airborne && hasDoubleDownMotion(f);
+
+      if (t === 'akuma') {
+        if (isPunch) {
+          if (dp) return k === 'u' ? 'uppercutLight' : k === 'i' ? 'uppercutMedium' : 'uppercutHeavy';
+          if (qcf) return airborne ? 'zankuHadoken' : (heldCount >= 2 ? 'exFireball' : 'fireball');
+          if (qcb && !airborne) return 'adamantFlame';
+        } else {
+          if (qcb) return heldCount >= 2 ? 'tornadoEx' : (k === 'j' ? 'tornadoLight' : k === 'k' ? 'tornadoMedium' : 'tornadoHeavy');
+          if (qcf && !airborne) return 'demonRaid';
+          if (dd) return 'ashuraSenku';
+        }
+      } else if (t === 'cammy') {
+        if (isPunch) {
+          if (qcb && !airborne) return 'spinKnuckle';
+          if (qcf && !airborne) return 'hooligan';
+        } else {
+          if (dp) return k === 'j' ? 'uppercutLight' : k === 'k' ? 'uppercutMedium' : 'uppercutHeavy';
+          if (qcf && !airborne) return 'spiralArrow';
+          if (qcb && airborne) return 'cannonStrike';
+        }
+      } else if (t === 'juri') {
+        if (isPunch) {
+          if (dp) return k === 'u' ? 'uppercutLight' : k === 'i' ? 'uppercutMedium' : 'uppercutHeavy';
+        } else {
+          if (qcf && !airborne) return k === 'j' ? 'saihasho' : k === 'k' ? 'ankensatsu' : 'goOhsatsu';
+          if (qcb && !airborne) return 'fuhajin';
+          if (qcb && airborne) return 'cannonStrike';
+        }
+      } else if (t === 'chunli') {
+        if (isPunch) {
+          if (qcf && !airborne) return heldCount >= 2 ? 'exFireball' : 'fireball';
+          if (qcb && !airborne) return 'serenityStream';
+        } else {
+          if (dp || dd) return k === 'j' ? 'uppercutLight' : k === 'k' ? 'uppercutMedium' : 'uppercutHeavy';
+          if (qcf) return 'lightningKicks';
+          if (qcb && !airborne) return 'hazanshu';
+        }
+      } else {
+        // Ryu (default)
+        if (isPunch) {
+          if (dp) return k === 'u' ? 'uppercutLight' : k === 'i' ? 'uppercutMedium' : 'uppercutHeavy';
+          if ((qcf || qcb) && !airborne) return heldCount >= 2 ? 'exFireball' : 'fireball';
+          if (dd) return 'denjinCharge';
+        } else {
+          if (qcb) return heldCount >= 2 ? 'tornadoEx' : (k === 'j' ? 'tornadoLight' : k === 'k' ? 'tornadoMedium' : 'tornadoHeavy');
+          if (qcf && !airborne) return 'highBladeKick';
+        }
+      }
+      return null;
     }
     function updateDirectionDisplay(number, reset = false) {
       if (reset) { inputHistory.length = 0; motionBuffer.length = 0; lastLoggedDirection = null; shownDirection = null; }
@@ -695,8 +928,8 @@
       gameMode = mode;
       onlineLocalSlot = slot;
       const localType = mode === 'online' ? (fighters[slot] || selectedFighter) : selectedFighter;
-      const otherType = mode === 'online' ? (fighters[1 - slot] || (localType === 'juno' ? 'rook' : 'juno'))
-        : (localType === 'juno' ? 'rook' : 'juno');
+      const otherType = mode === 'online' ? (fighters[1 - slot] || (localType === 'ryu' ? 'akuma' : 'ryu'))
+        : (FIGHTERS[selectedOpponent] ? selectedOpponent : (localType === 'ryu' ? 'akuma' : 'ryu'));
       const localX = mode === 'online' && slot === 1 ? 910 : 370;
       const remoteX = localX === 370 ? 910 : 370;
       player = makeFighter(localType, true, localX, false);
@@ -709,7 +942,7 @@
       onlineInputClock = 0; onlineSnapshotClock = 0; onlineSnapshotSeq = 0; onlineInputSeq = 0;
       lastDirectionTap.a = 0; lastDirectionTap.d = 0; lastGrabTouchPress.u = 0; lastGrabTouchPress.j = 0;
       state = 'fight';
-      menuScreen.hidden = true; onlineScreen.hidden = true; pauseScreen.hidden = true; overScreen.hidden = true; controlsScreen.hidden = true;
+      menuScreen.hidden = true; selectScreen.hidden = true; onlineScreen.hidden = true; pauseScreen.hidden = true; overScreen.hidden = true; controlsScreen.hidden = true;
       hud.hidden = false; document.getElementById('fight-hint').hidden = true; controlsButton.hidden = false;
       document.getElementById('p1-tag').textContent = mode === 'training' ? 'PLAYER ONE' : 'YOU';
       document.getElementById('p2-tag').textContent = mode === 'training' ? 'TRAINING DUMMY' : 'OPPONENT';
@@ -757,7 +990,7 @@
       if (gameMode === 'online') sendOnlineMessage({ type: 'leave' });
       gameMode = 'training'; onlineRoomCode = ''; onlinePlayers = [];
       state = 'menu'; keys.clear();
-      pauseScreen.hidden = true; overScreen.hidden = true; onlineScreen.hidden = true; controlsScreen.hidden = true; menuScreen.hidden = false;
+      pauseScreen.hidden = true; overScreen.hidden = true; onlineScreen.hidden = true; selectScreen.hidden = true; controlsScreen.hidden = true; menuScreen.hidden = false;
       onlineSetupNode.hidden = false; onlineWaitingNode.hidden = true;
       document.getElementById('online-leave-button').hidden = true;
       hud.hidden = true; document.getElementById('fight-hint').hidden = true;
@@ -780,7 +1013,7 @@
       }
     }
     function openControlsManual() {
-      if (state !== 'fight') return;
+      if (state !== 'fight' && state !== 'menu') return;
       controlsScreen.hidden = false;
       keys.clear();
     }
@@ -808,8 +1041,42 @@
       try { onlineSocket.send(JSON.stringify(message)); return true; }
       catch { setOnlineStatus('Could not send to the room server. Reconnect and try again.', true); return false; }
     }
+    function renderPublicRooms(list) {
+      const items = Array.isArray(list) ? list : [];
+      publicRoomsCountNode.textContent = `${items.length} OPEN`;
+      publicRoomsListNode.replaceChildren();
+      if (!items.length) {
+        const empty = document.createElement('div');
+        empty.className = 'public-room-empty';
+        empty.textContent = 'No open public rooms right now.';
+        publicRoomsListNode.appendChild(empty);
+        return;
+      }
+      for (const room of items) {
+        const row = document.createElement('div');
+        row.className = 'public-room-item';
+        const info = document.createElement('div');
+        const codeEl = document.createElement('b');
+        codeEl.textContent = room.code;
+        const hostEl = document.createElement('span');
+        hostEl.textContent = ` · ${(room.hostFighter || 'juno').toUpperCase()}`;
+        info.appendChild(codeEl); info.appendChild(hostEl);
+        const joinBtn = document.createElement('button');
+        joinBtn.type = 'button'; joinBtn.textContent = 'JOIN';
+        joinBtn.addEventListener('click', () => {
+          roomCodeInput.value = room.code;
+          joinOnlineRoom();
+        });
+        row.appendChild(info); row.appendChild(joinBtn);
+        publicRoomsListNode.appendChild(row);
+      }
+    }
     function connectOnlineSocket() {
-      if (onlineSocket && onlineSocket.readyState === 1) { setOnlineStatus('Connected. Create a room or enter a code.'); return; }
+      if (onlineSocket && onlineSocket.readyState === 1) {
+        setOnlineStatus('Connected. Create a room or join one below.');
+        sendOnlineMessage({ type: 'list-rooms' });
+        return;
+      }
       if (onlineSocket && onlineSocket.readyState === 0) return;
       if (!window.location || !window.location.host || typeof WebSocket === 'undefined') {
         setOnlineStatus('Open this game through the online server URL to use room matchmaking.', true); return;
@@ -818,7 +1085,12 @@
       const socket = new WebSocket(`${scheme}//${window.location.host}/ws`);
       onlineSocket = socket;
       setOnlineStatus('Connecting to room server…');
-      socket.onopen = () => { if (onlineSocket === socket) setOnlineStatus('Connected. Create a room or enter a code.'); };
+      socket.onopen = () => {
+        if (onlineSocket === socket) {
+          setOnlineStatus('Connected. Create a room or join one below.');
+          sendOnlineMessage({ type: 'list-rooms' });
+        }
+      };
       socket.onmessage = event => {
         try { handleOnlineMessage(JSON.parse(event.data)); }
         catch { setOnlineStatus('Received an unreadable room-server message.', true); }
@@ -933,9 +1205,14 @@
     }
     function handleOnlineMessage(message) {
       if (!message || typeof message.type !== 'string') return;
+      if (message.type === 'room-list') {
+        renderPublicRooms(message.rooms); return;
+      }
       if (message.type === 'room-created') {
-        showWaitingRoom(message.room, 'Waiting for the second player to join…');
-        setOnlineStatus(`Room ${message.room} is ready to share.`); return;
+        const isPublic = message.visibility === 'public';
+        document.getElementById('online-waiting-eyebrow').textContent = isPublic ? 'PUBLIC ROOM · OPEN TO ANYONE' : 'PRIVATE ROOM · SHARE THIS CODE';
+        showWaitingRoom(message.room, isPublic ? 'Listed in Open Public Rooms. Waiting for an opponent…' : 'Waiting for the second player to join…');
+        setOnlineStatus(`${isPublic ? 'Public' : 'Private'} room ${message.room} is ready.`); return;
       }
       if (message.type === 'match-ready') {
         onlineRoomCode = message.room; onlinePlayers = message.players || []; onlineLocalSlot = message.slot;
@@ -997,22 +1274,70 @@
       setOnlineStatus('Connected. Create a room or enter a code.');
     }
 
-    document.querySelectorAll('.fighter-card').forEach(button => {
-      button.addEventListener('click', () => {
-        selectedFighter = button.dataset.fighter;
-        document.querySelectorAll('.fighter-card').forEach(card => {
-          const chosen = card === button;
-          card.classList.toggle('selected', chosen);
-          card.setAttribute('aria-pressed', chosen ? 'true' : 'false');
+    function renderCharacterSelect() {
+      selectRosterNode.replaceChildren();
+      for (const key of FIGHTER_KEYS) {
+        const meta = FIGHTERS[key];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'select-fighter-btn' + (selectedFighter === key ? ' selected' : '');
+        btn.style.setProperty('--accent', meta.glow);
+        btn.setAttribute('aria-pressed', selectedFighter === key ? 'true' : 'false');
+        btn.innerHTML = `<div class="select-swatch"></div><b>${meta.name}</b><small>${meta.role}</small>`;
+        btn.addEventListener('click', () => {
+          selectedFighter = key;
+          renderCharacterSelect();
+          resetPreview();
         });
-        resetPreview();
+        selectRosterNode.appendChild(btn);
+      }
+      const cur = FIGHTERS[selectedFighter] || FIGHTERS.ryu;
+      document.getElementById('select-fighter-title').textContent = `${cur.name} · ${cur.role}`;
+      document.getElementById('select-fighter-title').style.color = cur.glow;
+      document.getElementById('select-fighter-desc').textContent = cur.desc;
+      const movesUl = document.getElementById('select-fighter-moves');
+      movesUl.innerHTML = cur.moves.map(m => `<li>${m}</li>`).join('');
+      selectOpponentSelect.value = selectedOpponent;
+    }
+    function openCharacterSelect(mode) {
+      pendingSelectMode = mode;
+      menuScreen.hidden = true;
+      onlineScreen.hidden = true;
+      selectScreen.hidden = false;
+      const isOnline = mode === 'online';
+      document.getElementById('select-eyebrow').textContent = isOnline ? 'ONLINE LOBBY · CHARACTER SELECT' : 'TRAINING MODE · CHARACTER SELECT';
+      document.getElementById('select-opponent-wrap').hidden = isOnline;
+      document.getElementById('select-confirm-button').innerHTML = isOnline ? 'CONTINUE TO LOBBY <span>↗</span>' : 'ENTER RING <span>↗</span>';
+      renderCharacterSelect();
+    }
+    selectOpponentSelect.addEventListener('change', () => {
+      selectedOpponent = selectOpponentSelect.value;
+      resetPreview();
+    });
+    document.getElementById('select-back-button').addEventListener('click', () => {
+      selectScreen.hidden = true; menuScreen.hidden = false;
+    });
+    document.getElementById('select-confirm-button').addEventListener('click', () => {
+      selectScreen.hidden = true;
+      if (pendingSelectMode === 'online') openOnlineScreen();
+      else startMatch();
+    });
+    document.getElementById('start-button').addEventListener('click', () => openCharacterSelect('training'));
+    document.getElementById('online-button').addEventListener('click', () => openCharacterSelect('online'));
+    document.querySelectorAll('.visibility-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        roomVisibility = btn.dataset.vis === 'public' ? 'public' : 'private';
+        document.querySelectorAll('.visibility-btn').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        document.getElementById('online-create-button').textContent = roomVisibility === 'public' ? 'CREATE PUBLIC ROOM' : 'CREATE PRIVATE ROOM';
       });
     });
-    document.getElementById('start-button').addEventListener('click', startMatch);
-    document.getElementById('online-button').addEventListener('click', openOnlineScreen);
     document.getElementById('online-create-button').addEventListener('click', () => {
-      if (!sendOnlineMessage({ type: 'create', fighter: selectedFighter })) setOnlineStatus('Connect to the room server before creating a room.', true);
-      else setOnlineStatus('Creating a private room…');
+      if (!sendOnlineMessage({ type: 'create', fighter: selectedFighter, visibility: roomVisibility })) setOnlineStatus('Connect to the room server before creating a room.', true);
+      else setOnlineStatus(`Creating a ${roomVisibility} room…`);
     });
     document.getElementById('online-join-button').addEventListener('click', joinOnlineRoom);
     document.getElementById('online-back-button').addEventListener('click', leaveRoomAndReturnToMenu);
@@ -1028,6 +1353,7 @@
     document.getElementById('pause-button').addEventListener('click', pauseMatch);
     botToggleButton.addEventListener('click', toggleBotActivity);
     controlsButton.addEventListener('click', openControlsManual);
+    document.getElementById('menu-controls-button').addEventListener('click', openControlsManual);
     document.getElementById('controls-close-button').addEventListener('click', closeControlsManual);
     document.getElementById('resume-button').addEventListener('click', pauseMatch);
     document.getElementById('pause-rematch').addEventListener('click', rematch);
@@ -1077,22 +1403,31 @@
           tryAction(player, 'exFireball');
           return;
         }
-        if (hasUppercutMotion(player)) {
-          tryAction(player, k === 'u' ? 'uppercutLight' : k === 'i' ? 'uppercutMedium' : 'uppercutHeavy');
-          return;
-        }
-        if (hasFireballMotion(player)) {
-          if (heldPunches >= 2) tryAction(player, 'exFireball');
-          else tryAction(player, 'fireball', k);
+        const specialMove = resolveCharacterSpecial(player, k, true, heldPunches);
+        if (specialMove) {
+          tryAction(player, specialMove, specialMove === 'fireball' ? k : 0);
           return;
         }
         if (k === 'u') tryAction(player, 'light');
         else if (k === 'i') tryAction(player, 'medium');
         else tryAction(player, 'heavy');
       }
-      else if (k === 'j') tryAction(player, 'lightKick');
-      else if (k === 'k') tryAction(player, 'mediumKick');
-      else if (k === 'l') tryAction(player, 'heavyKick');
+      else if (k === 'j' || k === 'k' || k === 'l') {
+        const heldKicks = ['j', 'k', 'l'].filter(x => keys.has(x)).length;
+        if (heldKicks >= 2 && player.attack?.family === 'tornado' && player.attack.kind !== 'tornadoEx' && !player.attack.hit && player.attack.elapsed <= .14) {
+          player.attack = null; player.state = 'idle';
+          tryAction(player, 'tornadoEx');
+          return;
+        }
+        const specialMove = resolveCharacterSpecial(player, k, false, heldKicks);
+        if (specialMove) {
+          tryAction(player, specialMove);
+          return;
+        }
+        if (k === 'j') tryAction(player, 'lightKick');
+        else if (k === 'k') tryAction(player, 'mediumKick');
+        else tryAction(player, 'heavyKick');
+      }
       else if (k === 'p') tryAction(player, 'special');
       else if (k === 'y') tryAction(player, 'driveImpact');
       else if (k === 'enter') tryAction(player, 'super');
@@ -1122,7 +1457,7 @@
           else if (state === 'over') returnToTitle();
           return;
         }
-        if (state === 'menu' && (k === 'enter' || k === 'space')) { startMatch(); return; }
+        if (state === 'menu' && controlsScreen.hidden && (k === 'enter' || k === 'space')) { startMatch(); return; }
         if (k === 'a' || k === 'd') registerDashTap(k);
         keyboardAction(k);
       }
@@ -1159,23 +1494,29 @@
         if (!player) return;
         const action = button.dataset.action;
         if (action === 'jump') { keys.add('space'); jump(player); }
-        else if ((action === 'light' || action === 'medium' || action === 'heavy') && hasUppercutMotion(player)) {
-          tryAction(player, action === 'light' ? 'uppercutLight' : action === 'medium' ? 'uppercutMedium' : 'uppercutHeavy');
-        }
-        else if ((action === 'light' || action === 'medium' || action === 'heavy') && hasFireballMotion(player)) {
+        else if (action === 'light' || action === 'medium' || action === 'heavy') {
           const k = action === 'light' ? 'u' : action === 'medium' ? 'i' : 'o';
-          keys.add(k);
-          tryAction(player, 'fireball', k);
-        }
-        else if (action === 'light' || action === 'lightKick') {
-          const chordKey = action === 'light' ? 'u' : 'j', otherKey = chordKey === 'u' ? 'j' : 'u';
-          const now = Date.now(), chord = lastGrabTouchPress[otherKey] > 0 && now - lastGrabTouchPress[otherKey] <= 120;
-          lastGrabTouchPress[chordKey] = now;
-          if (chord) {
-            lastGrabTouchPress.u = 0; lastGrabTouchPress.j = 0;
-            if (!tryGrabChord(player)) tryAction(player, action);
+          const sp = resolveCharacterSpecial(player, k, true, 1);
+          if (sp) { if (sp === 'fireball') keys.add(k); tryAction(player, sp, sp === 'fireball' ? k : 0); }
+          else if (action === 'light') {
+            const now = Date.now(), chord = lastGrabTouchPress.j > 0 && now - lastGrabTouchPress.j <= 120;
+            lastGrabTouchPress.u = now;
+            if (chord) { lastGrabTouchPress.u = 0; lastGrabTouchPress.j = 0; if (!tryGrabChord(player)) tryAction(player, action); }
+            else tryAction(player, action);
           } else tryAction(player, action);
-        } else tryAction(player, action);
+        }
+        else if (action === 'lightKick' || action === 'mediumKick' || action === 'heavyKick') {
+          const k = action === 'lightKick' ? 'j' : action === 'mediumKick' ? 'k' : 'l';
+          const sp = resolveCharacterSpecial(player, k, false, 1);
+          if (sp) tryAction(player, sp);
+          else if (action === 'lightKick') {
+            const now = Date.now(), chord = lastGrabTouchPress.u > 0 && now - lastGrabTouchPress.u <= 120;
+            lastGrabTouchPress.j = now;
+            if (chord) { lastGrabTouchPress.u = 0; lastGrabTouchPress.j = 0; if (!tryGrabChord(player)) tryAction(player, action); }
+            else tryAction(player, action);
+          } else tryAction(player, action);
+        }
+        else tryAction(player, action);
       });
       const release = e => {
         e.preventDefault();
@@ -1198,7 +1539,7 @@
         : (remoteDirection === -1 || remoteDirection === 1 ? remoteDirection : 0);
       const momentumDirection = Math.abs(f.vx) > 20 ? Math.sign(f.vx) : 0;
       const direction = f === player ? (inputDirection || momentumDirection) : inputDirection;
-      const moveSpeed = f.type === 'rook' ? 258 : 302;
+      const moveSpeed = f.meta.speed || 300;
       f.jumpDirection = direction;
       f.vx = direction ? direction * Math.max(Math.abs(f.vx), moveSpeed) * 1.1 : 0;
       f.vy = -1120;
@@ -1220,9 +1561,65 @@
       uppercutHeavy:  { family: 'uppercut', power: 'heavy',  wind: .13, active: .24, recover: .52, range: 186, damage: 14, stun: .96, gain: 13, lunge: 66, launchVx: 230, launchVy: -940, label: 'HEAVY UPPERCUT',  knockdown: true, antiAir: true },
       fireball:       { family: 'fireball', power: 'medium', wind: .14, active: .04, recover: .32, range: 0,   damage: 6,  stun: .65, gain: 10, lunge: 0, label: 'BLUE FIREBALL' },
       exFireball:     { family: 'fireball', power: 'heavy',  wind: .16, active: .04, recover: .34, range: 0,   damage: 14, stun: .90, gain: 0,  lunge: 0, label: 'EX FIREBALL' },
+      tornadoLight:   { family: 'tornado',  power: 'light',  wind: .10, active: .28, recover: .26, range: 145, damage: 8,  stun: .62, gain: 8,  lunge: 190, multiHits: 2, label: 'LIGHT TORNADO KICK' },
+      tornadoMedium:  { family: 'tornado',  power: 'medium', wind: .13, active: .36, recover: .30, range: 150, damage: 10, stun: .72, gain: 10, lunge: 310, multiHits: 3, label: 'MEDIUM TORNADO KICK' },
+      tornadoHeavy:   { family: 'tornado',  power: 'heavy',  wind: .16, active: .44, recover: .34, range: 155, damage: 12, stun: .82, gain: 12, lunge: 440, multiHits: 4, label: 'HEAVY TORNADO KICK' },
+      tornadoEx:      { family: 'tornado',  power: 'heavy',  wind: .09, active: .46, recover: .30, range: 165, damage: 16, stun: .94, gain: 0,  lunge: 500, multiHits: 5, label: 'EX TORNADO KICK', knockdown: true },
+      zankuHadoken:   { family: 'special',  power: 'medium', wind: .12, active: .04, recover: .26, range: 0,   damage: 7,  stun: .62, gain: 9,  lunge: 0,   label: 'ZANKU HADOKEN', airProjectile: true },
+      adamantFlame:   { family: 'punch',    power: 'heavy',  wind: .14, active: .16, recover: .28, range: 156, damage: 11, stun: .76, gain: 11, lunge: 68,  label: 'ADAMANT FLAME' },
+      demonRaid:      { family: 'kick',     power: 'heavy',  wind: .14, active: .22, recover: .28, range: 155, damage: 10, stun: .74, gain: 10, lunge: 190, label: 'DEMON RAID', overhead: true },
+      ashuraSenku:    { family: 'dash',     power: 'light',  wind: .06, active: .18, recover: .12, range: 0,   damage: 0,  stun: 0,   gain: 0,  lunge: 280, label: 'ASHURA SENKU' },
+      spiralArrow:    { family: 'tornado',  power: 'medium', wind: .09, active: .32, recover: .26, range: 158, damage: 11, stun: .74, gain: 10, lunge: 340, multiHits: 3, label: 'SPIRAL ARROW', knockdown: true },
+      spinKnuckle:    { family: 'punch',    power: 'heavy',  wind: .16, active: .14, recover: .24, range: 152, damage: 10, stun: .74, gain: 10, lunge: 145, label: 'QUICK SPIN KNUCKLE' },
+      hooligan:       { family: 'kick',     power: 'medium', wind: .14, active: .24, recover: .26, range: 155, damage: 10, stun: .72, gain: 10, lunge: 210, label: 'HOOLIGAN COMBO', overhead: true },
+      cannonStrike:   { family: 'kick',     power: 'medium', wind: .10, active: .22, recover: .22, range: 150, damage: 9,  stun: .68, gain: 9,  lunge: 150, label: 'CANNON STRIKE', overhead: true },
+      saihasho:       { family: 'special',  power: 'light',  wind: .14, active: .04, recover: .26, range: 0,   damage: 7,  stun: .60, gain: 9,  lunge: 0,   label: 'SAIHASHO', lowProjectile: true },
+      ankensatsu:     { family: 'kick',     power: 'medium', wind: .16, active: .18, recover: .26, range: 154, damage: 10, stun: .74, gain: 10, lunge: 145, label: 'ANKENSATSU', overhead: true },
+      goOhsatsu:      { family: 'kick',     power: 'heavy',  wind: .18, active: .18, recover: .28, range: 162, damage: 12, stun: .80, gain: 12, lunge: 110, label: 'GO OHSATSU', overhead: true },
+      fuhajin:        { family: 'kick',     power: 'medium', wind: .12, active: .14, recover: .24, range: 138, damage: 7,  stun: .60, gain: 10, lunge: 26,  label: 'FUHAJIN (+STOCK)' },
+      highBladeKick:  { family: 'kick',     power: 'heavy',  wind: .15, active: .16, recover: .28, range: 168, damage: 12, stun: .82, gain: 12, lunge: 78,  label: 'HIGH BLADE KICK', knockdown: true },
+      denjinCharge:   { family: 'punch',    power: 'light',  wind: .18, active: .04, recover: .20, range: 0,   damage: 0,  stun: 0,   gain: 10, lunge: 0,   label: 'DENJIN CHARGE' },
+      lightningKicks: { family: 'kick',     power: 'medium', wind: .10, active: .34, recover: .26, range: 158, damage: 11, stun: .76, gain: 11, lunge: 54, multiHits: 5, label: 'HUNDRED LIGHTNING KICKS' },
+      hazanshu:       { family: 'kick',     power: 'heavy',  wind: .18, active: .18, recover: .28, range: 158, damage: 11, stun: .78, gain: 11, lunge: 165, label: 'HAZANSHU', overhead: true },
+      serenityStream: { family: 'punch',    power: 'medium', wind: .10, active: .14, recover: .22, range: 146, damage: 9,  stun: .68, gain: 9,  lunge: 64,  label: 'SERENITY STREAM' },
       special:    { family: 'special', power: 'heavy', wind: .24, active: .02, recover: .38, range: 0, damage: 13, stun: .70, gain: 13, lunge: 0, label: 'PULSE' },
-      super:      { family: 'super', power: 'heavy', wind: .32, active: .18, recover: .55, range: 190, damage: 31, stun: 1.15, gain: 0, lunge: 72, label: 'SUPER' }
+      super:      { family: 'super', power: 'heavy', wind: .28, active: .22, recover: .50, range: 210, damage: 24, stun: 1.05, gain: 0, lunge: 95, label: 'SUPER ART', knockdown: true },
+      super1:     { family: 'super', power: 'heavy', wind: .26, active: .22, recover: .46, range: 210, damage: 24, stun: 1.05, gain: 0, lunge: 110, label: 'LV.1 SUPER', knockdown: true },
+      super2:     { family: 'super', power: 'heavy', wind: .28, active: .26, recover: .50, range: 220, damage: 34, stun: 1.20, gain: 0, lunge: 160, label: 'LV.2 SUPER', knockdown: true },
+      super3:     { family: 'super', power: 'heavy', wind: .30, active: .30, recover: .55, range: 235, damage: 46, stun: 1.40, gain: 0, lunge: 210, label: 'LV.3 SUPER', knockdown: true }
     };
+    function getSuperConfig(f, level) {
+      const airborne = f.y < FLOOR - 1 || f.vy < 0;
+      const t = f.type;
+      if (t === 'akuma') {
+        if (level === 1) return airborne
+          ? { label: 'TENMA GOZANKU', projectile: true, airProjectile: true, radius: 34, speed: 680, color: '#ff3b5c', damage: 24 }
+          : { label: 'MESSATSU GOHADO', projectile: true, radius: 40, speed: 740, color: '#ff3b5c', damage: 25 };
+        if (level === 2) return { label: "EMPYREAN'S END", damage: 34, lunge: 190, multiHits: 5, active: .48, color: '#ff5722' };
+        return f.health <= MAX_HEALTH * .28
+          ? { label: 'SHUN GOKU SATSU', damage: 50, lunge: 260, multiHits: 9, active: .66, color: '#ff2442' }
+          : { label: 'SIP OF CALAMITY', damage: 46, lunge: 210, multiHits: 7, active: .58, color: '#ff3b5c' };
+      }
+      if (t === 'cammy') {
+        if (level === 1) return { label: 'SPIN DRIVE SMASHER', damage: 24, lunge: 240, launchVy: -620, multiHits: 5, color: '#4cf2a8' };
+        if (level === 2) return { label: 'KILLER BEE SPIN', damage: 34, lunge: 260, launchVy: -520, multiHits: 6, active: .54, color: '#4cf2a8' };
+        return { label: 'DELTA RED ASSAULT', damage: 46, lunge: 290, multiHits: 8, active: .64, color: '#ff4f6d' };
+      }
+      if (t === 'juri') {
+        if (level === 1) return { label: 'SAKKAI FUHAZAN', projectile: true, radius: 36, speed: 700, color: '#df5cff', damage: 24 };
+        if (level === 2) return { label: 'FENG SHUI ENGINE', buff: 'fengShui', damage: 0, lunge: 0, color: '#ff52c2' };
+        return { label: 'KAISEN DANKAI RAKU', damage: 46, lunge: 240, multiHits: 8, active: .64, color: '#df5cff' };
+      }
+      if (t === 'chunli') {
+        if (level === 1) return { label: 'KIKOSHO', projectile: true, airProjectile: airborne, radius: 44, speed: 520, color: '#55c6ff', damage: 24 };
+        if (level === 2) return { label: 'HOYOKU-SEN', damage: 34, lunge: 250, multiHits: 7, active: .56, color: '#55c6ff' };
+        return { label: 'SOTEN RANKA', damage: 46, lunge: 240, launchVy: -560, multiHits: 8, active: .64, color: '#ffd86b' };
+      }
+      // Ryu
+      if (level === 1) return { label: 'SHINKU HADOKEN', projectile: true, radius: 42, speed: 760, color: '#2eb8ff', damage: 25 };
+      if (level === 2) return { label: 'SHIN HASHOGEKI', damage: 35, lunge: 130, range: 225, multiHits: 4, active: .44, color: '#4be7f4' };
+      return { label: 'SHIN SHORYUKEN', damage: 48, lunge: 140, launchVy: -900, multiHits: 4, active: .52, color: '#78e8ff' };
+    }
     const CROUCH_LABELS = {
       light: 'CROUCH JAB', medium: 'CROUCH CROSS', heavy: 'CROUCH ELBOW',
       lightKick: 'LOW SNAP KICK', mediumKick: 'LOW ROUNDHOUSE', heavyKick: 'SWEEP KICK',
@@ -1253,7 +1650,8 @@
     function tryAction(f, kind, forcedDirection = 0) {
       if (state !== 'fight' || intro > .02 || !f || f.attack || f.stun > 0 || f.knockdownTime > 0 || f.getupTime > 0 || f.throwPhase || f.dashTime > 0 || f.isTrainingDummy) return;
       const isUppercut = kind === 'uppercutLight' || kind === 'uppercutMedium' || kind === 'uppercutHeavy';
-      if ((kind === 'grab' || kind === 'driveImpact' || isUppercut || kind === 'fireball' || kind === 'exFireball') && (f.y < FLOOR - 1 || f.vy < 0)) return;
+      const isTornado = kind === 'tornadoLight' || kind === 'tornadoMedium' || kind === 'tornadoHeavy' || kind === 'tornadoEx';
+      if ((kind === 'grab' || kind === 'driveImpact' || isUppercut || isTornado || kind === 'fireball' || kind === 'exFireball') && (f.y < FLOOR - 1 || f.vy < 0)) return;
       if (kind === 'parry') {
         breakComboOnAction(f);
         f.parryTime = .22; f.blocking = false; f.state = 'parry';
@@ -1277,19 +1675,30 @@
         return;
       }
       if (kind === 'special' && f.drive < 21) { spawnFloater(f.x, f.y - 120, 'LOW SURGE', '#ffbb7f'); return; }
-      if (kind === 'exFireball' && f.drive < 25) { spawnFloater(f.x, f.y - 120, 'LOW SURGE', '#ffbb7f'); return; }
+      if ((kind === 'exFireball' || kind === 'tornadoEx') && f.drive < 25) { spawnFloater(f.x, f.y - 120, 'LOW SURGE', '#ffbb7f'); return; }
       if (kind === 'driveImpact' && f.drive < DRIVE_IMPACT_COST) { spawnFloater(f.x, f.y - 120, 'LOW SURGE', '#ffbb7f'); return; }
-      if (kind === 'super' && f.super < 100) { spawnFloater(f.x, f.y - 120, 'SUPER NOT READY', '#c4a3ff'); return; }
+      if (kind === 'super') {
+        if (f.super >= 300) kind = 'super3';
+        else if (f.super >= 200) kind = 'super2';
+        else if (f.super >= 100) kind = 'super1';
+        else { spawnFloater(f.x, f.y - 120, 'NEED LV.1 SUPER', '#c4a3ff'); return; }
+      }
+      const superLevel = kind === 'super3' ? 3 : kind === 'super2' ? 2 : kind === 'super1' ? 1 : 0;
+      if (superLevel > 0) {
+        const cost = superLevel * 100;
+        if (f.super < cost) { spawnFloater(f.x, f.y - 120, `NEED LV.${superLevel} SUPER`, '#c4a3ff'); return; }
+        f.super = Math.max(0, f.super - cost);
+        shake = Math.max(shake, 6 + superLevel * 2);
+      }
       if (kind === 'special') f.drive -= 21;
-      if (kind === 'exFireball') f.drive -= 25;
+      if (kind === 'exFireball' || kind === 'tornadoEx') f.drive -= 25;
       if (kind === 'driveImpact') f.drive -= DRIVE_IMPACT_COST;
-      if (kind === 'super') { f.super = 0; shake = Math.max(shake, 7); }
       breakComboOnAction(f);
       f.vx *= .22;
       const data = ATTACKS[kind];
       const grounded = f.y >= FLOOR - 1 && f.vy >= 0;
-      const crouchVariant = kind !== 'driveImpact' && !isUppercut && kind !== 'fireball' && kind !== 'exFireball' && grounded && Boolean(f.crouching || (f.isPlayer && (keys.has('s') || keys.has('down'))));
-      const overheadVariant = kind !== 'driveImpact' && !isUppercut && kind !== 'fireball' && kind !== 'exFireball' && !grounded;
+      const crouchVariant = kind !== 'driveImpact' && !isUppercut && !isTornado && kind !== 'fireball' && kind !== 'exFireball' && grounded && Boolean(f.crouching || (f.isPlayer && (keys.has('s') || keys.has('down'))));
+      const overheadVariant = kind !== 'driveImpact' && !isUppercut && !isTornado && kind !== 'fireball' && kind !== 'exFireball' && !grounded;
       const variantLabel = crouchVariant ? CROUCH_LABELS[kind] || data.label
         : overheadVariant ? OVERHEAD_LABELS[kind] || `OVERHEAD ${data.label}` : data.label;
       if (isUppercut) {
@@ -1308,12 +1717,28 @@
           if (backHeld) throwDir = -f.facing;
         }
       }
-      f.attack = { kind, elapsed: 0, hit: false, spawned: false, ...data, total: data.wind + data.active + data.recover,
-        crouching: crouchVariant, overhead: overheadVariant, knockdown: Boolean(data.knockdown || (crouchVariant && kind === 'heavyKick')), label: variantLabel,
-        throwDir,
+      if (kind === 'ashuraSenku') { f.invuln = .20; emitBurst(f.x, f.y - 80, f.meta.glow, 14); }
+      if (kind === 'fuhajin') { f.fuhaStock = Math.min(3, (f.fuhaStock || 0) + 1); spawnFloater(f.x, f.y - 154, `FUHA STOCK ×${f.fuhaStock}`, f.meta.glow); }
+      if (kind === 'denjinCharge') { f.denjinCharged = true; spawnFloater(f.x, f.y - 154, 'DENJIN CHARGED!', '#78e8ff'); emitBurst(f.x, f.y - 86, '#78e8ff', 14); }
+      if (kind === 'demonRaid' || kind === 'hooligan' || kind === 'hazanshu' || kind === 'ankensatsu') {
+        f.vy = -480; f.vx = f.facing * 180;
+      }
+      if (kind === 'cannonStrike') { f.vy = 520; f.vx = f.facing * 320; }
+      const superCfg = superLevel > 0 ? getSuperConfig(f, superLevel) : null;
+      if (superCfg?.buff === 'fengShui') {
+        f.fengShuiTime = 8.0;
+        spawnFloater(f.x, f.y - 178, 'LV.2 FENG SHUI ENGINE!', '#ff52c2');
+        emitBurst(f.x, f.y - 86, '#ff52c2', 26);
+      } else if (superCfg) {
+        if (superCfg.launchVy) { f.vy = superCfg.launchVy; f.vx = f.facing * 180; }
+        spawnFloater(f.x, f.y - 178, `LV.${superLevel} ${superCfg.label}!`, superCfg.color || '#d5a3ff');
+        emitBurst(f.x, f.y - 86, superCfg.color || '#d5a3ff', 20 + superLevel * 5);
+      }
+      f.attack = { kind, elapsed: 0, hit: false, spawned: false, ...data, ...(superCfg || {}), total: data.wind + data.active + data.recover,
+        crouching: superLevel > 0 ? false : crouchVariant, overhead: Boolean(data.overhead || (superLevel === 0 && overheadVariant)), knockdown: Boolean(data.knockdown || (crouchVariant && kind === 'heavyKick')), label: superCfg ? superCfg.label : variantLabel,
+        superLevel, throwDir,
         charging: kind === 'fireball', chargeTime: 0, maxCharge: 1.25, chargeKey: typeof forcedDirection === 'string' ? forcedDirection : 'u' };
       f.state = kind;
-      if (kind === 'super') { spawnFloater(f.x, f.y - 176, 'OVERDRIVE!', '#d5a3ff'); }
       sendOnlineAction(f, kind, kind === 'grab' ? throwDir : 0);
     }
     function releaseFireball(f, forcedRatio = null) {
@@ -1420,6 +1845,7 @@
       f.drive = Math.min(100, f.drive + (f.attack ? 1.5 : 4.5) * dt);
       f.parryTime = Math.max(0, f.parryTime - dt);
       f.invuln = Math.max(0, f.invuln - dt);
+      f.fengShuiTime = Math.max(0, (f.fengShuiTime || 0) - dt);
       if (f.driveImpactWallTime > 0) {
         f.driveImpactWallTime = Math.max(0, f.driveImpactWallTime - dt);
         if (f.driveImpactWallTime <= 0) f.driveImpactWallStun = false;
@@ -1503,21 +1929,53 @@
           emitBurst(f.x + f.facing * 62, fireY, '#00e5ff', 22);
           shake = Math.max(shake, 5);
         }
-        if (a.kind === 'special' && !a.spawned && a.elapsed >= a.wind + a.active * .55) {
+        if (a.superLevel && a.projectile && !a.spawned && a.elapsed >= a.wind) {
           a.spawned = true;
-          const pulseY = f.y - (a.crouching ? 56 : 91);
-          projectiles.push({ owner: f, x: f.x + f.facing * 54, y: pulseY, dir: f.facing, speed: 560, damage: a.damage, stun: a.stun, color: f.meta.glow, label: a.label,
-            crouching: Boolean(a.crouching), overhead: Boolean(a.overhead), life: 2.5 });
+          const fireY = f.y - 92;
+          const vy = a.airProjectile ? 360 : 0;
+          projectiles.push({
+            owner: f, x: f.x + f.facing * 64, y: fireY, dir: f.facing, speed: a.speed || 720, vy,
+            damage: a.damage || 24, stun: a.stun || 1.25, color: a.color || f.meta.glow, label: a.label,
+            radius: a.radius || 38, airLaunch: a.airLaunch || 0, crouching: false, overhead: Boolean(a.airProjectile), life: 2.8
+          });
+          emitBurst(f.x + f.facing * 64, fireY, a.color || f.meta.glow, 24);
+          shake = Math.max(shake, 8);
+        }
+        if ((a.kind === 'special' || a.kind === 'zankuHadoken' || a.kind === 'saihasho') && !a.spawned && a.elapsed >= a.wind + a.active * .55) {
+          a.spawned = true;
+          const isLow = Boolean(a.lowProjectile || a.crouching);
+          const pulseY = f.y - (isLow ? 42 : 91);
+          const vy = a.airProjectile ? 340 : 0;
+          projectiles.push({ owner: f, x: f.x + f.facing * 54, y: pulseY, dir: f.facing, speed: a.lowProjectile ? 460 : 560, vy, damage: a.damage, stun: a.stun, color: f.meta.glow, label: a.label,
+            crouching: isLow, overhead: Boolean(a.overhead || a.airProjectile), life: 2.5 });
           emitBurst(f.x + f.facing * 54, pulseY, f.meta.glow, 12);
         }
-        const hitAt = a.kind === 'driveImpact' || a.family === 'uppercut' ? a.wind : a.wind + a.active * .62;
-        if (a.kind !== 'special' && a.kind !== 'fireball' && a.kind !== 'exFireball' && !a.hit && a.elapsed >= hitAt && a.elapsed <= a.wind + a.active) {
-          const dx = target.x - f.x;
-          const verticalRange = a.antiAir ? 320 : a.overhead ? 280 : 154;
-          const grabTargetGrounded = a.kind !== 'grab' || (target.y >= FLOOR - 1 && target.vy >= 0 && !target.throwPhase);
-          if (grabTargetGrounded && Math.abs(dx) <= a.range && Math.abs(target.y - f.y) < verticalRange && Math.sign(dx || f.facing) === f.facing) {
-            a.hit = true;
-            applyHit(f, target, a);
+        const hitAt = a.kind === 'driveImpact' || a.family === 'uppercut' || a.family === 'tornado' || a.superLevel ? a.wind : a.wind + a.active * .62;
+        if (!a.projectile && !a.buff && a.kind !== 'special' && a.kind !== 'zankuHadoken' && a.kind !== 'saihasho' && a.kind !== 'fireball' && a.kind !== 'exFireball' && a.kind !== 'ashuraSenku' && a.kind !== 'denjinCharge' && a.elapsed >= hitAt && a.elapsed <= a.wind + a.active) {
+          const totalHits = Math.max(1, a.multiHits || 1);
+          const hitsDone = a.hitsDone || 0;
+          const interval = a.active / totalHits;
+          const readyForHit = totalHits === 1 ? !a.hit : (hitsDone < totalHits && a.elapsed >= hitAt + hitsDone * interval);
+          if (readyForHit) {
+            const dx = target.x - f.x;
+            const verticalRange = a.antiAir || a.superLevel ? 320 : a.overhead ? 280 : 154;
+            const grabTargetGrounded = a.kind !== 'grab' || (target.y >= FLOOR - 1 && target.vy >= 0 && !target.throwPhase);
+            if (grabTargetGrounded && Math.abs(dx) <= a.range && Math.abs(target.y - f.y) < verticalRange && Math.sign(dx || f.facing) === f.facing) {
+              a.hitsDone = hitsDone + 1;
+              a.hit = a.hitsDone >= totalHits;
+              const isFinalHit = a.hitsDone >= totalHits;
+              const hitMove = totalHits > 1
+                ? {
+                    ...a,
+                    damage: Math.max(1, a.damage / totalHits),
+                    knockdown: isFinalHit ? a.knockdown : false,
+                    airLaunch: isFinalHit ? a.airLaunch : 0,
+                    stun: isFinalHit ? a.stun : Math.max(.45, interval * 2.2),
+                    gain: isFinalHit ? a.gain : 0
+                  }
+                : a;
+              applyHit(f, target, hitMove);
+            }
           }
         }
         if (f.attack === a && a.elapsed >= a.total) { f.attack = null; f.state = 'idle'; }
@@ -1534,7 +1992,7 @@
         let axis = input.axis || 0;
         if (f.blocking || f.parryTime > 0 || f.crouching) axis = 0;
         if (f.crouching) f.vx = 0;
-        const maxSpeed = (f.type === 'rook' ? 258 : 302) * (f.crouching ? .42 : 1);
+        const maxSpeed = (f.meta.speed || 300) * (f.fengShuiTime > 0 ? 1.2 : 1) * (f.crouching ? .42 : 1);
         const desiredVx = axis * maxSpeed;
         const acceleration = 1850 * dt;
         f.vx += Math.max(-acceleration, Math.min(acceleration, desiredVx - f.vx));
@@ -1569,9 +2027,9 @@
         f.vx = 0;
         if (f.driveImpactWallStun && f.driveImpactWallTime > 0) {
           f.driveImpactWallStun = false; f.driveImpactWallTime = 0;
-          f.attack = null; f.stun = 2; f.blocking = false; f.backWalking = false; f.crouching = false;
+          f.attack = null; f.stun = 1; f.blocking = false; f.backWalking = false; f.crouching = false;
           f.state = 'hit';
-          spawnFloater(f.x, f.y - 164, 'WALL STUN · 2S', '#ffd37d');
+          spawnFloater(f.x, f.y - 164, 'WALL STUN · 1S', '#ffd37d');
           emitBurst(f.x, f.y - 76, '#ffd37d', 20);
           shake = Math.max(shake, 7); hitstop = Math.max(hitstop, .075);
         }
@@ -1597,14 +2055,43 @@
     }
     function updateCamera(dt) {
       if (!player || !rival) return;
+      const superActor = player.attack?.superLevel ? player : rival.attack?.superLevel ? rival : null;
+      const ease = 1 - Math.exp(-dt * 7);
+      if (superActor) {
+        const a = superActor.attack, p = Math.min(1, a.elapsed / Math.max(.01, a.total));
+        const isCammy = superActor.type === 'cammy';
+        let targetZoom = 1.45, targetX = superActor.x, targetY = H / 2;
+        if (isCammy && a.superLevel === 1) {
+          targetZoom = a.hit ? (p > .72 ? 1.74 : 1.62) : 1.42;
+          targetX = a.hit ? (player.x + rival.x) * .5 : superActor.x;
+        } else if (isCammy && a.superLevel === 2) {
+          targetZoom = p > .78 ? 1.32 : 1.56;
+          targetX = p > .78 ? (player.x + rival.x) * .5 : superActor.x;
+          targetY = Math.min(H / 2, H / 2 - Math.max(0, FLOOR - superActor.y) * .45);
+        } else if (isCammy && a.superLevel === 3) {
+          targetZoom = p < .22 ? 1.68 : p < .68 ? 1.55 : p < .82 ? 1.36 : 1.64;
+          targetX = (player.x + rival.x) * .5;
+        } else {
+          targetZoom = 1.35 + a.superLevel * .1;
+          targetX = (player.x + rival.x) * .5;
+        }
+        const halfView = W / (2 * targetZoom);
+        targetX = Math.max(halfView, Math.min(W - halfView, targetX));
+        cameraZoom += (targetZoom - cameraZoom) * ease;
+        cameraX += (targetX - cameraX) * ease;
+        cameraY += (targetY - cameraY) * ease;
+        cameraLetterbox += (1 - cameraLetterbox) * Math.min(1, dt * 10);
+        return;
+      }
       const span = Math.abs(player.x - rival.x) + CAMERA_FIT_PADDING * 2;
       const targetZoom = Math.max(CAMERA_MIN_ZOOM, Math.min(CAMERA_ZOOM, W / span));
       const halfView = W / (2 * targetZoom);
       const midpoint = (player.x + rival.x) * .5;
       const targetX = Math.max(halfView, Math.min(W - halfView, midpoint));
-      const ease = 1 - Math.exp(-dt * 6);
       cameraZoom += (targetZoom - cameraZoom) * ease;
       cameraX += (targetX - cameraX) * ease;
+      cameraY += (H / 2 - cameraY) * ease;
+      cameraLetterbox += (0 - cameraLetterbox) * Math.min(1, dt * 8);
       const currentHalfView = W / (2 * cameraZoom);
       cameraX = Math.max(currentHalfView, Math.min(W - currentHalfView, cameraX));
     }
@@ -1634,7 +2121,7 @@
       }
       if (target.parryTime > 0) {
         resetCombo(attacker); resetCombo(target);
-        target.parryTime = 0; target.drive = Math.min(100, target.drive + 22); target.super = Math.min(100, target.super + 9);
+        target.parryTime = 0; target.drive = Math.min(100, target.drive + 22); target.super = Math.min(MAX_SUPER, target.super + 9);
         attacker.attack = null; attacker.stun = .20; attacker.state = 'hit';
         attacker.vx = -attacker.facing * 190; attacker.vy = Math.min(attacker.vy, -115);
         spawnFloater(target.x, target.y - 148, 'CLEAN PARRY', '#77f6ff'); emitBurst(target.x, target.y - 85, '#74f3ff', 18); shake = Math.max(shake, 4); hitstop = .075;
@@ -1644,11 +2131,12 @@
         && target.attack.elapsed <= target.attack.wind + target.attack.active && move.kind !== 'grab' && move.kind !== 'super';
       if (driveArmorActive) {
         target.attack.armorHits -= 1;
+        target.attack.absorbedAttack = true;
         resetCombo(attacker); resetCombo(target);
         attacker.attack = null; attacker.stun = .18; attacker.state = 'hit';
         const repel = Math.sign(attacker.x - target.x) || -(target.facing || 1);
         attacker.vx = repel * 165; attacker.vy = Math.min(attacker.vy, -65);
-        target.drive = Math.min(100, target.drive + 5); attacker.super = Math.min(100, attacker.super + 2);
+        target.drive = Math.min(100, target.drive + 5); attacker.super = Math.min(MAX_SUPER, attacker.super + 2);
         spawnFloater(target.x, target.y - 148, target.attack.armorHits > 0 ? `ARMOR ×${target.attack.armorHits}` : 'ARMOR CRACKED', '#ffe184');
         emitBurst(target.x, target.y - 82, '#ffd37d', 17);
         shake = Math.max(shake, 5); hitstop = Math.max(hitstop, .065);
@@ -1661,8 +2149,8 @@
         resetCombo(attacker); resetCombo(target);
         target.blocking = true;
         target.state = target.crouching ? 'crouchGuard' : 'guard';
-        const chip = Math.max(1, move.damage * .16);
-        target.health = Math.max(0, target.health - chip); target.drive = Math.min(100, target.drive + 4); attacker.super = Math.min(100, attacker.super + 2);
+        const surgeLoss = Math.max(4, Math.round((move.damage || 6) * 1.15));
+        target.drive = Math.max(0, target.drive - surgeLoss); attacker.super = Math.min(MAX_SUPER, attacker.super + 2);
         if (move.kind === 'driveImpact') {
           target.vx = attacker.facing * (220 + Math.max(0, move.damage || 0) * 24); target.stun = .55;
           target.driveImpactWallStun = true; target.driveImpactWallTime = 1.2;
@@ -1675,10 +2163,13 @@
         return 'block';
       }
       const targetWasAttacking = Boolean(target.attack);
+      const targetNearWall = target.x <= PLAYFIELD_EDGE + 140 || target.x >= W - PLAYFIELD_EDGE - 140;
       const driveImpactInterrupted = target.attack?.kind === 'driveImpact'
         && target.attack.armorHits <= 0 && target.attack.elapsed <= target.attack.wind + target.attack.active
         && move.kind !== 'grab' && move.kind !== 'super';
-      const driveImpactStun = driveImpactInterrupted || (move.kind === 'driveImpact' && targetWasAttacking);
+      const driveImpactCounter = Boolean(move.kind === 'driveImpact' && (targetWasAttacking || move.absorbedAttack));
+      const driveImpactWall = Boolean(move.kind === 'driveImpact' && targetNearWall);
+      const driveImpactStun = driveImpactInterrupted || driveImpactCounter || driveImpactWall;
       target.driveImpactWallStun = false; target.driveImpactWallTime = 0;
       if (target.comboTarget === attacker) resetCombo(target);
       const comboContinues = target.stun > 0 && attacker.comboTarget === target;
@@ -1687,7 +2178,7 @@
       if (target.throwPhase && move.kind !== 'grab') {
         target.throwPhase = null; target.throwTime = 0; target.throwOwner = null; target.throwKnockoutPending = false;
       }
-      const scaledDamage = Math.max(1, move.damage * comboDamageMultiplier(priorHits));
+      const scaledDamage = Math.max(1, move.damage * comboDamageMultiplier(priorHits) * (attacker.fengShuiTime > 0 ? 1.25 : 1));
       target.health = Math.max(0, target.health - scaledDamage);
       const isGrab = move.kind === 'grab';
       const knockdown = Boolean(!driveImpactStun && (move.knockdown || isGrab));
@@ -1704,7 +2195,7 @@
         target.knockdownDuration = .82; target.knockdownTime = .82; target.getupTime = 0;
         target.stun = Math.max(.20, move.stun || .20, target.knockdownDuration);
         target.y = FLOOR; target.vy = 0;
-      } else target.stun = Math.max(driveImpactStun ? 2 : .20, move.stun || .20);
+      } else target.stun = Math.max(driveImpactStun ? 1 : .20, move.stun || .20);
       target.attack = null; target.blocking = false; target.backWalking = false; target.crouching = false;
       target.state = isGrab ? 'throwPickup' : knockdown ? 'knockdown' : 'hit';
       const heavyImpact = move.power === 'heavy' || move.kind === 'super';
@@ -1712,16 +2203,23 @@
       const launch = 55 + scaledDamage * 8;
       if (!isGrab) {
         target.vx = attacker.facing * knockback;
-        target.vy = target.isTrainingDummy || knockdown ? 0 : Math.min(target.vy, -launch);
+        if (move.airLaunch) {
+          target.vy = move.airLaunch;
+          target.y = Math.min(target.y, FLOOR - 6);
+          target.state = 'airhit';
+        } else {
+          target.vy = target.isTrainingDummy || knockdown ? 0 : Math.min(target.vy, -launch);
+        }
       }
-      attacker.super = Math.min(100, attacker.super + (move.gain || 10));
+      attacker.super = Math.min(MAX_SUPER, attacker.super + (move.gain || 10));
       attacker.combo = priorHits + 1; attacker.comboTime = 1.12; attacker.comboTarget = target;
       const backThrow = Boolean(isGrab && move.throwDir && move.throwDir !== attacker.facing);
       const antiAirCounter = Boolean(move.antiAir && (target.y < FLOOR - 4 || target.vy < 0 || target.attack?.overhead));
       const color = move.kind === 'super' ? '#d6a3ff' : move.kind === 'driveImpact' ? '#ffd37d' : antiAirCounter ? '#ffe184' : attacker.meta.glow;
       spawnFloater(target.x, target.y - 136, move.kind === 'super' ? 'BREAK!' : backThrow ? 'BACK THROW!' : antiAirCounter ? 'ANTI-AIR COUNTER!' : move.label || 'HIT', color);
       if (driveImpactInterrupted) spawnFloater(target.x, target.y - 169, 'IMPACT BROKEN', '#ff91ad');
-      else if (move.kind === 'driveImpact' && targetWasAttacking) spawnFloater(target.x, target.y - 169, '2S STUN', '#ffd37d');
+      else if (driveImpactWall) spawnFloater(target.x, target.y - 169, 'WALL STUN · 1S', '#ffd37d');
+      else if (driveImpactCounter) spawnFloater(target.x, target.y - 169, '1S STUN', '#ffd37d');
       emitBurst(target.x, target.y - 82, color, move.kind === 'super' ? 25 : 12);
       shake = Math.max(shake, move.kind === 'super' ? 10 : heavyImpact ? 7 : move.power === 'medium' ? 4 : 3);
       hitstop = Math.max(hitstop, move.kind === 'super' ? .11 : heavyImpact ? .075 : move.power === 'medium' ? .06 : .045);
@@ -1730,12 +2228,13 @@
     }
     function updateProjectiles(dt) {
       for (let i = projectiles.length - 1; i >= 0; i--) {
-        const p = projectiles[i]; p.x += p.dir * p.speed * dt; p.life -= dt;
+        const p = projectiles[i]; p.x += p.dir * p.speed * dt; if (p.vy) p.y += p.vy * dt; p.life -= dt;
+        if (p.y >= FLOOR - 6) { emitBurst(p.x, FLOOR - 6, p.color, 10); projectiles.splice(i, 1); continue; }
         const target = p.owner === player ? rival : player;
         const verticalRange = p.overhead ? 360 : 98;
         if (Math.abs(target.x - p.x) < 36 && Math.abs(target.y - p.y) < verticalRange) {
           applyHit(p.owner, target, { kind: 'special', damage: p.damage, stun: p.stun, gain: 13, label: p.label || 'PULSE',
-            crouching: Boolean(p.crouching), overhead: Boolean(p.overhead) });
+            airLaunch: p.airLaunch || 0, crouching: Boolean(p.crouching), overhead: Boolean(p.overhead) });
           emitBurst(p.x, p.y, p.color, 15); projectiles.splice(i, 1);
         } else if (p.life <= 0 || p.x < -40 || p.x > W + 40) projectiles.splice(i, 1);
       }
@@ -1772,8 +2271,10 @@
       document.getElementById('p2-health').style.width = `${rival.health / MAX_HEALTH * 100}%`;
       document.getElementById('p1-drive').style.width = `${player.drive}%`;
       document.getElementById('p2-drive').style.width = `${rival.drive}%`;
-      document.getElementById('p1-super').style.width = `${player.super}%`;
-      document.getElementById('p2-super').style.width = `${rival.super}%`;
+      document.getElementById('p1-super').style.width = `${(player.super / MAX_SUPER) * 100}%`;
+      document.getElementById('p2-super').style.width = `${(rival.super / MAX_SUPER) * 100}%`;
+      document.getElementById('p1-super-label').textContent = `SUPER LV ${Math.floor(player.super / 100)}`;
+      document.getElementById('p2-super-label').textContent = `SUPER LV ${Math.floor(rival.super / 100)}`;
       document.getElementById('timer').textContent = gameMode === 'training' ? '∞' : `${Math.ceil(timer)}`.padStart(2, '0');
       const combo = document.getElementById('combo-callout');
       document.getElementById('combo-number').textContent = player.combo;
@@ -1958,6 +2459,9 @@
     function drawFighter(f, t) {
       if (!f) return;
       const m = f.meta;
+      const isFemale = m.gender === 'female';
+      const buildX = isFemale ? .88 : 1.06;
+      const buildY = isFemale ? .98 : 1.02;
       const walking = f.state === 'move' || f.moving;
       const airborne = f.y < FLOOR - 2;
       const phase = t * (f.type === 'rook' ? 10.5 : 12.5) + (f.isPlayer ? 0 : .8);
@@ -1981,7 +2485,8 @@
       }
       ctx.save();
       ctx.translate(f.x, f.y + bob);
-      ctx.scale((f.facing || 1) * FIGHTER_SCALE, FIGHTER_SCALE);
+      ctx.scale((f.facing || 1) * FIGHTER_SCALE * buildX, FIGHTER_SCALE * buildY);
+      if (f.attack?.kind === 'ashuraSenku') ctx.globalAlpha = .45 + .25 * Math.sin(t * 45);
       const knockedDown = f.knockdownTime > 0 || f.getupTime > 0;
       if (knockedDown) {
         const fallProgress = f.knockdownDuration > 0 ? 1 - f.knockdownTime / f.knockdownDuration : 1;
@@ -2026,11 +2531,71 @@
       }
       const attackPulse = Math.max(0, attackMotion);
       const overheadDrop = overheadAttack ? attackPulse * 25 : 0;
-      const kickExtend = f.attack?.family === 'kick'
+      const isKickUppercut = f.attack?.family === 'uppercut' && (f.type === 'cammy' || f.type === 'juri' || f.type === 'chunli');
+      const isSpiralArrow = attackKind === 'spiralArrow';
+      const isFlipSpecial = ['hazanshu', 'ankensatsu', 'hooligan', 'demonRaid'].includes(attackKind);
+      const isDiveKick = attackKind === 'cannonStrike';
+      const isLightningKicks = attackKind === 'lightningKicks';
+      const isHadokenPose = ['fireball', 'exFireball', 'zankuHadoken'].includes(attackKind);
+      const kickExtend = isLightningKicks
+        ? 44 + Math.sin(t * 75) * 24
+        : isKickUppercut
+        ? 26 * Math.max(0, attackMotion)
+        : isSpiralArrow
+        ? 72
+        : isDiveKick
+        ? 58
+        : f.attack?.family === 'tornado'
+        ? 58 * Math.max(0, attackMotion)
+        : f.attack?.family === 'kick'
         ? attackMotion * (crouchAttack ? (attackKind === 'lightKick' ? 40 : attackKind === 'mediumKick' ? 65 : 78) : (attackKind === 'lightKick' ? 37 : attackKind === 'mediumKick' ? 62 : 54)) : 0;
-      const kickLift = f.attack?.family === 'kick'
+      const kickLift = isLightningKicks
+        ? -38 + Math.cos(t * 75) * 18
+        : isKickUppercut
+        ? -96 * Math.max(0, attackMotion)
+        : isSpiralArrow
+        ? -48
+        : isDiveKick
+        ? 18
+        : f.attack?.family === 'tornado'
+        ? -44 * Math.max(0, attackMotion)
+        : f.attack?.family === 'kick'
         ? (overheadAttack ? Math.max(0, attackMotion) * 24
           : -Math.abs(attackMotion) * (crouchAttack ? (attackKind === 'lightKick' ? 4 : attackKind === 'mediumKick' ? 12 : 4) : (attackKind === 'lightKick' ? 16 : attackKind === 'mediumKick' ? 47 : 78))) : 0;
+      const isCammySuper1 = f.type === 'cammy' && f.attack?.superLevel === 1;
+      const isCammySuper2 = f.type === 'cammy' && f.attack?.superLevel === 2;
+      const isCammySuper3 = f.type === 'cammy' && f.attack?.superLevel === 3;
+      if (isCammySuper1 && f.attack.elapsed >= f.attack.wind * .5) {
+        const spin = Math.cos(f.attack.elapsed * 38);
+        ctx.translate(0, -18);
+        ctx.scale(Math.sign(spin || 1) * Math.max(.38, Math.abs(spin)), 1);
+      } else if (isCammySuper2 && f.attack.elapsed >= f.attack.wind * .4) {
+        ctx.translate(0, -76);
+        ctx.rotate(f.attack.elapsed * 22);
+        ctx.translate(0, 76);
+      } else if (isCammySuper3 && f.attack.elapsed >= f.attack.wind * .4) {
+        ctx.translate(Math.sin(f.attack.elapsed * 55) * 14, -10);
+      }
+      if (isSpiralArrow && f.attack.elapsed >= f.attack.wind && f.attack.elapsed <= f.attack.wind + f.attack.active) {
+        ctx.translate(0, -48);
+        ctx.rotate(Math.PI * .42);
+        ctx.translate(0, 48);
+      } else if (isFlipSpecial && f.attack.elapsed >= f.attack.wind * .5 && f.attack.elapsed <= f.attack.wind + f.attack.active) {
+        ctx.translate(0, -76);
+        ctx.rotate(f.attack.elapsed * 13);
+        ctx.translate(0, 76);
+      } else if (isDiveKick) {
+        ctx.translate(0, -70);
+        ctx.rotate(.42);
+        ctx.translate(0, 70);
+      } else if (attackKind === 'spinKnuckle' && f.attack.elapsed >= f.attack.wind * .4 && f.attack.elapsed <= f.attack.wind + f.attack.active) {
+        const spin = Math.cos(f.attack.elapsed * 26);
+        ctx.scale(Math.sign(spin || 1) * Math.max(.4, Math.abs(spin)), 1);
+      } else if (f.attack?.family === 'tornado' && f.attack.elapsed >= f.attack.wind && f.attack.elapsed <= f.attack.wind + f.attack.active) {
+        const spin = Math.cos(f.attack.elapsed * 34);
+        ctx.translate(0, -26);
+        ctx.scale(Math.sign(spin || 1) * Math.max(.35, Math.abs(spin)), 1);
+      }
       if (attackKind === 'light') ctx.translate(attackMotion * 2, 0);
       if (attackKind === 'medium') ctx.translate(attackMotion * 7, 0);
       if (attackKind === 'heavy') ctx.translate(attackMotion * 5, 0);
@@ -2046,6 +2611,18 @@
       if (guarding) {
         ctx.save(); ctx.globalAlpha = .22; ctx.fillStyle = m.glow; ctx.shadowColor = m.glow; ctx.shadowBlur = 22;
         ctx.beginPath(); ctx.arc(25, -81, 48, -1.38, 1.35); ctx.lineTo(0, -80); ctx.closePath(); ctx.fill(); ctx.restore();
+      }
+      if (f.attack?.family === 'tornado' && f.attack.elapsed >= f.attack.wind && f.attack.elapsed <= f.attack.wind + f.attack.active) {
+        const isEx = f.attack.kind === 'tornadoEx';
+        const swirlColor = isEx ? '#ffd877' : m.glow;
+        ctx.save(); ctx.globalAlpha = isEx ? .72 : .5; ctx.strokeStyle = swirlColor; ctx.shadowColor = swirlColor; ctx.shadowBlur = isEx ? 24 : 16;
+        ctx.lineWidth = isEx ? 4.5 : 3;
+        for (let i = 0; i < 3; i++) {
+          const yOff = -36 - i * 32 + Math.sin(t * 28 + i) * 5;
+          const rx = (isEx ? 64 : 52) + i * 7;
+          ctx.beginPath(); ctx.ellipse(0, yOff, rx, 12, 0, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.restore();
       }
       if (driveImpactAttack && f.attack.armorHits > 0 && f.attack.elapsed <= f.attack.wind + f.attack.active) {
         const charge = .5 + .5 * Math.sin(t * 34);
@@ -2079,10 +2656,14 @@
       const frontToeY = -8 + kickLift;
       // Local +X is forward; this darker far-side arm sits behind the torso until the cross swings across it.
       const crossAttack = attackKind === 'medium';
-      const farArmOnTop = (crossAttack && attackMotion > .12) || (grabAttack && attackMotion > .12) || (driveImpactAttack && attackMotion > -.1);
+      const farArmOnTop = (crossAttack && attackMotion > .12) || (grabAttack && attackMotion > .12) || (driveImpactAttack && attackMotion > -.1) || isHadokenPose;
       let farElbowX = -24, farElbowY = guarding ? -114 : -91;
       let farHandX = guarding ? -16 : -31, farHandY = guarding ? -123 : -84;
-      if (crossAttack) {
+      if (isHadokenPose) {
+        const thrust = f.attack.charging ? -.35 : Math.max(0, attackMotion);
+        farElbowX = -6 + thrust * 24; farElbowY = -88;
+        farHandX = 6 + thrust * 44; farHandY = -86;
+      } else if (crossAttack) {
         farElbowX = -23 + attackMotion * 29; farElbowY = -94 - attackMotion * 3 + overheadDrop * .55;
         farHandX = -8 + attackMotion * 47; farHandY = -84 - attackMotion * 5 + overheadDrop;
       } else if (grabAttack) {
@@ -2153,11 +2734,15 @@
             reach = attackMotion * 44 + throwFollow * 12; lift = -10 - pickupRaise * 24 + throwFollow * 18;
           }
           else if (f.attack.family === 'impact') { reach = attackMotion * 62; lift = -20; }
-          else if (f.attack.family === 'uppercut') { reach = 14 + attackMotion * 22; lift = -12 - Math.max(0, attackMotion) * 64; }
+          else if (isHadokenPose) { const thrust = f.attack.charging ? -.35 : Math.max(0, attackMotion); reach = thrust * 48; lift = -4; }
+          else if (f.attack.family === 'uppercut') {
+            if (isKickUppercut) { reach = -8; lift = -18; }
+            else { reach = 14 + attackMotion * 22; lift = -12 - Math.max(0, attackMotion) * 64; }
+          }
           else if (f.attack.family === 'punch') reach = attackMotion * (attackKind === 'light' ? 42 : 24);
           else if (f.attack.kind === 'super') reach = attackMotion * 76;
           else if (f.attack.kind === 'special') reach = attackMotion * 17;
-          if (f.attack.family !== 'grab' && f.attack.family !== 'impact' && f.attack.family !== 'uppercut') lift = f.attack.kind === 'super' ? -17 : attackKind === 'heavy' ? 2 : -1;
+          if (f.attack.family !== 'grab' && f.attack.family !== 'impact' && f.attack.family !== 'uppercut' && !isHadokenPose) lift = f.attack.kind === 'super' ? -17 : attackKind === 'heavy' ? 2 : -1;
         }
       }
       if (guarding) { reach = 2; lift = -23; }
@@ -2239,17 +2824,29 @@
       const hairShade = ctx.createLinearGradient(-16, -168, 18, -132);
       hairShade.addColorStop(0, shadeColor(m.hair,.34)); hairShade.addColorStop(.42,m.hair); hairShade.addColorStop(1,shadeColor(m.hair,-.3));
       ctx.fillStyle = hairShade; ctx.strokeStyle = '#0a0d19'; ctx.lineWidth = 3;
-      if (f.type === 'juno') {
+      if (f.type === 'ryu') {
         ctx.beginPath(); ctx.moveTo(-21,-140); ctx.quadraticCurveTo(-22,-168,-2,-166); ctx.quadraticCurveTo(22,-168,21,-140); ctx.lineTo(13,-147); ctx.lineTo(4,-137); ctx.lineTo(-5,-148); ctx.lineTo(-15,-135); ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = m.accent; roundedRect(ctx, -17, -155, 33, 5, 2); ctx.fill();
-        ctx.fillStyle = 'rgba(84,239,246,.85)'; ctx.fillRect(-8,-162,14,2);
-      } else {
+        ctx.fillStyle = m.accent; roundedRect(ctx, -19, -155, 37, 6, 2); ctx.fill();
+      } else if (f.type === 'akuma') {
+        ctx.beginPath(); ctx.moveTo(-26,-134); ctx.lineTo(-28,-162); ctx.lineTo(-14,-176); ctx.lineTo(2,-172); ctx.lineTo(18,-178); ctx.lineTo(26,-156); ctx.lineTo(22,-136); ctx.lineTo(12,-148); ctx.lineTo(0,-142); ctx.lineTo(-12,-148); ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (f.type === 'chunli') {
         ctx.beginPath(); ctx.moveTo(-21,-143); ctx.quadraticCurveTo(-19,-169,3,-167); ctx.quadraticCurveTo(21,-165,21,-143); ctx.lineTo(14,-149); ctx.lineTo(5,-143); ctx.lineTo(-4,-149); ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = m.accent; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-18,-157); ctx.lineTo(17,-157); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = m.accent; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(-18, -156, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(16, -156, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (f.type === 'cammy') {
+        ctx.beginPath(); ctx.moveTo(-22,-142); ctx.quadraticCurveTo(-20,-168,2,-166); ctx.quadraticCurveTo(21,-164,20,-142); ctx.lineTo(13,-148); ctx.lineTo(4,-143); ctx.lineTo(-6,-149); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = m.hair; ctx.beginPath(); ctx.moveTo(-18,-144); ctx.quadraticCurveTo(-30,-122,-26,-96 + Math.sin(t*6)*3); ctx.lineTo(-16,-102); ctx.quadraticCurveTo(-19,-124,-12,-142); ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (f.type === 'juri') {
+        ctx.beginPath(); ctx.moveTo(-21,-142); ctx.quadraticCurveTo(-18,-168,2,-166); ctx.quadraticCurveTo(20,-164,20,-142); ctx.lineTo(12,-148); ctx.lineTo(3,-142); ctx.lineTo(-6,-148); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = m.hair; ctx.strokeStyle = m.accent; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(-16,-156); ctx.lineTo(-26,-176); ctx.lineTo(-8,-164); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(12,-156); ctx.lineTo(22,-176); ctx.lineTo(4,-164); ctx.closePath(); ctx.fill(); ctx.stroke();
       }
       // Eye, brow, cheek and ear.
-      ctx.strokeStyle = '#282233'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(2,-143); ctx.lineTo(12,-145); ctx.stroke();
-      ctx.fillStyle = '#101423'; ctx.beginPath(); ctx.ellipse(8,-138,4.8,2.3,0,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle = '#282233'; ctx.lineWidth = isFemale ? 1.8 : 2.6; ctx.beginPath(); ctx.moveTo(2,-143); ctx.lineTo(12,-145); ctx.stroke();
+      ctx.fillStyle = f.type === 'akuma' ? '#ff334b' : f.type === 'juri' ? '#ff52e8' : '#101423';
+      ctx.beginPath(); ctx.ellipse(8,-138, isFemale ? 5.2 : 4.8, isFemale ? 3.0 : 2.3, 0, 0, Math.PI*2); ctx.fill();
       ctx.fillStyle = 'rgba(255,255,255,.82)'; ctx.beginPath(); ctx.arc(9,-139,1.1,0,Math.PI*2); ctx.fill();
       ctx.strokeStyle = 'rgba(87,38,43,.78)'; ctx.lineWidth = 1.7; ctx.beginPath(); ctx.moveTo(8,-125); ctx.lineTo(14,-126); ctx.stroke();
       ctx.fillStyle = m.skin; ctx.beginPath(); ctx.arc(-19,-139,4,0,Math.PI*2); ctx.fill();
@@ -2265,9 +2862,86 @@
         ctx.beginPath(); ctx.arc(fistX + 4, fistY, orbR, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
-      if (f.attack && f.attack.kind === 'super') {
-        ctx.save(); ctx.globalAlpha = .19 + .09 * Math.sin(t * 36); ctx.strokeStyle = '#d1a5ff'; ctx.lineWidth = 4; ctx.shadowColor = '#b57eff'; ctx.shadowBlur = 24;
-        ctx.beginPath(); ctx.ellipse(0,-77,52,76,0,0,Math.PI*2); ctx.stroke(); ctx.restore();
+      if (attackKind === 'adamantFlame') {
+        ctx.save(); ctx.globalAlpha = .72; ctx.fillStyle = '#ff5722'; ctx.shadowColor = '#ff2a55'; ctx.shadowBlur = 24;
+        ctx.beginPath(); ctx.arc(fistX + 8, fistY, 22 + Math.sin(t * 40) * 4, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      }
+      if (attackKind === 'denjinCharge' || f.denjinCharged) {
+        ctx.save(); ctx.globalAlpha = attackKind === 'denjinCharge' ? .8 : .35; ctx.strokeStyle = '#78e8ff'; ctx.shadowColor = '#4be7f4'; ctx.shadowBlur = 18; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.ellipse(0, -84, 38 + Math.sin(t * 36) * 4, 62, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+      }
+      if (isLightningKicks) {
+        ctx.save(); ctx.globalAlpha = .52; ctx.strokeStyle = '#6ad6ff'; ctx.shadowColor = '#55c6ff'; ctx.shadowBlur = 16; ctx.lineWidth = 4;
+        for (let i = 0; i < 3; i++) {
+          const ly = -58 + i * 24 + Math.sin(t * 60 + i * 2) * 8;
+          ctx.beginPath(); ctx.moveTo(14, -56); ctx.lineTo(68 + (i % 2) * 14, ly); ctx.stroke();
+        }
+        ctx.restore();
+      }
+      if (f.attack && f.attack.superLevel) {
+        const sl = f.attack.superLevel, col = f.attack.color || m.glow;
+        ctx.save();
+        if (f.type === 'akuma') {
+          if (sl === 1) {
+            ctx.globalAlpha = .78; ctx.fillStyle = '#ff3b5c'; ctx.shadowColor = '#ff2442'; ctx.shadowBlur = 30;
+            ctx.beginPath(); ctx.arc(fistX + 10, fistY, 26 + Math.sin(t * 44) * 5, 0, Math.PI * 2); ctx.fill();
+          } else if (sl === 2) {
+            ctx.globalAlpha = .72; ctx.fillStyle = '#ff5722'; ctx.shadowColor = '#ff3b5c'; ctx.shadowBlur = 32;
+            ctx.beginPath(); ctx.ellipse(26, -84, 52 + Math.sin(t * 40) * 8, 66, -.15, 0, Math.PI * 2); ctx.fill();
+          } else {
+            ctx.globalAlpha = .82; ctx.strokeStyle = '#ff2442'; ctx.shadowColor = '#ff2442'; ctx.shadowBlur = 28; ctx.lineWidth = 4;
+            for (let i = 0; i < 4; i++) {
+              const ang = t * 18 + i * 1.57;
+              ctx.beginPath(); ctx.moveTo(Math.cos(ang) * 58, -80 + Math.sin(ang) * 58); ctx.lineTo(-Math.cos(ang) * 58, -80 - Math.sin(ang) * 58); ctx.stroke();
+            }
+          }
+        } else if (f.type === 'ryu') {
+          if (sl === 1) {
+            ctx.globalAlpha = .8; ctx.fillStyle = '#2eb8ff'; ctx.shadowColor = '#78e8ff'; ctx.shadowBlur = 32;
+            ctx.beginPath(); ctx.arc(fistX + 12, fistY, 28 + Math.sin(t * 42) * 5, 0, Math.PI * 2); ctx.fill();
+          } else if (sl === 2) {
+            ctx.globalAlpha = .72; ctx.strokeStyle = '#78e8ff'; ctx.shadowColor = '#4be7f4'; ctx.shadowBlur = 28; ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.arc(fistX + 14, fistY, 26 + ((t * 140) % 44), 0, Math.PI * 2); ctx.stroke();
+          } else {
+            ctx.globalAlpha = .78; ctx.strokeStyle = '#78e8ff'; ctx.shadowColor = '#ffe184'; ctx.shadowBlur = 30; ctx.lineWidth = 10;
+            ctx.beginPath(); ctx.moveTo(14, 10); ctx.lineTo(22, -190); ctx.stroke();
+          }
+        } else if (f.type === 'juri') {
+          if (sl === 1) {
+            ctx.globalAlpha = .72; ctx.strokeStyle = '#df5cff'; ctx.shadowColor = '#ff52c2'; ctx.shadowBlur = 26; ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.arc(30, -76, 42 + Math.sin(t * 36) * 8, -.9, .9); ctx.stroke();
+          } else if (sl === 2) {
+            ctx.globalAlpha = .68; ctx.strokeStyle = '#ff52c2'; ctx.shadowColor = '#df5cff'; ctx.shadowBlur = 28; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.ellipse(0, -84, 48 + Math.sin(t * 32) * 8, 78, 0, 0, Math.PI * 2); ctx.stroke();
+          } else {
+            ctx.globalAlpha = .75; ctx.strokeStyle = '#df5cff'; ctx.shadowColor = '#ff52c2'; ctx.shadowBlur = 26; ctx.lineWidth = 5;
+            for (let i = 0; i < 3; i++) {
+              ctx.beginPath(); ctx.arc(12, -72 + i * 12, 54, -1.1 + Math.sin(t * 40 + i), .9 + Math.sin(t * 40 + i)); ctx.stroke();
+            }
+          }
+        } else if (f.type === 'chunli') {
+          if (sl === 1) {
+            ctx.globalAlpha = .75; ctx.fillStyle = 'rgba(85,198,255,.45)'; ctx.strokeStyle = '#9be8ff'; ctx.shadowColor = '#55c6ff'; ctx.shadowBlur = 32; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.arc(fistX + 26, fistY, 38 + Math.sin(t * 40) * 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          } else if (sl === 2) {
+            ctx.globalAlpha = .68; ctx.strokeStyle = '#6ad6ff'; ctx.shadowColor = '#55c6ff'; ctx.shadowBlur = 22; ctx.lineWidth = 4.5;
+            for (let i = 0; i < 4; i++) {
+              const ly = -70 + i * 20 + Math.sin(t * 70 + i * 1.6) * 9;
+              ctx.beginPath(); ctx.moveTo(14, -56); ctx.lineTo(78 + (i % 2) * 16, ly); ctx.stroke();
+            }
+          } else {
+            ctx.globalAlpha = .74; ctx.strokeStyle = '#ffd86b'; ctx.shadowColor = '#55c6ff'; ctx.shadowBlur = 28; ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.ellipse(10, -76, 62, 24, Math.sin(t * 24) * .5, 0, Math.PI * 2); ctx.stroke();
+          }
+        } else {
+          ctx.globalAlpha = .45 + .18 * Math.sin(t * 36); ctx.strokeStyle = col; ctx.lineWidth = 4.5; ctx.shadowColor = col; ctx.shadowBlur = 26;
+          ctx.beginPath(); ctx.ellipse(0,-77,54,78,0,0,Math.PI*2); ctx.stroke();
+        }
+        ctx.restore();
+      }
+      if (f.fengShuiTime > 0) {
+        ctx.save(); ctx.globalAlpha = .34 + .12 * Math.sin(t * 22); ctx.strokeStyle = '#ff52c2'; ctx.shadowColor = '#df5cff'; ctx.shadowBlur = 20; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.ellipse(0, -82, 42, 72, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
       }
       if (f.stun > 0 && Math.sin(t * 55) > .4) { ctx.globalAlpha = .24; ctx.fillStyle = '#fff'; ctx.fillRect(-33,-168,68,172); ctx.globalAlpha = 1; }
       if (driveImpactAttack && f.attack.elapsed <= f.attack.wind + f.attack.active) {
@@ -2351,8 +3025,8 @@
     }
     function draw() {
       ctx.save();
-      // Camera tracks both fighters, retaining the push-in until their spacing requires a wider view.
-      ctx.translate(W / 2, H / 2); ctx.scale(cameraZoom, cameraZoom); ctx.translate(-cameraX, -H / 2);
+      // Camera tracks both fighters, with dynamic zoom & framing during Super Arts.
+      ctx.translate(W / 2, H / 2); ctx.scale(cameraZoom, cameraZoom); ctx.translate(-cameraX, -cameraY);
       if (shake > .2) ctx.translate((Math.random()-.5)*shake, (Math.random()-.5)*shake*.65);
       drawScene(clock);
       if (player && rival) {
@@ -2366,6 +3040,13 @@
         ctx.save(); ctx.globalAlpha = .08 + (Math.sin(clock * 8) + 1) * .035; ctx.fillStyle = '#ff416d'; ctx.fillRect(0,0,W,H); ctx.restore();
       }
       ctx.restore();
+      if (cameraLetterbox > .02) {
+        const barH = 44 * cameraLetterbox;
+        ctx.save(); ctx.fillStyle = 'rgba(4,6,14,.92)';
+        ctx.fillRect(0, 0, W, barH);
+        ctx.fillRect(0, H - barH, W, barH);
+        ctx.restore();
+      }
     }
     function loop(now) {
       const dt = Math.min(.034, Math.max(0, (now - lastTime) / 1000 || 0)); lastTime = now;
