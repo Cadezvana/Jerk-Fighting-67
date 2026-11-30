@@ -1,0 +1,12 @@
+{
+  "name": "jerk-fighting-67",
+  "version": "1.0.0",
+  "description": "Jerk fighting 67 — 2D arcade fighting game with training mode and private online rooms",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
