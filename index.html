@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
   <meta name="theme-color" content="#080916" />
-  <title>Jerk fighting 67</title>
+  <title>Street Fighter 67</title>
   <style>
     :root {
       color-scheme: dark;
@@ -177,6 +177,101 @@
       letter-spacing: .1em; cursor: pointer;
     }
     .profile-pill button:hover { border-color: var(--cyan); color: var(--cyan); }
+    /* Fighting Ground Street-Art Menu */
+    #menu-screen {
+      background:
+        radial-gradient(ellipse at 20% 25%, rgba(255,46,147,.34), transparent 46%),
+        radial-gradient(ellipse at 82% 72%, rgba(56,225,245,.28), transparent 48%),
+        repeating-linear-gradient(-28deg, rgba(164,66,255,.11) 0 18px, transparent 18px 46px),
+        linear-gradient(150deg, rgba(11,8,28,.93) 0%, rgba(22,10,44,.9) 52%, rgba(8,10,24,.95) 100%);
+      flex-direction: column; justify-content: space-between; padding: 2.6% 3.5% 2.4%;
+    }
+    .fg-top { width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; z-index: 2; }
+    .fg-brand { font-size: clamp(9px, 1vw, 12px); font-weight: 900; letter-spacing: .24em; color: rgba(225,232,255,.72); text-transform: uppercase; }
+    .fg-brand b { color: var(--cyan); }
+    .fg-title {
+      margin: 0; text-align: center; font-size: clamp(22px, 3.3vw, 40px); font-weight: 1000;
+      letter-spacing: .22em; text-transform: uppercase; color: #f6e7ff;
+      text-shadow: 0 0 10px rgba(217,70,239,.95), 0 0 28px rgba(168,85,247,.75), 0 2px 0 rgba(20,8,38,.95);
+    }
+    .fg-profile-card {
+      justify-self: end; display: flex; align-items: center; gap: 10px;
+      padding: 6px 12px; border-radius: 6px; transform: skewX(-12deg);
+      background: linear-gradient(135deg, rgba(13,22,52,.92), rgba(29,17,56,.92));
+      border: 1.5px solid rgba(102,226,255,.45); box-shadow: 0 6px 20px rgba(0,0,0,.5);
+    }
+    .fg-profile-card > * { transform: skewX(12deg); }
+    .fg-profile-card b { display: block; font-size: clamp(10px, 1vw, 13px); color: #fff; letter-spacing: .12em; text-transform: uppercase; }
+    .fg-profile-card span { display: block; font-size: clamp(8px, .72vw, 9.5px); color: #95e8ff; letter-spacing: .09em; margin-top: 1px; }
+    .fg-profile-card button {
+      padding: 5px 9px; border-radius: 5px; border: 1px solid rgba(255,255,255,.28);
+      background: rgba(255,255,255,.08); color: #fff; font-size: 8.5px; font-weight: 900;
+      letter-spacing: .1em; cursor: pointer;
+    }
+    .fg-profile-card button:hover { border-color: var(--cyan); color: var(--cyan); }
+    .fg-banner-wrap { position: relative; width: 100%; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0; }
+    .fg-banner {
+      position: relative; width: 100%; min-height: clamp(140px, 24vh, 210px);
+      border-top: 2px solid rgba(255,95,180,.72); border-bottom: 2px solid rgba(75,231,244,.75);
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255,64,160,.36), transparent 52%),
+        radial-gradient(circle at 22% 55%, rgba(62,224,244,.24), transparent 44%),
+        radial-gradient(circle at 78% 55%, rgba(160,82,255,.28), transparent 44%),
+        linear-gradient(90deg, rgba(14,12,34,.92), rgba(34,14,62,.82) 50%, rgba(14,12,34,.92));
+      display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+      padding: 16px 24px 18px; overflow: hidden;
+      box-shadow: 0 18px 50px rgba(0,0,0,.6), inset 0 0 60px rgba(180,60,255,.18);
+    }
+    .fg-banner-bg {
+      position: absolute; inset: 0; pointer-events: none; opacity: .22;
+      background-image: radial-gradient(rgba(255,255,255,.7) 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+    .fg-hero-tag {
+      position: relative; z-index: 1; font-size: clamp(28px, 5vw, 62px); font-weight: 1000;
+      letter-spacing: -.04em; text-transform: uppercase; line-height: .9;
+      background: linear-gradient(180deg, #ffffff 10%, #e4c6ff 65%, #6ee7ff 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 6px 22px rgba(217,70,239,.5)); margin-bottom: 14px;
+    }
+    .fg-mode-strip {
+      position: relative; z-index: 1; width: 100%; display: flex; align-items: center;
+      justify-content: center; gap: clamp(18px, 4vw, 56px);
+    }
+    .fg-mode-arrow { color: #ff5ab8; font-size: clamp(16px, 2vw, 24px); font-weight: 900; opacity: .85; user-select: none; }
+    .fg-mode-tab {
+      background: none; border: none; cursor: pointer; padding: 4px 10px;
+      font-size: clamp(13px, 1.85vw, 24px); font-weight: 950; letter-spacing: .12em;
+      text-transform: uppercase; color: rgba(230,224,255,.56); transition: transform .15s, color .15s, text-shadow .15s;
+    }
+    .fg-mode-tab:hover { color: #fff; transform: scale(1.06); }
+    .fg-mode-tab.active {
+      color: #ffffff; font-size: clamp(18px, 2.5vw, 32px);
+      text-shadow: 0 0 18px rgba(255,86,184,.9), 0 0 34px rgba(75,231,244,.65);
+    }
+    .fg-submenu {
+      width: min(360px, 78%); margin-top: -2px; padding: 10px 0 14px;
+      background: linear-gradient(180deg, rgba(24,14,56,.94) 0%, rgba(12,10,34,.84) 72%, rgba(10,8,28,0) 100%);
+      border-top: 2px solid #f472ff; box-shadow: 0 18px 40px rgba(0,0,0,.55);
+      display: flex; flex-direction: column; align-items: stretch; gap: 4px;
+    }
+    .fg-sub-btn {
+      width: 100%; padding: 10px 18px; border: 1px solid transparent; background: transparent;
+      color: rgba(235,236,255,.82); font-size: clamp(12px, 1.25vw, 15px); font-weight: 800;
+      letter-spacing: .1em; text-transform: uppercase; cursor: pointer; text-align: center;
+      transition: background .14s, border-color .14s, color .14s, transform .12s;
+    }
+    .fg-sub-btn:hover, .fg-sub-btn.primary {
+      background: linear-gradient(90deg, rgba(168,85,247,.15), rgba(217,70,239,.48) 50%, rgba(168,85,247,.15));
+      border-top-color: rgba(244,114,255,.85); border-bottom-color: rgba(244,114,255,.85);
+      color: #ffffff; text-shadow: 0 0 12px rgba(255,255,255,.65);
+    }
+    .fg-footer {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-top: 8px; border-top: 1px solid rgba(255,255,255,.14);
+      font-size: clamp(9px, .85vw, 11px); color: rgba(220,226,255,.72); letter-spacing: .08em; z-index: 2;
+    }
+    .fg-footer b { color: var(--cyan); }
     .controls-card {
       width: min(760px, 90%); max-height: 86%; overflow-y: auto;
       padding: clamp(18px, 3vw, 32px); border: 1px solid rgba(103,226,245,.28); border-radius: 16px;
@@ -184,6 +279,15 @@
       box-shadow: 0 25px 80px rgba(0,0,0,.65); text-align: left;
     }
     .controls-card h2 { margin: 6px 0 14px; font-size: clamp(22px, 3.4vw, 34px); line-height: 1; font-weight: 1000; letter-spacing: -.04em; text-transform: uppercase; }
+    .controls-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .controls-tab {
+      padding: 7px 12px; border-radius: 7px; border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.05); color: #b9c0dd; font-size: 10px; font-weight: 900;
+      letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: background .14s, border-color .14s, color .14s;
+    }
+    .controls-tab:hover { border-color: rgba(75,231,244,.55); color: #fff; }
+    .controls-tab.active { background: rgba(75,231,244,.2); border-color: var(--cyan); color: #fff; box-shadow: 0 0 14px rgba(75,231,244,.22); }
+    .controls-panel[hidden] { display: none !important; }
     .controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
     .controls-section { padding: 12px 14px; border: 1px solid rgba(255,255,255,.1); border-radius: 10px; background: rgba(255,255,255,.03); }
     .controls-section h3 { margin: 0 0 8px; color: var(--cyan); font-size: 10px; font-weight: 950; letter-spacing: .18em; text-transform: uppercase; }
@@ -408,7 +512,7 @@
 </head>
 <body>
   <div class="ambient" aria-hidden="true"></div>
-  <main class="frame" id="frame" aria-label="Jerk fighting 67 arcade game">
+  <main class="frame" id="frame" aria-label="Street Fighter 67 arcade game">
     <canvas id="game" aria-label="Animated fighting game arena"></canvas>
 
     <section id="hud" hidden aria-label="Match status">
@@ -448,25 +552,45 @@
     </aside>
 
     <section id="menu-screen" class="screen" aria-label="Main menu">
-      <div class="menu-layout">
-        <div class="intro-copy">
-          <div class="brand-line"><div class="brand-mark">JF</div><div class="brand-kicker">INDEPENDENT ARCADE BUILD<br>ORIGINAL FIGHTERS · ORIGINAL WORLD</div></div>
-          <h1>JERK<br><span>FIGHTING</span><em>67</em></h1>
-          <p class="tagline"><strong>Practice your timing. Own the ring.</strong><br>Try your movement and attacks on a passive, hit-responsive training dummy.</p>
-          <div class="edition">RING ZERO · CLEVELAND AFTER DARK</div>
-          <div class="menu-note">TRAINING MODE · FREE PRACTICE</div>
+      <div class="fg-top">
+        <div class="fg-brand"><b>STREET FIGHTER 67</b> · RING ZERO</div>
+        <h1 class="fg-title">FIGHTING GROUND</h1>
+        <div class="fg-profile-card" id="profile-pill">
+          <div><b id="profile-username">PLAYER</b><span id="profile-stats">0W - 0L · BEST COMBO 0</span></div>
+          <button id="switch-user-button" type="button">SWITCH</button>
         </div>
-        <div class="menu-panel">
-          <div class="profile-pill" id="profile-pill">
-            <div><b id="profile-username">PLAYER</b> <span id="profile-stats">0W - 0L · BEST COMBO 0</span></div>
-            <button id="switch-user-button" type="button">SWITCH USER</button>
+      </div>
+      <div class="fg-banner-wrap">
+        <div class="fg-banner">
+          <div class="fg-banner-bg" aria-hidden="true"></div>
+          <div class="fg-hero-tag">STREET FIGHTER 67</div>
+          <div class="fg-mode-strip" role="tablist" aria-label="Game modes">
+            <button class="fg-mode-arrow" id="fg-prev-tab" type="button" aria-label="Previous mode" style="background:none;border:none;cursor:pointer">«</button>
+            <button class="fg-mode-tab active" data-fg-tab="practice" type="button">PRACTICE</button>
+            <button class="fg-mode-tab" data-fg-tab="versus" type="button">VERSUS</button>
+            <button class="fg-mode-tab" data-fg-tab="online" type="button">ONLINE</button>
+            <button class="fg-mode-arrow" id="fg-next-tab" type="button" aria-label="Next mode" style="background:none;border:none;cursor:pointer">»</button>
           </div>
-          <div class="panel-heading"><strong><span class="step-number">01</span>Select Mode</strong><small>5 FIGHTERS · FULL MOVESETS</small></div>
-          <p style="margin:0 0 14px;color:#aeb4cf;font-size:12px;line-height:1.5">Pick your mode below, then choose from <strong>Akuma, Cammy, Juri, Ryu, or Chun-Li</strong> on the character select screen.</p>
-          <button id="start-button" class="start-button" type="button">TRAINING MODE <span>↗</span></button>
-          <button id="online-button" class="online-button" type="button">ONLINE ROOMS</button>
-          <button id="menu-controls-button" class="online-button" type="button">CONTROL MANUAL</button>
         </div>
+        <div class="fg-submenu" id="fg-submenu">
+          <div data-fg-panel="practice">
+            <button id="start-button" class="fg-sub-btn primary" type="button">Training (Free Practice)</button>
+            <button id="fg-sparring-button" class="fg-sub-btn" type="button">Sparring vs CPU Bot</button>
+            <button id="menu-controls-button" class="fg-sub-btn" type="button">Character Guides &amp; Controls</button>
+          </div>
+          <div data-fg-panel="versus" hidden>
+            <button id="fg-cpu-match-button" class="fg-sub-btn primary" type="button">1P vs CPU Battle</button>
+            <button id="fg-roster-button" class="fg-sub-btn" type="button">5-Fighter Character Select</button>
+          </div>
+          <div data-fg-panel="online" hidden>
+            <button id="online-button" class="fg-sub-btn primary" type="button">Public &amp; Private Rooms</button>
+            <button id="fg-online-profile-button" class="fg-sub-btn" type="button">Change Username / Profile</button>
+          </div>
+        </div>
+      </div>
+      <div class="fg-footer">
+        <div id="fg-mode-desc">Practice combos, motion specials, and Supers in Free Practice or against a CPU Bot.</div>
+        <div><b>CLICK</b> Confirm · <b>/</b> In-Game Chat · <b>ESC</b> Pause</div>
       </div>
     </section>
 
@@ -557,81 +681,137 @@
       <div class="controls-card">
         <div class="result-eyebrow">RING ZERO · COMMAND LIST</div>
         <h2>Control Manual</h2>
-        <div class="controls-grid">
-          <div class="controls-section">
-            <h3>Movement &amp; Defense</h3>
-            <ul>
-              <li><kbd>A</kbd>/<kbd>D</kbd> Move · Double-tap to Dash (17 Surge)</li>
-              <li><kbd>W</kbd>/<kbd>SPACE</kbd> Jump · Can jump over opponent</li>
-              <li><kbd>S</kbd> Crouch · Crouch + Attack = Low</li>
-              <li><b>Hold Back</b> Blocks all damage (costs Surge; <b>EXPENDED</b> takes chip)</li>
-              <li><b>Hold</b> <kbd>P</kbd> Parry (drains Surge; time on hit for <b>PERFECT PARRY</b>)</li>
-            </ul>
+        <div class="controls-tabs" role="tablist" aria-label="Control manual tabs">
+          <button class="controls-tab active" data-ctrl-tab="basic" type="button">BASIC CONTROLS</button>
+          <button class="controls-tab" data-ctrl-tab="akuma" type="button">AKUMA</button>
+          <button class="controls-tab" data-ctrl-tab="cammy" type="button">CAMMY</button>
+          <button class="controls-tab" data-ctrl-tab="juri" type="button">JURI</button>
+          <button class="controls-tab" data-ctrl-tab="ryu" type="button">RYU</button>
+          <button class="controls-tab" data-ctrl-tab="chunli" type="button">CHUN-LI</button>
+        </div>
+        <div class="controls-panel" data-ctrl-panel="basic">
+          <div class="controls-grid">
+            <div class="controls-section">
+              <h3>Movement &amp; Defense</h3>
+              <ul>
+                <li><kbd>A</kbd>/<kbd>D</kbd> Move · Double-tap to Dash (17 Surge)</li>
+                <li><kbd>W</kbd>/<kbd>SPACE</kbd> Jump · Can jump over opponent</li>
+                <li><kbd>S</kbd> Crouch · Crouch + Attack = Low</li>
+                <li><b>Hold Back</b> Blocks all damage (costs Surge; <b>EXPENDED</b> takes chip)</li>
+                <li><b>Hold</b> <kbd>P</kbd> Parry (drains Surge; time on hit for <b>PERFECT PARRY</b>)</li>
+              </ul>
+            </div>
+            <div class="controls-section">
+              <h3>Normals, Throws &amp; System</h3>
+              <ul>
+                <li><kbd>U</kbd> / <kbd>I</kbd> / <kbd>O</kbd> Light / Medium / Heavy Punch</li>
+                <li><kbd>J</kbd> / <kbd>K</kbd> / <kbd>L</kbd> Light / Medium / Heavy Kick (<kbd>S</kbd>+<kbd>L</kbd> Sweep)</li>
+                <li><kbd>G</kbd> or <kbd>U</kbd>+<kbd>J</kbd> Grab &amp; Throw (beats block &amp; parry · <b>Back+G</b> Back Throw)</li>
+                <li><kbd>Y</kbd> Drive Impact (35 Surge · 3-hit armor) · <kbd>ENTER</kbd> Highest Super</li>
+                <li><kbd>/</kbd> In-Game Chat (<kbd>ENTER</kbd> send) · <kbd>T</kbd> Training Bot · <kbd>ESC</kbd> Pause</li>
+                <li><b>Counter Rule:</b> Opponent gets a counter opening after 3 Lights, 2 Mediums, or 2 Heavies</li>
+              </ul>
+            </div>
           </div>
-          <div class="controls-section">
-            <h3>Normals, Throws &amp; System</h3>
-            <ul>
-              <li><kbd>U</kbd> / <kbd>I</kbd> / <kbd>O</kbd> Light / Medium / Heavy Punch</li>
-              <li><kbd>J</kbd> / <kbd>K</kbd> / <kbd>L</kbd> Light / Medium / Heavy Kick (<kbd>S</kbd>+<kbd>L</kbd> Sweep)</li>
-              <li><kbd>G</kbd> or <kbd>U</kbd>+<kbd>J</kbd> Grab &amp; Throw (beats block &amp; parry · <b>Back+G</b> Back Throw)</li>
-              <li><kbd>Y</kbd> Drive Impact (35 Surge · 3-hit armor) · <kbd>ENTER</kbd> Highest Super</li>
-              <li><kbd>/</kbd> In-Game Chat (<kbd>ENTER</kbd> send) · <kbd>T</kbd> Training Bot · <kbd>ESC</kbd> Pause</li>
-            </ul>
+        </div>
+        <div class="controls-panel" data-ctrl-panel="akuma" hidden>
+          <div class="controls-grid">
+            <div class="controls-section">
+              <h3>AKUMA · Specials</h3>
+              <ul>
+                <li><b>Gohadoken:</b> <kbd>2</kbd><kbd>3</kbd><kbd>6</kbd> + Punch (Hold to charge · 2P EX)</li>
+                <li><b>Goshoryuken:</b> <kbd>6</kbd><kbd>2</kbd><kbd>3</kbd> + Punch (Anti-Air Invuln)</li>
+                <li><b>Tatsumaki Zankukyaku:</b> <kbd>2</kbd><kbd>1</kbd><kbd>4</kbd> + Kick (Multi-hit · 2K EX)</li>
+              </ul>
+            </div>
+            <div class="controls-section">
+              <h3>AKUMA · Super Arts</h3>
+              <ul>
+                <li><b>Lv.1 Messatsu Gohado:</b> <kbd>236236</kbd> + Punch (Air: <b>Tenma Gozanku</b> · Launches)</li>
+                <li><b>Lv.2 Empyrean's End:</b> <kbd>214214</kbd> + Punch</li>
+                <li><b>Lv.3 Sip of Calamity / Shun Goku Satsu:</b> <kbd>236236</kbd> + Kick (≤25% HP = Raging Demon)</li>
+              </ul>
+            </div>
           </div>
-          <div class="controls-section">
-            <h3>AKUMA</h3>
-            <ul>
-              <li><b>Gohadoken:</b> <kbd>2</kbd><kbd>3</kbd><kbd>6</kbd> + Punch (Hold to charge · 2P EX)</li>
-              <li><b>Goshoryuken:</b> <kbd>6</kbd><kbd>2</kbd><kbd>3</kbd> + Punch (Anti-Air)</li>
-              <li><b>Tatsumaki Zankukyaku:</b> <kbd>2</kbd><kbd>1</kbd><kbd>4</kbd> + Kick (2K EX)</li>
-              <li><b>Lv.1 Messatsu Gohado:</b> <kbd>236236</kbd> + Punch (Air: <b>Tenma Gozanku</b>)</li>
-              <li><b>Lv.2 Empyrean's End:</b> <kbd>214214</kbd> + Punch</li>
-              <li><b>Lv.3 Sip of Calamity / Shun Goku Satsu:</b> <kbd>236236</kbd> + Kick (≤25% HP = Raging Demon)</li>
-            </ul>
+        </div>
+        <div class="controls-panel" data-ctrl-panel="cammy" hidden>
+          <div class="controls-grid">
+            <div class="controls-section">
+              <h3>CAMMY · Specials</h3>
+              <ul>
+                <li><b>Spiral Arrow:</b> <kbd>2</kbd><kbd>3</kbd><kbd>6</kbd> + Kick (Multi-hit shred · 2K EX)</li>
+                <li><b>Cannon Spike:</b> <kbd>6</kbd><kbd>2</kbd><kbd>3</kbd> + Kick / Punch (Anti-Air)</li>
+                <li><b>Hooligan Combination:</b> <kbd>2</kbd><kbd>1</kbd><kbd>4</kbd> + Punch (Aerial dive)</li>
+              </ul>
+            </div>
+            <div class="controls-section">
+              <h3>CAMMY · Super Arts</h3>
+              <ul>
+                <li><b>Lv.1 Spin Drive Smasher:</b> <kbd>236236</kbd> + Kick (Cinematic launch)</li>
+                <li><b>Lv.2 Killer Bee Spin:</b> <kbd>214214</kbd> + Kick (Aerial dive spiral)</li>
+                <li><b>Lv.3 Delta Red Assault:</b> <kbd>236236</kbd> + Punch (High-speed blitz)</li>
+              </ul>
+            </div>
           </div>
-          <div class="controls-section">
-            <h3>CAMMY</h3>
-            <ul>
-              <li><b>Spiral Arrow:</b> <kbd>2</kbd><kbd>3</kbd><kbd>6</kbd> + Kick (Multi-hit · 2K EX)</li>
-              <li><b>Cannon Spike:</b> <kbd>6</kbd><kbd>2</kbd><kbd>3</kbd> + Kick / Punch (Anti-Air)</li>
-              <li><b>Hooligan Combination:</b> <kbd>2</kbd><kbd>1</kbd><kbd>4</kbd> + Punch (Aerial dive)</li>
-              <li><b>Lv.1 Spin Drive Smasher:</b> <kbd>236236</kbd> + Kick (Launches)</li>
-              <li><b>Lv.2 Killer Bee Spin:</b> <kbd>214214</kbd> + Kick (Aerial spiral)</li>
-              <li><b>Lv.3 Delta Red Assault:</b> <kbd>236236</kbd> + Punch (High-speed blitz)</li>
-            </ul>
+        </div>
+        <div class="controls-panel" data-ctrl-panel="juri" hidden>
+          <div class="controls-grid">
+            <div class="controls-section">
+              <h3>JURI · Specials</h3>
+              <ul>
+                <li><b>Fuhajin:</b> <kbd>2</kbd><kbd>1</kbd><kbd>4</kbd> + Kick (Stores Fuha stock · 2K EX)</li>
+                <li><b>Saihasho:</b> <kbd>2</kbd><kbd>3</kbd><kbd>6</kbd> + Punch (Low energy wave · 2P EX)</li>
+                <li><b>Tensenrin:</b> <kbd>6</kbd><kbd>2</kbd><kbd>3</kbd> + Punch (Anti-Air pinwheel)</li>
+              </ul>
+            </div>
+            <div class="controls-section">
+              <h3>JURI · Super Arts</h3>
+              <ul>
+                <li><b>Lv.1 Sakkai Fuhazan:</b> <kbd>236236</kbd> + Kick (Multi-hit launch)</li>
+                <li><b>Lv.2 Feng Shui Engine:</b> <kbd>214214</kbd> + Kick (8s damage &amp; speed buff)</li>
+                <li><b>Lv.3 Kaisen Dankai Raku:</b> <kbd>236236</kbd> + Punch (Brutal rush)</li>
+              </ul>
+            </div>
           </div>
-          <div class="controls-section">
-            <h3>JURI</h3>
-            <ul>
-              <li><b>Fuhajin:</b> <kbd>2</kbd><kbd>1</kbd><kbd>4</kbd> + Kick (Stores Fuha stock · 2K EX)</li>
-              <li><b>Saihasho:</b> <kbd>2</kbd><kbd>3</kbd><kbd>6</kbd> + Punch (Low wave · 2P EX)</li>
-              <li><b>Tensenrin:</b> <kbd>6</kbd><kbd>2</kbd><kbd>3</kbd> + Punch (Anti-Air pinwheel)</li>
-              <li><b>Lv.1 Sakkai Fuhazan:</b> <kbd>236236</kbd> + Kick (Multi-hit launch)</li>
-              <li><b>Lv.2 Feng Shui Engine:</b> <kbd>214214</kbd> + Kick (8s damage &amp; speed buff)</li>
-              <li><b>Lv.3 Kaisen Dankai Raku:</b> <kbd>236236</kbd> + Punch (Brutal rush)</li>
-            </ul>
+        </div>
+        <div class="controls-panel" data-ctrl-panel="ryu" hidden>
+          <div class="controls-grid">
+            <div class="controls-section">
+              <h3>RYU · Specials</h3>
+              <ul>
+                <li><b>Hadoken:</b> <kbd>2</kbd><kbd>3</kbd><kbd>6</kbd> / <kbd>2</kbd><kbd>1</kbd><kbd>4</kbd> + Punch (Hold to charge · 2P EX)</li>
+                <li><b>Shoryuken:</b> <kbd>6</kbd><kbd>2</kbd><kbd>3</kbd> + Punch (Anti-Air Invuln)</li>
+                <li><b>Tatsumaki Senpukyaku:</b> <kbd>2</kbd><kbd>1</kbd><kbd>4</kbd> + Kick (Multi-hit · 2K EX)</li>
+              </ul>
+            </div>
+            <div class="controls-section">
+              <h3>RYU · Super Arts</h3>
+              <ul>
+                <li><b>Lv.1 Shinku Hadoken:</b> <kbd>236236</kbd> + Punch (Launches opponent)</li>
+                <li><b>Lv.2 Shin Hashogeki:</b> <kbd>214214</kbd> + Punch (Guard-crushing blast)</li>
+                <li><b>Lv.3 Shin Shoryuken:</b> <kbd>236236</kbd> + Kick (Cinematic uppercut)</li>
+              </ul>
+            </div>
           </div>
-          <div class="controls-section">
-            <h3>RYU</h3>
-            <ul>
-              <li><b>Hadoken:</b> <kbd>2</kbd><kbd>3</kbd><kbd>6</kbd> / <kbd>2</kbd><kbd>1</kbd><kbd>4</kbd> + Punch (Hold to charge · 2P EX)</li>
-              <li><b>Shoryuken:</b> <kbd>6</kbd><kbd>2</kbd><kbd>3</kbd> + Punch (Anti-Air)</li>
-              <li><b>Tatsumaki Senpukyaku:</b> <kbd>2</kbd><kbd>1</kbd><kbd>4</kbd> + Kick (2K EX)</li>
-              <li><b>Lv.1 Shinku Hadoken:</b> <kbd>236236</kbd> + Punch (Launches)</li>
-              <li><b>Lv.2 Shin Hashogeki:</b> <kbd>214214</kbd> + Punch (Guard-crushing blast)</li>
-              <li><b>Lv.3 Shin Shoryuken:</b> <kbd>236236</kbd> + Kick (Cinematic uppercut)</li>
-            </ul>
-          </div>
-          <div class="controls-section">
-            <h3>CHUN-LI</h3>
-            <ul>
-              <li><b>Kikoken:</b> <kbd>2</kbd><kbd>3</kbd><kbd>6</kbd> + Punch (Hold to charge · 2P EX)</li>
-              <li><b>Spinning Bird Kick:</b> <kbd>6</kbd><kbd>2</kbd><kbd>3</kbd> + Punch / Kick (Anti-Air)</li>
-              <li><b>Hundred Lightning Kicks:</b> <kbd>2</kbd><kbd>1</kbd><kbd>4</kbd> + Kick (Multi-hit · 2K EX)</li>
-              <li><b>Lv.1 Kikosho:</b> <kbd>236236</kbd> + Punch (Energy sphere launch)</li>
-              <li><b>Lv.2 Hoyokusen:</b> <kbd>214214</kbd> + Kick (Rapid kick barrage)</li>
-              <li><b>Lv.3 Soten Ranka:</b> <kbd>236236</kbd> + Kick (Finisher combo)</li>
-            </ul>
+        </div>
+        <div class="controls-panel" data-ctrl-panel="chunli" hidden>
+          <div class="controls-grid">
+            <div class="controls-section">
+              <h3>CHUN-LI · Specials</h3>
+              <ul>
+                <li><b>Kikoken:</b> <kbd>2</kbd><kbd>3</kbd><kbd>6</kbd> + Punch (Hold to charge · 2P EX)</li>
+                <li><b>Spinning Bird Kick:</b> <kbd>6</kbd><kbd>2</kbd><kbd>3</kbd> + Punch / Kick (Anti-Air)</li>
+                <li><b>Hundred Lightning Kicks:</b> <kbd>2</kbd><kbd>1</kbd><kbd>4</kbd> + Kick (Multi-hit shred · 2K EX)</li>
+              </ul>
+            </div>
+            <div class="controls-section">
+              <h3>CHUN-LI · Super Arts</h3>
+              <ul>
+                <li><b>Lv.1 Kikosho:</b> <kbd>236236</kbd> + Punch (Energy sphere launch)</li>
+                <li><b>Lv.2 Hoyokusen:</b> <kbd>214214</kbd> + Kick (Rapid kick barrage)</li>
+                <li><b>Lv.3 Soten Ranka:</b> <kbd>236236</kbd> + Kick (Finisher combo)</li>
+              </ul>
+            </div>
           </div>
         </div>
         <div class="result-actions" style="margin-top:18px">
@@ -662,7 +842,7 @@
       </div>
     </div>
   </main>
-  <div class="rotate-notice"><div><div class="rotate-icon">▱</div><strong>TURN YOUR DEVICE</strong><span>Jerk fighting 67 is built for landscape. Rotate to jump into the ring.</span></div></div>
+  <div class="rotate-notice"><div><div class="rotate-icon">▱</div><strong>TURN YOUR DEVICE</strong><span>Street Fighter 67 is built for landscape. Rotate to jump into the ring.</span></div></div>
 
   <script>
   (() => {
@@ -771,6 +951,45 @@
       }
     });
     switchUserButton.addEventListener('click', openUsernamePrompt);
+    (() => {
+      const fgTabs = ['practice', 'versus', 'online'];
+      const fgDescs = {
+        practice: 'Practice combos, motion specials, and Supers in Free Practice or against a CPU Bot.',
+        versus: 'Jump into a 1P vs CPU battle or browse all 5 fighters and their movelists.',
+        online: 'Create or join Public & Private rooms with live WebSocket multiplayer and in-game chat.'
+      };
+      let activeIdx = 0;
+      const setFgTab = idx => {
+        activeIdx = (idx + fgTabs.length) % fgTabs.length;
+        const name = fgTabs[activeIdx];
+        document.querySelectorAll('[data-fg-tab]').forEach(btn => btn.classList.toggle('active', btn.dataset.fgTab === name));
+        document.querySelectorAll('[data-fg-panel]').forEach(panel => { panel.hidden = panel.dataset.fgPanel !== name; });
+        const desc = document.getElementById('fg-mode-desc');
+        if (desc) desc.textContent = fgDescs[name];
+      };
+      document.querySelectorAll('[data-fg-tab]').forEach((btn, i) => btn.addEventListener('click', () => setFgTab(i)));
+      document.getElementById('fg-prev-tab')?.addEventListener('click', () => setFgTab(activeIdx - 1));
+      document.getElementById('fg-next-tab')?.addEventListener('click', () => setFgTab(activeIdx + 1));
+      document.getElementById('fg-sparring-button')?.addEventListener('click', () => {
+        botActive = true;
+        document.getElementById('start-button').click();
+      });
+      document.getElementById('fg-cpu-match-button')?.addEventListener('click', () => {
+        botActive = true;
+        document.getElementById('start-button').click();
+      });
+      document.getElementById('fg-roster-button')?.addEventListener('click', () => {
+        document.getElementById('start-button').click();
+      });
+      document.getElementById('fg-online-profile-button')?.addEventListener('click', openUsernamePrompt);
+      document.querySelectorAll('[data-ctrl-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.ctrlTab;
+          document.querySelectorAll('[data-ctrl-tab]').forEach(b => b.classList.toggle('active', b.dataset.ctrlTab === tab));
+          document.querySelectorAll('[data-ctrl-panel]').forEach(p => { p.hidden = p.dataset.ctrlPanel !== tab; });
+        });
+      });
+    })();
     const touchControls = document.getElementById('touch-controls');
     const inputDock = document.getElementById('input-dock');
     const currentInputNumber = document.getElementById('current-input-number');
@@ -1866,6 +2085,7 @@
     function resetCombo(f) {
       if (!f) return;
       f.combo = 0; f.comboTime = 0; f.comboTarget = null;
+      f.lightChain = 0; f.mediumChain = 0; f.heavyChain = 0;
     }
     function breakComboOnAction(f) {
       const priorAttacker = f === player ? rival : f === rival ? player : null;
@@ -2102,6 +2322,7 @@
       }
       f.parryTime = Math.max(0, f.parryTime - dt);
       f.invuln = Math.max(0, f.invuln - dt);
+      f.throwInvuln = Math.max(0, (f.throwInvuln || 0) - dt);
       f.fengShuiTime = Math.max(0, (f.fengShuiTime || 0) - dt);
       if (f.driveImpactWallTime > 0) {
         f.driveImpactWallTime = Math.max(0, f.driveImpactWallTime - dt);
@@ -2140,7 +2361,7 @@
         f.attack = null; f.blocking = false; f.backWalking = false; f.crouching = false; f.moving = false; f.dashTime = 0;
         f.y = FLOOR; f.vy = 0; f.x += f.vx * dt; f.vx *= Math.exp(-6.2 * dt);
         if (f.knockdownTime > 0) f.state = 'knockdown';
-        else { f.getupTime = .18; f.invuln = Math.max(f.invuln, .55); f.state = 'getup'; }
+        else { f.getupTime = .18; f.invuln = Math.max(f.invuln, .55); f.throwInvuln = Math.max(f.throwInvuln || 0, .85); f.state = 'getup'; }
       } else if (f.getupTime > 0) {
         f.getupTime = Math.max(0, f.getupTime - dt);
         f.stun = 0; f.attack = null; f.blocking = false; f.backWalking = false; f.crouching = false; f.moving = false;
@@ -2366,6 +2587,12 @@
       } else finishMatch(false);
     }
     function applyHit(attacker, target, move) {
+      if (target.knockdownTime > 0 || target.getupTime > 0 || target.throwPhase) return 'grounded';
+      if (move.kind === 'grab' && (target.throwInvuln || 0) > 0) {
+        resetCombo(attacker); resetCombo(target);
+        spawnFloater(target.x, target.y - 126, 'THROW IMMUNE', '#b9c8ff');
+        return 'evade';
+      }
       if (target.invuln > 0) { resetCombo(attacker); resetCombo(target); spawnFloater(target.x, target.y - 126, 'EVADE', '#b9c8ff'); return 'evade'; }
       const antiAirInvuln = Boolean(
         target.attack?.antiAir &&
@@ -2480,7 +2707,21 @@
         target.knockdownDuration = .82; target.knockdownTime = .82; target.getupTime = 0;
         target.stun = Math.max(.20, move.stun || .20, target.knockdownDuration);
         target.y = FLOOR; target.vy = 0;
-      } else target.stun = Math.max(driveImpactStun ? 1 : .20, move.stun || .20);
+      } else {
+        target.stun = Math.max(driveImpactStun ? 1 : .20, move.stun || .20);
+        if (!driveImpactStun && (move.family === 'punch' || move.family === 'kick')) {
+          if (move.power === 'light') attacker.lightChain = (attacker.lightChain || 0) + 1;
+          else if (move.power === 'medium') attacker.mediumChain = (attacker.mediumChain || 0) + 1;
+          else if (move.power === 'heavy') attacker.heavyChain = (attacker.heavyChain || 0) + 1;
+          const counterWindow = (attacker.lightChain >= 3) || (attacker.mediumChain >= 2) || (attacker.heavyChain >= 2);
+          if (counterWindow) {
+            target.stun = .03;
+            attacker.vx = -attacker.facing * 125;
+            attacker.lightChain = 0; attacker.mediumChain = 0; attacker.heavyChain = 0;
+            spawnFloater(target.x, target.y - 152, 'COUNTER OPENING!', '#ffe985');
+          }
+        }
+      }
       target.attack = null; target.blocking = false; target.backWalking = false; target.crouching = false;
       target.state = isGrab ? 'throwPickup' : knockdown ? 'knockdown' : 'hit';
       const heavyImpact = move.power === 'heavy' || move.kind === 'super';
@@ -2591,6 +2832,7 @@
     }
     function spawnFloater(x, y, text, color) { floaters.push({ x, y, text, color, life: .76, max: .76 }); }
     function emitBurst(x, y, color, count) {
+      particles.push({ x, y, vx: 0, vy: 0, color, size: 14 + Math.min(26, count * 1.1), life: .22, max: .22, ring: true });
       for (let i = 0; i < count; i++) {
         const a = Math.random() * Math.PI * 2, speed = 55 + Math.random() * 250;
         particles.push({ x, y, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed - 45, life: .18 + Math.random() * .34, max: .52, size: 1.5 + Math.random() * 4.5, color });
@@ -2673,7 +2915,7 @@
       // Stage signage.
       ctx.save();
       ctx.textAlign = 'center'; ctx.font = '1000 17px system-ui, sans-serif'; ctx.letterSpacing = '4px';
-      ctx.shadowColor = '#52dce8'; ctx.shadowBlur = 18; ctx.fillStyle = 'rgba(220,250,255,.94)'; ctx.fillText('JERK FIGHTING 67', 640, 289);
+      ctx.shadowColor = '#52dce8'; ctx.shadowBlur = 18; ctx.fillStyle = 'rgba(220,250,255,.94)'; ctx.fillText('STREET FIGHTER 67', 640, 289);
       ctx.shadowColor = '#f44d9a'; ctx.shadowBlur = 16; ctx.font = '900 9px system-ui, sans-serif'; ctx.letterSpacing = '4px'; ctx.fillStyle = 'rgba(255,105,168,.82)'; ctx.fillText('RING ZERO', 640, 307);
       ctx.shadowBlur = 0; ctx.font = '800 7px system-ui, sans-serif'; ctx.letterSpacing = '3px'; ctx.fillStyle = 'rgba(224,205,246,.42)'; ctx.fillText('AFTERHOURS CIRCUIT  ·  EST. 2049', 640, 321);
       ctx.restore();
@@ -2736,6 +2978,24 @@
           ctx.fillStyle = accent; ctx.globalAlpha = .6; ctx.fillRect(x + 8, y + 8, 6, 2); ctx.globalAlpha = 1;
         }
       }
+      // Volumetric sweeping spotlights & floating arena dust.
+      ctx.save(); ctx.globalCompositeOperation = 'screen';
+      for (let i = 0; i < 3; i++) {
+        const sx = 240 + i * 400;
+        const sway = Math.sin(t * (.45 + i * .15) + i * 2.1) * 140;
+        const col = i === 0 ? 'rgba(65,224,239,.09)' : i === 1 ? 'rgba(170,130,255,.075)' : 'rgba(246,77,151,.09)';
+        const beam = ctx.createLinearGradient(sx, 0, sx + sway, 560);
+        beam.addColorStop(0, col); beam.addColorStop(.7, 'rgba(200,210,255,.02)'); beam.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = beam;
+        ctx.beginPath(); ctx.moveTo(sx - 18, 0); ctx.lineTo(sx + 18, 0); ctx.lineTo(sx + sway + 190, 560); ctx.lineTo(sx + sway - 190, 560); ctx.closePath(); ctx.fill();
+      }
+      for (let i = 0; i < 24; i++) {
+        const px = ((i * 173 + t * (12 + (i % 5) * 4)) % (W + 80)) - 40;
+        const py = 140 + ((i * 89 + Math.sin(t * .8 + i) * 28) % 390);
+        ctx.fillStyle = i % 2 ? 'rgba(120,235,255,.22)' : 'rgba(255,150,205,.18)';
+        ctx.beginPath(); ctx.arc(px, py, 1.2 + (i % 3) * .55, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
       // Scanline wash for arcade atmosphere.
       ctx.fillStyle = 'rgba(5,7,16,.06)';
       for (let y = 0; y < H; y += 4) ctx.fillRect(0, y, W, 1);
@@ -2751,16 +3011,33 @@
       return '#' + channels.map(v => v.toString(16).padStart(2, '0')).join('');
     }
     function strokeLimb(x1, y1, x2, y2, width, color, outline) {
-      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      ctx.strokeStyle = outline; ctx.lineWidth = width + 6; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
       const dx = x2 - x1, dy = y2 - y1, length = Math.hypot(dx, dy) || 1;
       const nx = -dy / length, ny = dx / length, mx = (x1 + x2) * .5, my = (y1 + y2) * .5;
-      const surface = ctx.createLinearGradient(mx + nx * width * .5, my + ny * width * .5, mx - nx * width * .5, my - ny * width * .5);
-      surface.addColorStop(0, shadeColor(color, .34)); surface.addColorStop(.28, shadeColor(color, .12));
-      surface.addColorStop(.68, color); surface.addColorStop(1, shadeColor(color, -.4));
-      ctx.strokeStyle = surface; ctx.lineWidth = width; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-      ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.lineWidth = Math.max(1.2, width * .1);
-      ctx.beginPath(); ctx.moveTo(x1 + nx * width * .17, y1 + ny * width * .17); ctx.lineTo(x2 + nx * width * .17, y2 + ny * width * .17); ctx.stroke();
+      const r1 = width * .54, r2 = width * .40;
+      // Tapered anatomical silhouette with dark outline.
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(x1 + nx * r1, y1 + ny * r1);
+      ctx.quadraticCurveTo(mx + nx * width * .58, my + ny * width * .58, x2 + nx * r2, y2 + ny * r2);
+      ctx.arc(x2, y2, r2, Math.atan2(ny, nx), Math.atan2(-ny, -nx), false);
+      ctx.quadraticCurveTo(mx - nx * width * .52, my - ny * width * .52, x1 - nx * r1, y1 - ny * r1);
+      ctx.arc(x1, y1, r1, Math.atan2(-ny, -nx), Math.atan2(ny, nx), false);
+      ctx.closePath();
+      const surface = ctx.createLinearGradient(mx + nx * width * .55, my + ny * width * .55, mx - nx * width * .55, my - ny * width * .55);
+      surface.addColorStop(0, shadeColor(color, .38));
+      surface.addColorStop(.26, shadeColor(color, .14));
+      surface.addColorStop(.68, color);
+      surface.addColorStop(1, shadeColor(color, -.44));
+      ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      ctx.strokeStyle = outline; ctx.lineWidth = 4.2; ctx.stroke();
+      ctx.fillStyle = surface; ctx.fill();
+      // Subtle specular rim light along the front edge.
+      ctx.strokeStyle = 'rgba(255,255,255,.32)'; ctx.lineWidth = Math.max(1.2, width * .09);
+      ctx.beginPath();
+      ctx.moveTo(x1 + nx * r1 * .52, y1 + ny * r1 * .52);
+      ctx.lineTo(x2 + nx * r2 * .52, y2 + ny * r2 * .52);
+      ctx.stroke();
+      ctx.restore();
     }
     function smooth01(value) { const p = Math.max(0, Math.min(1, value)); return p * p * (3 - 2 * p); }
     function drawFighter(f, t) {
@@ -3118,16 +3395,45 @@
         ctx.shadowColor = '#ffad39'; ctx.shadowBlur = 26; ctx.beginPath();
         ctx.ellipse(78, -101, 26 + impactPulse * 13, 43 + impactPulse * 7, -.18, -1.15, 1.28); ctx.stroke(); ctx.restore();
       }
-      // Raised collar, neck and face.
+      // Raised collar, neck and human face with expressive eyes, brows, nose, mouth & ear.
       ctx.fillStyle = m.accent; ctx.beginPath(); ctx.moveTo(-19,-108); ctx.lineTo(-7,-119); ctx.lineTo(5,-105); ctx.lineTo(-3,-96); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = m.skin; roundedRect(ctx, -7, -127, 15, 17, 5); ctx.fill();
-      const face = ctx.createLinearGradient(-18,-153,18,-119); face.addColorStop(0, '#f1b291'); face.addColorStop(.6, m.skin); face.addColorStop(1, '#8d534b');
-      ctx.beginPath(); ctx.ellipse(0, -139, 21, 25, -.04, 0, Math.PI * 2); ctx.fillStyle = face; ctx.fill();
+      ctx.fillStyle = shadeColor(m.skin, -.12); roundedRect(ctx, -7, -127, 15, 17, 5); ctx.fill();
+      const face = ctx.createLinearGradient(-18,-153,18,-119); face.addColorStop(0, shadeColor(m.skin, .18)); face.addColorStop(.55, m.skin); face.addColorStop(1, shadeColor(m.skin, -.36));
+      ctx.beginPath(); ctx.ellipse(0, -139, 20, 24, -.04, 0, Math.PI * 2); ctx.fillStyle = face; ctx.fill();
       const faceShadow = ctx.createLinearGradient(0, -151, 22, -128);
-      faceShadow.addColorStop(0, 'rgba(30,20,31,0)'); faceShadow.addColorStop(.48, 'rgba(34,22,34,.08)'); faceShadow.addColorStop(1, 'rgba(24,17,29,.48)');
-      ctx.fillStyle = faceShadow; ctx.fill(); ctx.strokeStyle = '#111323'; ctx.lineWidth = 3; ctx.stroke();
-      ctx.save(); ctx.fillStyle = 'rgba(255,225,196,.28)'; ctx.beginPath(); ctx.ellipse(-8,-138,6,10,-.18,0,Math.PI*2); ctx.fill();
-      ctx.strokeStyle = 'rgba(92,49,47,.45)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(6,-138); ctx.lineTo(3,-132); ctx.lineTo(8,-131); ctx.stroke(); ctx.restore();
+      faceShadow.addColorStop(0, 'rgba(30,20,31,0)'); faceShadow.addColorStop(.52, 'rgba(34,22,34,.08)'); faceShadow.addColorStop(1, 'rgba(24,17,29,.44)');
+      ctx.fillStyle = faceShadow; ctx.fill(); ctx.strokeStyle = '#111323'; ctx.lineWidth = 2.8; ctx.stroke();
+      // Ear silhouette
+      ctx.fillStyle = shadeColor(m.skin, -.08); ctx.beginPath(); ctx.ellipse(-18, -138, 4, 6.5, -.1, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#111323'; ctx.lineWidth = 1.6; ctx.stroke();
+      // Cheek highlight, eyes, eyebrows, nose & determined mouth
+      ctx.save();
+      ctx.fillStyle = 'rgba(255,228,205,.24)'; ctx.beginPath(); ctx.ellipse(-7,-136,5.5,8.5,-.18,0,Math.PI*2); ctx.fill();
+      // Eye (facing right in local space)
+      const isHitFace = f.stun > 0 || f.state === 'hit' || f.state === 'airhit';
+      if (isHitFace) {
+        ctx.strokeStyle = '#181426'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(4, -144); ctx.lineTo(11, -141); ctx.lineTo(4, -138); ctx.stroke();
+      } else {
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(8.5, -141.5, 5.2, 3.1, -.06, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = f.type === 'akuma' ? '#ff3b4e' : f.type === 'juri' ? '#d45bff' : '#1b2238';
+        ctx.beginPath(); ctx.arc(9.8, -141.5, 2.3, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#090b14'; ctx.beginPath(); ctx.arc(10.1, -141.5, 1.1, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(9.1, -142.4, .85, 0, Math.PI * 2); ctx.fill();
+        // Upper lash line & determined eyebrow
+        ctx.strokeStyle = '#111323'; ctx.lineWidth = 1.8; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(3.5, -142.8); ctx.quadraticCurveTo(8.5, -145.4, 14, -142.2); ctx.stroke();
+        ctx.strokeStyle = m.hair || '#1a1a28'; ctx.lineWidth = isFemale ? 2 : 2.8;
+        ctx.beginPath(); ctx.moveTo(2.5, -147.8); ctx.lineTo(14.5, f.attack ? -145.6 : -146.8); ctx.stroke();
+      }
+      // Nose & mouth
+      ctx.strokeStyle = 'rgba(92,49,47,.5)'; ctx.lineWidth = 1.5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(11, -139); ctx.lineTo(13.5, -134.5); ctx.lineTo(10.5, -133.5); ctx.stroke();
+      ctx.strokeStyle = isFemale ? 'rgba(182,78,96,.78)' : 'rgba(84,42,42,.72)'; ctx.lineWidth = 1.7;
+      ctx.beginPath();
+      if (f.attack || isHitFace) { ctx.moveTo(4, -127.5); ctx.quadraticCurveTo(9, -125.5, 13, -128); }
+      else { ctx.moveTo(4.5, -127.5); ctx.lineTo(12, -128.2); }
+      ctx.stroke();
+      ctx.restore();
       // Hair, headband and ear silhouette differ by fighter.
       const hairShade = ctx.createLinearGradient(-16, -168, 18, -132);
       hairShade.addColorStop(0, shadeColor(m.hair,.34)); hairShade.addColorStop(.42,m.hair); hairShade.addColorStop(1,shadeColor(m.hair,-.3));
@@ -3307,16 +3613,37 @@
       core.addColorStop(0, '#ffffff'); core.addColorStop(.22, '#e9ffff'); core.addColorStop(.48, p.color); core.addColorStop(1, 'rgba(8,12,24,0)');
       ctx.globalAlpha = 1; ctx.fillStyle = core; ctx.shadowColor = p.color; ctx.shadowBlur = 25 * scale;
       ctx.beginPath(); ctx.arc(p.x, p.y, 18 * pulse, 0, Math.PI * 2); ctx.fill();
+      // Glowing floor illumination beneath projectile
+      ctx.save(); ctx.globalAlpha = .24; ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.ellipse(p.x, FLOOR + 4, 42 * pulse, 9 * pulse, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
       ctx.shadowBlur = 0; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(t * 3.5 * p.dir);
-      ctx.strokeStyle = 'rgba(255,255,255,.83)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.ellipse(0, 0, 22 * pulse, 8 * pulse, -.25, -.9, 1.7); ctx.stroke(); ctx.restore();
+      ctx.strokeStyle = 'rgba(255,255,255,.88)'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.ellipse(0, 0, 24 * pulse, 9 * pulse, -.25, -.9, 1.7); ctx.stroke();
+      ctx.rotate(-t * 6.2 * p.dir);
+      ctx.strokeStyle = p.color; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.ellipse(0, 0, 28 * pulse, 12 * pulse, .45, .3, 2.4); ctx.stroke();
+      ctx.restore();
       ctx.restore();
     }
     function drawEffects() {
       for (const p of particles) {
-        ctx.save(); ctx.globalAlpha = Math.max(0, p.life / p.max); ctx.strokeStyle = p.color; ctx.lineCap = 'round';
-        ctx.lineWidth = Math.max(1.2, p.size * .7); ctx.shadowColor = p.color; ctx.shadowBlur = 9;
-        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * .022, p.y - p.vy * .022); ctx.stroke();
-        ctx.fillStyle = '#fff'; ctx.globalAlpha *= .65; ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(1, p.size * .32), 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        ctx.save();
+        const prog = Math.max(0, p.life / p.max);
+        if (p.ring) {
+          const rad = p.size * (1.8 - prog * 1.45);
+          ctx.globalAlpha = prog * .75; ctx.strokeStyle = p.color; ctx.lineWidth = Math.max(1.5, 4.5 * prog);
+          ctx.shadowColor = p.color; ctx.shadowBlur = 18;
+          ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(2, rad), 0, Math.PI * 2); ctx.stroke();
+          // Crisp star-flare cross at impact center
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1, 2.4 * prog);
+          const arm = rad * .72;
+          ctx.beginPath(); ctx.moveTo(p.x - arm, p.y); ctx.lineTo(p.x + arm, p.y); ctx.moveTo(p.x, p.y - arm); ctx.lineTo(p.x, p.y + arm); ctx.stroke();
+          ctx.restore();
+          continue;
+        }
+        ctx.globalAlpha = prog; ctx.strokeStyle = p.color; ctx.lineCap = 'round';
+        ctx.lineWidth = Math.max(1.2, p.size * .72); ctx.shadowColor = p.color; ctx.shadowBlur = 11;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * .026, p.y - p.vy * .026); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.globalAlpha *= .72; ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(1, p.size * .34), 0, Math.PI * 2); ctx.fill(); ctx.restore();
       }
       for (const f of floaters) {
         ctx.save(); ctx.globalAlpha = Math.min(1, f.life * 2.2); ctx.textAlign = 'center'; ctx.font = '1000 17px system-ui, sans-serif'; ctx.letterSpacing = '2px'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(8,9,20,.82)'; ctx.strokeText(f.text, f.x, f.y); ctx.shadowColor = f.color; ctx.shadowBlur = 17; ctx.fillStyle = f.color; ctx.fillText(f.text, f.x, f.y); ctx.restore();
