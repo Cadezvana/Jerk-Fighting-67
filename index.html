@@ -2136,10 +2136,11 @@
       } else if (f.knockdownTime > 0) {
         f.knockdownTime = Math.max(0, f.knockdownTime - dt);
         f.stun = Math.max(0, f.stun - dt);
+        f.invuln = Math.max(f.invuln, .12);
         f.attack = null; f.blocking = false; f.backWalking = false; f.crouching = false; f.moving = false; f.dashTime = 0;
         f.y = FLOOR; f.vy = 0; f.x += f.vx * dt; f.vx *= Math.exp(-6.2 * dt);
         if (f.knockdownTime > 0) f.state = 'knockdown';
-        else { f.getupTime = .18; f.state = 'getup'; }
+        else { f.getupTime = .18; f.invuln = Math.max(f.invuln, .55); f.state = 'getup'; }
       } else if (f.getupTime > 0) {
         f.getupTime = Math.max(0, f.getupTime - dt);
         f.stun = 0; f.attack = null; f.blocking = false; f.backWalking = false; f.crouching = false; f.moving = false;
@@ -2793,6 +2794,7 @@
       ctx.translate(f.x, f.y + bob);
       ctx.scale((f.facing || 1) * FIGHTER_SCALE * buildX, FIGHTER_SCALE * buildY);
       if (f.attack?.kind === 'ashuraSenku') ctx.globalAlpha = .45 + .25 * Math.sin(t * 45);
+      else if (f.invuln > 0) ctx.globalAlpha = .65 + .3 * Math.sin(t * 36);
       const knockedDown = f.knockdownTime > 0 || f.getupTime > 0;
       if (knockedDown) {
         const fallProgress = f.knockdownDuration > 0 ? 1 - f.knockdownTime / f.knockdownDuration : 1;
