@@ -352,5 +352,5 @@ wss.on('close', () => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`Jerk fighting 67 server listening on http://${HOST}:${PORT}`);
+  console.log(`Street Fighter 67 server listening on http://${HOST}:${PORT}`);
 });
