@@ -116,6 +116,23 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (urlPath.startsWith('/stages/') && /^\/stages\/[a-z0-9_-]+\.jpg$/i.test(urlPath)) {
+    const filePath = path.join(__dirname, urlPath.slice(1));
+    fs.readFile(filePath, (err, data) => {
+      if (err) {
+        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('Stage not found');
+        return;
+      }
+      res.writeHead(200, {
+        'Content-Type': 'image/jpeg',
+        'Cache-Control': 'public, max-age=86400',
+      });
+      res.end(data);
+    });
+    return;
+  }
+
   if (urlPath === '/health') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify({ ok: true, rooms: rooms.size }));

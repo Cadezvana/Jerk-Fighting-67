@@ -1085,6 +1085,21 @@
     let clock = 0;
     let roundEndedByTime = false;
     let winner = null;
+    let p1Rounds = 0, p2Rounds = 0, currentRound = 1;
+    const STAGES = [
+      { id: 'suzaku', name: 'SUZAKU CASTLE' },
+      { id: 'metro', name: 'METRO CITY' },
+      { id: 'temple', name: 'TEMPLE OF ASCENSION' },
+      { id: 'ringzero', name: 'RING ZERO' }
+    ];
+    let stageIndex = -1;
+    let currentStage = STAGES[0];
+    const stageImages = {};
+    for (const id of ['suzaku', 'metro', 'temple']) {
+      const img = new Image();
+      img.src = `/stages/${id}.jpg`;
+      stageImages[id] = img;
+    }
     let touchVisible = false;
     let shownDirection = null;
     let lastLoggedDirection = null;
@@ -1337,6 +1352,9 @@
       rival = makeFighter(otherType, false, remoteX, mode === 'training' && !botActive);
       player.facing = player.x <= rival.x ? 1 : -1; rival.facing = -player.facing;
       cameraX = W / 2; cameraZoom = CAMERA_ZOOM;
+      p1Rounds = 0; p2Rounds = 0; currentRound = 1;
+      stageIndex = (stageIndex + 1) % STAGES.length;
+      currentStage = STAGES[stageIndex];
       timer = mode === 'training' ? Infinity : 90; intro = 1.85; shake = 0; hitstop = 0; roundEndedByTime = false; winner = null;
       particles.length = 0; floaters.length = 0; projectiles.length = 0; keys.clear();
       onlineRemoteInput = { axis: 0, backHeld: false, crouch: false }; onlineRemoteInputAt = performance.now();
@@ -1984,7 +2002,7 @@
     });
 
     function jump(f, remoteDirection = 0) {
-      if (state !== 'fight' || intro > 0 || f.stun > 0 || f.knockdownTime > 0 || f.getupTime > 0 || f.throwPhase || f.attack || f.dashTime > 0 || f.y < FLOOR - 1) return;
+      if (state !== 'fight' || intro > 0 || f.stun > 0 || (f.repeatLockout || 0) > 0 || f.knockdownTime > 0 || f.getupTime > 0 || f.throwPhase || f.attack || f.dashTime > 0 || f.y < FLOOR - 1) return;
       if (f.vy < 0) return;
       const inputDirection = f === player
         ? ((keys.has('d') || keys.has('right') ? 1 : 0) - (keys.has('a') || keys.has('left') ? 1 : 0))
@@ -2006,7 +2024,7 @@
       lightKick:  { family: 'kick',  power: 'light',  wind: .10, active: .12, recover: .19, range: 127, damage: 6,  stun: .48, gain: 7,  lunge: 19, label: 'LIGHT SNAP KICK' },
       mediumKick: { family: 'kick',  power: 'medium', wind: .16, active: .14, recover: .25, range: 146, damage: 8,  stun: .62, gain: 10, lunge: 31, label: 'MEDIUM ROUNDHOUSE' },
       heavyKick:  { family: 'kick',  power: 'heavy',  wind: .23, active: .16, recover: .35, range: 165, damage: 12, stun: .82, gain: 14, lunge: 46, label: 'HEAVY AXE KICK' },
-      grab:       { family: 'grab',  power: 'medium', wind: .12, active: .12, recover: .62, range: 122, damage: 16, stun: .82, gain: 10, lunge: 22, label: 'GRAB & THROW', knockdown: true },
+      grab:       { family: 'grab',  power: 'medium', wind: .12, active: .12, recover: .62, range: 122, damage: 22, stun: .82, gain: 10, lunge: 22, label: 'GRAB & THROW', knockdown: true },
       driveImpact:{ family: 'impact', power: 'heavy', wind: 1.0, active: .14, recover: .42, range: 174, damage: 12, stun: .86, gain: 8, lunge: 27, label: 'DRIVE IMPACT', knockdown: true, armorHits: 3 },
       uppercutLight:  { family: 'uppercut', power: 'light',  wind: .06, active: .18, recover: .42, range: 132, damage: 14, stun: .88, gain: 11, lunge: 32, launchVx: 135, launchVy: -720, label: 'LIGHT UPPERCUT',  knockdown: true, antiAir: true },
       uppercutMedium: { family: 'uppercut', power: 'medium', wind: .09, active: .21, recover: .46, range: 158, damage: 14, stun: .92, gain: 12, lunge: 48, launchVx: 180, launchVy: -830, label: 'MEDIUM UPPERCUT', knockdown: true, antiAir: true },
@@ -2037,8 +2055,8 @@
       special:    { family: 'special', power: 'heavy', wind: .24, active: .02, recover: .38, range: 0, damage: 13, stun: .70, gain: 13, lunge: 0, label: 'PULSE' },
       super:      { family: 'super', power: 'heavy', wind: .28, active: .22, recover: .50, range: 210, damage: 24, stun: 1.05, gain: 0, lunge: 95, label: 'SUPER ART', knockdown: true },
       super1:     { family: 'super', power: 'heavy', wind: .26, active: .22, recover: .46, range: 210, damage: 24, stun: 1.05, gain: 0, lunge: 110, label: 'LV.1 SUPER', knockdown: true },
-      super2:     { family: 'super', power: 'heavy', wind: .28, active: .26, recover: .50, range: 220, damage: 34, stun: 1.20, gain: 0, lunge: 160, label: 'LV.2 SUPER', knockdown: true },
-      super3:     { family: 'super', power: 'heavy', wind: .30, active: .30, recover: .55, range: 235, damage: 46, stun: 1.40, gain: 0, lunge: 210, label: 'LV.3 SUPER', knockdown: true }
+      super2:     { family: 'super', power: 'heavy', wind: .28, active: .26, recover: .50, range: 220, damage: 42, stun: 1.20, gain: 0, lunge: 160, label: 'LV.2 SUPER', knockdown: true },
+      super3:     { family: 'super', power: 'heavy', wind: .30, active: .30, recover: .55, range: 235, damage: 56, stun: 1.40, gain: 0, lunge: 210, label: 'LV.3 SUPER', knockdown: true }
     };
     function getSuperConfig(f, level) {
       const airborne = f.y < FLOOR - 1 || f.vy < 0;
@@ -2047,30 +2065,30 @@
         if (level === 1) return airborne
           ? { label: 'TENMA GOZANKU', projectile: true, airProjectile: true, radius: 34, speed: 680, color: '#ff3b5c', damage: 24 }
           : { label: 'MESSATSU GOHADO', projectile: true, radius: 40, speed: 740, color: '#ff3b5c', damage: 25 };
-        if (level === 2) return { label: "EMPYREAN'S END", damage: 34, lunge: 190, multiHits: 5, active: .48, color: '#ff5722' };
+        if (level === 2) return { label: "EMPYREAN'S END", damage: 42, lunge: 190, multiHits: 5, active: .48, color: '#ff5722' };
         return f.health <= MAX_HEALTH * .28
-          ? { label: 'SHUN GOKU SATSU', damage: 50, lunge: 260, multiHits: 9, active: .66, color: '#ff2442' }
-          : { label: 'SIP OF CALAMITY', damage: 46, lunge: 210, multiHits: 7, active: .58, color: '#ff3b5c' };
+          ? { label: 'SHUN GOKU SATSU', damage: 64, lunge: 260, multiHits: 9, active: .66, color: '#ff2442' }
+          : { label: 'SIP OF CALAMITY', damage: 56, lunge: 210, multiHits: 7, active: .58, color: '#ff3b5c' };
       }
       if (t === 'cammy') {
         if (level === 1) return { label: 'SPIN DRIVE SMASHER', damage: 24, lunge: 240, launchVy: -620, multiHits: 5, color: '#4cf2a8' };
-        if (level === 2) return { label: 'KILLER BEE SPIN', damage: 34, lunge: 260, launchVy: -520, multiHits: 6, active: .54, color: '#4cf2a8' };
-        return { label: 'DELTA RED ASSAULT', damage: 46, lunge: 290, multiHits: 8, active: .64, color: '#ff4f6d' };
+        if (level === 2) return { label: 'KILLER BEE SPIN', damage: 42, lunge: 260, launchVy: -520, multiHits: 6, active: .54, color: '#4cf2a8' };
+        return { label: 'DELTA RED ASSAULT', damage: 56, lunge: 290, multiHits: 8, active: .64, color: '#ff4f6d' };
       }
       if (t === 'juri') {
         if (level === 1) return { label: 'SAKKAI FUHAZAN', projectile: true, radius: 36, speed: 700, color: '#df5cff', damage: 24 };
         if (level === 2) return { label: 'FENG SHUI ENGINE', buff: 'fengShui', damage: 0, lunge: 0, color: '#ff52c2' };
-        return { label: 'KAISEN DANKAI RAKU', damage: 46, lunge: 240, multiHits: 8, active: .64, color: '#df5cff' };
+        return { label: 'KAISEN DANKAI RAKU', damage: 56, lunge: 240, multiHits: 8, active: .64, color: '#df5cff' };
       }
       if (t === 'chunli') {
         if (level === 1) return { label: 'KIKOSHO', projectile: true, airProjectile: airborne, radius: 44, speed: 520, color: '#55c6ff', damage: 24 };
-        if (level === 2) return { label: 'HOYOKU-SEN', damage: 34, lunge: 250, multiHits: 7, active: .56, color: '#55c6ff' };
-        return { label: 'SOTEN RANKA', damage: 46, lunge: 240, launchVy: -560, multiHits: 8, active: .64, color: '#ffd86b' };
+        if (level === 2) return { label: 'HOYOKU-SEN', damage: 42, lunge: 250, multiHits: 7, active: .56, color: '#55c6ff' };
+        return { label: 'SOTEN RANKA', damage: 56, lunge: 240, launchVy: -560, multiHits: 8, active: .64, color: '#ffd86b' };
       }
       // Ryu
       if (level === 1) return { label: 'SHINKU HADOKEN', projectile: true, radius: 42, speed: 760, color: '#2eb8ff', damage: 25 };
-      if (level === 2) return { label: 'SHIN HASHOGEKI', damage: 35, lunge: 130, range: 225, multiHits: 4, active: .44, color: '#4be7f4' };
-      return { label: 'SHIN SHORYUKEN', damage: 48, lunge: 140, launchVy: -900, multiHits: 4, active: .52, color: '#78e8ff' };
+      if (level === 2) return { label: 'SHIN HASHOGEKI', damage: 43, lunge: 130, range: 225, multiHits: 4, active: .44, color: '#4be7f4' };
+      return { label: 'SHIN SHORYUKEN', damage: 58, lunge: 140, launchVy: -900, multiHits: 4, active: .52, color: '#78e8ff' };
     }
     const CROUCH_LABELS = {
       light: 'CROUCH JAB', medium: 'CROUCH CROSS', heavy: 'CROUCH ELBOW',
@@ -2101,15 +2119,31 @@
       });
     }
     function tryAction(f, kind, forcedDirection = 0) {
-      if (state !== 'fight' || intro > .02 || !f || f.attack || f.stun > 0 || f.knockdownTime > 0 || f.getupTime > 0 || f.throwPhase || f.dashTime > 0 || f.isTrainingDummy) return;
+      if (state !== 'fight' || intro > .02 || !f || f.attack || f.stun > 0 || (f.repeatLockout || 0) > 0 || f.knockdownTime > 0 || f.getupTime > 0 || f.throwPhase || f.dashTime > 0 || f.isTrainingDummy) return;
       const isUppercut = kind === 'uppercutLight' || kind === 'uppercutMedium' || kind === 'uppercutHeavy';
       const isTornado = kind === 'tornadoLight' || kind === 'tornadoMedium' || kind === 'tornadoHeavy' || kind === 'tornadoEx';
       if ((kind === 'grab' || kind === 'driveImpact' || isUppercut || isTornado || kind === 'fireball' || kind === 'exFireball') && (f.y < FLOOR - 1 || f.vy < 0)) return;
+      if (kind !== 'parry' && kind !== 'dash' && (f.attackLockout || 0) > 0) return;
       if (kind === 'parry') {
-        if (f.expended || f.drive <= 0) return;
+        if (f.expended || f.drive <= 0 || (f.parryCooldown || 0) > 0) return;
         breakComboOnAction(f);
-        f.parryTime = .22; f.parryHeldTime = 0; f.blocking = false; f.state = 'parry';
-        sendOnlineAction(f, kind);
+        f.parryTime = .22; f.parryHeldTime = 0; f.parryCooldown = .50; f.blocking = false; f.state = 'parry';
+        if (kind === f.lastAttackKind) f.sameAttackCount = (f.sameAttackCount || 0) + 1;
+      else { f.lastAttackKind = kind; f.sameAttackCount = 1; }
+      if (f.sameAttackCount >= 3) {
+        f.sameAttackCount = 0;
+        f.repeatLockout = .30;
+        spawnFloater(f.x, f.y - 154, 'RECOVERY 0.3s', '#ffd37d');
+      }
+      if (base.family === 'punch' || base.family === 'kick') {
+        f.normalAttackCount = (f.normalAttackCount || 0) + 1;
+        if (f.normalAttackCount >= 3) {
+          f.normalAttackCount = 0;
+          f.attackLockout = .50;
+          spawnFloater(f.x, f.y - 138, 'COOLDOWN 0.5s', '#95e8ff');
+        }
+      }
+      sendOnlineAction(f, kind);
         return;
       }
       if (kind === 'dash') {
@@ -2298,7 +2332,8 @@
       }
       const canHoldParry = Boolean(
         input.parryHold && !f.expended && f.drive > 0 && !f.attack &&
-        f.stun <= 0 && f.knockdownTime <= 0 && f.getupTime <= 0 && !f.throwPhase && f.dashTime <= 0
+        f.stun <= 0 && (f.repeatLockout || 0) <= 0 && f.knockdownTime <= 0 && f.getupTime <= 0 && !f.throwPhase && f.dashTime <= 0 &&
+        (f.parryTime > 0 || (f.parryCooldown || 0) <= 0)
       );
       if (canHoldParry) {
         f.parryTime = Math.max(f.parryTime, .08);
@@ -2306,8 +2341,14 @@
         f.drive = Math.max(0, f.drive - 22 * dt);
         f.blocking = false;
       } else {
+        if ((f.parryHeldTime || 0) > 0) f.parryCooldown = Math.max(f.parryCooldown || 0, .50);
         f.parryHeldTime = 0;
         f.drive = Math.min(100, f.drive + (f.expended ? 9 : (f.attack ? 1.5 : 4.5)) * dt);
+      }
+      f.parryCooldown = Math.max(0, (f.parryCooldown || 0) - dt);
+      if (!f.attack) {
+        f.repeatLockout = Math.max(0, (f.repeatLockout || 0) - dt);
+        f.attackLockout = Math.max(0, (f.attackLockout || 0) - dt);
       }
       if (f.drive <= 0 && !f.expended) {
         f.drive = 0;
@@ -2361,7 +2402,7 @@
         f.attack = null; f.blocking = false; f.backWalking = false; f.crouching = false; f.moving = false; f.dashTime = 0;
         f.y = FLOOR; f.vy = 0; f.x += f.vx * dt; f.vx *= Math.exp(-6.2 * dt);
         if (f.knockdownTime > 0) f.state = 'knockdown';
-        else { f.getupTime = .18; f.invuln = Math.max(f.invuln, .55); f.throwInvuln = Math.max(f.throwInvuln || 0, .85); f.state = 'getup'; }
+        else { f.getupTime = .18; f.invuln = Math.max(f.invuln, .24); f.throwInvuln = Math.max(f.throwInvuln || 0, .85); f.state = 'getup'; }
       } else if (f.getupTime > 0) {
         f.getupTime = Math.max(0, f.getupTime - dt);
         f.stun = 0; f.attack = null; f.blocking = false; f.backWalking = false; f.crouching = false; f.moving = false;
@@ -2469,7 +2510,7 @@
         f.crouching = Boolean(input.crouch && f.parryTime <= 0);
         f.backWalking = Boolean(!f.blocking && input.backHeld && Math.sign(input.axis || 0) === -f.facing);
         let axis = input.axis || 0;
-        if (f.blocking || f.parryTime > 0 || f.crouching) axis = 0;
+        if (f.blocking || f.parryTime > 0 || f.crouching || (f.repeatLockout || 0) > 0) axis = 0;
         if (f.crouching) f.vx = 0;
         const maxSpeed = (f.meta.speed || 300) * (f.fengShuiTime > 0 ? 1.2 : 1) * (f.crouching ? .42 : 1);
         const desiredVx = axis * maxSpeed;
@@ -2690,7 +2731,8 @@
       if (target.throwPhase && move.kind !== 'grab') {
         target.throwPhase = null; target.throwTime = 0; target.throwOwner = null; target.throwKnockoutPending = false;
       }
-      const scaledDamage = Math.max(1, move.damage * comboDamageMultiplier(priorHits) * (attacker.fengShuiTime > 0 ? 1.25 : 1));
+      const isSuperHit = move.family === 'super' || move.kind === 'super' || move.kind === 'super1' || move.kind === 'super2' || move.kind === 'super3';
+      const scaledDamage = Math.max(1, move.damage * (isSuperHit ? 1 : comboDamageMultiplier(priorHits)) * (attacker.fengShuiTime > 0 ? 1.25 : 1));
       target.health = Math.max(0, target.health - scaledDamage);
       const isGrab = move.kind === 'grab';
       const knockdown = Boolean(!driveImpactStun && (move.knockdown || isGrab));
@@ -2765,14 +2807,43 @@
         } else if (p.life <= 0 || p.x < -40 || p.x > W + 40) projectiles.splice(i, 1);
       }
     }
+    function startNextRound() {
+      const p1Super = player ? player.super : 0;
+      const p2Super = rival ? rival.super : 0;
+      const p1Type = player.type, p2Type = rival.type;
+      const localX = gameMode === 'online' && onlineLocalSlot === 1 ? 910 : 370;
+      const remoteX = localX === 370 ? 910 : 370;
+      player = makeFighter(p1Type, true, localX, false);
+      rival = makeFighter(p2Type, false, remoteX, gameMode === 'training' && !botActive);
+      player.super = p1Super; rival.super = p2Super;
+      player.facing = player.x <= rival.x ? 1 : -1; rival.facing = -player.facing;
+      cameraX = W / 2; cameraY = H / 2; cameraZoom = CAMERA_ZOOM; cameraLetterbox = 0;
+      timer = gameMode === 'training' ? Infinity : 90; intro = 1.85; shake = 0; hitstop = 0;
+      particles.length = 0; floaters.length = 0; projectiles.length = 0; keys.clear();
+      state = 'fight';
+      updateHud();
+    }
     function finishMatch(timeout, networkResult = null, notifyServer = true) {
       if (state !== 'fight' && state !== 'paused' && !(state === 'over' && networkResult)) return;
       roundEndedByTime = timeout;
+      let roundWinner = null;
       if (networkResult) {
         const slot = networkResult.winnerSlot;
-        winner = slot === 0 || slot === 1 ? (slot === onlineLocalSlot ? player : rival) : null;
-      } else if (timeout) winner = player.health === rival.health ? null : (player.health > rival.health ? player : rival);
-      else winner = player.health <= 0 ? rival : player;
+        roundWinner = slot === 0 || slot === 1 ? (slot === onlineLocalSlot ? player : rival) : null;
+      } else if (timeout) roundWinner = player.health === rival.health ? null : (player.health > rival.health ? player : rival);
+      else roundWinner = player.health <= 0 ? rival : player;
+      if (!networkResult) {
+        if (roundWinner === player) p1Rounds += 1;
+        else if (roundWinner === rival) p2Rounds += 1;
+        else { p1Rounds += 1; p2Rounds += 1; }
+        if (p1Rounds < 2 && p2Rounds < 2) {
+          currentRound += 1;
+          startNextRound();
+          spawnFloater(W / 2, 260, roundWinner ? `${roundWinner.meta.name} WINS ROUND ${currentRound - 1}!` : 'DOUBLE K.O.!', '#ffe985');
+          return;
+        }
+      }
+      winner = roundWinner;
       state = 'over'; keys.clear(); showTouch(false); document.getElementById('pause-button').hidden = true; botToggleButton.hidden = true; controlsButton.hidden = true; controlsScreen.hidden = true;
       document.getElementById('resume-button').hidden = false;
       document.getElementById('pause-rematch').hidden = gameMode === 'online';
@@ -2818,6 +2889,12 @@
       document.getElementById('p1-super-label').textContent = `SUPER LV ${Math.floor(player.super / 100)}`;
       document.getElementById('p2-super-label').textContent = `SUPER LV ${Math.floor(rival.super / 100)}`;
       document.getElementById('timer').textContent = gameMode === 'training' ? '∞' : `${Math.ceil(timer)}`.padStart(2, '0');
+      document.getElementById('ring-label').textContent = currentStage.name;
+      const p1Dots = `${p1Rounds >= 1 ? '●' : '○'}${p1Rounds >= 2 ? '●' : '○'}`;
+      const p2Dots = `${p2Rounds >= 1 ? '●' : '○'}${p2Rounds >= 2 ? '●' : '○'}`;
+      document.getElementById('round-label').textContent = (gameMode === 'training' && rival.isTrainingDummy)
+        ? 'FREE PRACTICE'
+        : `RD ${currentRound} · ${p1Dots} - ${p2Dots}`;
       const combo = document.getElementById('combo-callout');
       document.getElementById('combo-number').textContent = player.combo;
       combo.classList.toggle('show', player.combo >= 2 && player.comboTime > 0);
@@ -2864,6 +2941,161 @@
       accent: rand() > .5 ? '#41dce7' : '#f84f96'
     }));
     function drawScene(t) {
+      const stageImg = stageImages[currentStage.id];
+      if (stageImg && stageImg.complete && stageImg.naturalWidth > 0) {
+        ctx.drawImage(stageImg, 0, 0, W, H);
+        // Subtle floor grounding gradient so fighters & shadows read crisply against the photorealistic stage.
+        const floorFade = ctx.createLinearGradient(0, 520, 0, H);
+        floorFade.addColorStop(0, 'rgba(6,8,18,0)');
+        floorFade.addColorStop(1, 'rgba(6,8,18,.38)');
+        ctx.fillStyle = floorFade; ctx.fillRect(0, 520, W, H - 520);
+        if (currentStage.id === 'suzaku') {
+          // Animated drifting cherry blossom petals
+          ctx.save();
+          for (let i = 0; i < 32; i++) {
+            const px = ((i * 137 + t * (34 + (i % 4) * 10)) % (W + 80)) - 40;
+            const py = ((i * 73 + t * (22 + (i % 3) * 8)) % 580);
+            ctx.fillStyle = i % 2 ? 'rgba(255,183,213,.88)' : 'rgba(255,220,236,.82)';
+            ctx.save(); ctx.translate(px, py); ctx.rotate(t * 2.2 + i);
+            ctx.beginPath(); ctx.ellipse(0, 0, 5.5, 2.8, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+          }
+          ctx.restore();
+        } else if (currentStage.id === 'metro') {
+          // Subtle neon shimmer & city light motes
+          ctx.save(); ctx.globalCompositeOperation = 'screen';
+          for (let i = 0; i < 20; i++) {
+            const px = ((i * 179 + t * (16 + (i % 4) * 5)) % (W + 60)) - 30;
+            const py = 120 + ((i * 97 + Math.sin(t + i) * 20) % 410);
+            ctx.fillStyle = i % 2 ? 'rgba(75,231,244,.22)' : 'rgba(255,79,163,.2)';
+            ctx.beginPath(); ctx.arc(px, py, 1.5 + (i % 3) * .5, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        } else if (currentStage.id === 'temple') {
+          // Subtle drifting mountain mist
+          ctx.save(); ctx.globalAlpha = .16; ctx.fillStyle = '#e0f4ff';
+          for (let i = 0; i < 4; i++) {
+            const mx = ((i * 360 + t * (10 + i * 3)) % (W + 320)) - 160;
+            ctx.beginPath(); ctx.ellipse(mx, 340 + i * 42, 230, 26, 0, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        }
+        return;
+      }
+      if (currentStage.id === 'suzaku') {
+        // 1. SUZAKU CASTLE — Warm Japanese sunset, red castle roofs, wooden floor & cherry blossoms.
+        const sky = ctx.createLinearGradient(0, 0, 0, 540);
+        sky.addColorStop(0, '#2a132c'); sky.addColorStop(.45, '#8c2f44'); sky.addColorStop(.82, '#e67d57'); sky.addColorStop(1, '#ffd089');
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+        // Setting sun
+        const sun = ctx.createRadialGradient(640, 310, 12, 640, 310, 150);
+        sun.addColorStop(0, '#fff7d6'); sun.addColorStop(.45, 'rgba(255,180,105,.72)'); sun.addColorStop(1, 'rgba(255,110,80,0)');
+        ctx.fillStyle = sun; ctx.beginPath(); ctx.arc(640, 310, 150, 0, Math.PI * 2); ctx.fill();
+        // Distant mountains
+        ctx.fillStyle = '#3b1c36';
+        ctx.beginPath(); ctx.moveTo(0, 520); ctx.lineTo(220, 360); ctx.lineTo(460, 440); ctx.lineTo(740, 330); ctx.lineTo(1020, 420); ctx.lineTo(1280, 350); ctx.lineTo(1280, 540); ctx.lineTo(0, 540); ctx.closePath(); ctx.fill();
+        // Traditional tiered Japanese castle silhouette
+        ctx.fillStyle = '#1d1020';
+        ctx.fillRect(510, 265, 260, 275);
+        ctx.fillStyle = '#a82234';
+        for (const [ry, rw] of [[255, 340], [340, 380], [430, 430]]) {
+          ctx.beginPath(); ctx.moveTo(640 - rw / 2, ry + 26); ctx.quadraticCurveTo(640, ry - 18, 640 + rw / 2, ry + 26); ctx.lineTo(640 + rw / 2 - 22, ry + 34); ctx.lineTo(640 - rw / 2 + 22, ry + 34); ctx.closePath(); ctx.fill();
+        }
+        // Red lacquered veranda pillars & lanterns
+        for (const px of [120, 1160]) {
+          ctx.fillStyle = '#8f1928'; ctx.fillRect(px - 18, 120, 36, 425);
+          ctx.fillStyle = '#d9364a'; ctx.fillRect(px - 12, 120, 8, 425);
+          ctx.fillStyle = '#ffd573'; ctx.shadowColor = '#ffaa44'; ctx.shadowBlur = 22;
+          ctx.beginPath(); ctx.ellipse(px + (px < 640 ? 44 : -44), 255, 16, 24, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+        // Polished wooden veranda floor
+        const wood = ctx.createLinearGradient(0, 538, 0, H);
+        wood.addColorStop(0, '#6e3a28'); wood.addColorStop(.3, '#4e271b'); wood.addColorStop(1, '#2a130d');
+        ctx.fillStyle = wood; ctx.fillRect(0, 538, W, H - 538);
+        ctx.strokeStyle = 'rgba(255,205,155,.16)'; ctx.lineWidth = 1.5;
+        for (let y = 554; y < H; y += 22) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+        for (let i = -5; i <= 5; i++) { ctx.beginPath(); ctx.moveTo(640 + i * 75, 538); ctx.lineTo(640 + i * 195, H); ctx.stroke(); }
+        // Drifting pink cherry blossom petals
+        ctx.save();
+        for (let i = 0; i < 34; i++) {
+          const px = ((i * 137 + t * (32 + (i % 4) * 10)) % (W + 80)) - 40;
+          const py = ((i * 73 + t * (22 + (i % 3) * 8)) % 560);
+          ctx.fillStyle = i % 2 ? '#ffb7d5' : '#ffd6e8';
+          ctx.save(); ctx.translate(px, py); ctx.rotate(t * 2.2 + i);
+          ctx.beginPath(); ctx.ellipse(0, 0, 5.5, 2.8, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        }
+        ctx.restore();
+        return;
+      }
+      if (currentStage.id === 'metro') {
+        // 2. METRO CITY — Busy modern urban street, skyscrapers, glowing shops & city lights.
+        const sky = ctx.createLinearGradient(0, 0, 0, 540);
+        sky.addColorStop(0, '#0a1026'); sky.addColorStop(.55, '#1a224d'); sky.addColorStop(1, '#3b2458');
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+        // Tall city skyscrapers with lit window grids
+        const towers = [[40,140,120],[170,80,145],[330,170,110],[460,95,155],[635,130,130],[780,70,160],[960,150,125],[1100,105,150]];
+        for (const [bx, by, bw] of towers) {
+          ctx.fillStyle = '#11162c'; ctx.fillRect(bx, by, bw, 540 - by);
+          ctx.fillStyle = 'rgba(255,222,138,.45)';
+          for (let wy = by + 18; wy < 460; wy += 24) {
+            for (let wx = bx + 14; wx < bx + bw - 16; wx += 20) {
+              if ((wx + wy) % 3 !== 0) ctx.fillRect(wx, wy, 10, 12);
+            }
+          }
+        }
+        // Bright neon shop signs along the street level
+        const signs = [[130,435,140,42,'#ff4fa3','ARCADE'],[420,425,165,44,'#4be7f4','METRO MART'],[735,430,155,42,'#ffd86b','RAMEN 24H'],[1020,428,150,44,'#a855f7','FIGHT CLUB']];
+        for (const [sx, sy, sw, sh, col, label] of signs) {
+          ctx.fillStyle = 'rgba(12,16,34,.9)'; ctx.fillRect(sx, sy, sw, sh);
+          ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.shadowColor = col; ctx.shadowBlur = 14;
+          ctx.strokeRect(sx, sy, sw, sh);
+          ctx.fillStyle = col; ctx.font = '900 13px system-ui, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(label, sx + sw / 2, sy + 26); ctx.shadowBlur = 0;
+        }
+        // Modern asphalt street with crosswalk & yellow lane markings
+        const road = ctx.createLinearGradient(0, 538, 0, H);
+        road.addColorStop(0, '#2a2e42'); road.addColorStop(.2, '#1d2030'); road.addColorStop(1, '#10121e');
+        ctx.fillStyle = road; ctx.fillRect(0, 538, W, H - 538);
+        ctx.fillStyle = '#4be7f4'; ctx.globalAlpha = .35; ctx.fillRect(0, 538, W, 3); ctx.globalAlpha = 1;
+        ctx.fillStyle = 'rgba(255,216,107,.55)';
+        for (let x = 40; x < W; x += 140) ctx.fillRect(x, 608, 72, 6);
+        return;
+      }
+      if (currentStage.id === 'temple') {
+        // 3. TEMPLE OF ASCENSION — Misty mountains, traditional stone temple & glowing lanterns.
+        const sky = ctx.createLinearGradient(0, 0, 0, 540);
+        sky.addColorStop(0, '#0f1c2e'); sky.addColorStop(.5, '#1e3c54'); sky.addColorStop(.85, '#598499'); sky.addColorStop(1, '#b8d8d8');
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+        // Mystical mountain peaks
+        ctx.fillStyle = '#1b3145';
+        ctx.beginPath(); ctx.moveTo(0, 540); ctx.lineTo(180, 260); ctx.lineTo(390, 410); ctx.lineTo(640, 210); ctx.lineTo(890, 400); ctx.lineTo(1110, 245); ctx.lineTo(1280, 420); ctx.lineTo(1280, 540); ctx.closePath(); ctx.fill();
+        // Drifting mountain mist bands
+        ctx.save(); ctx.globalAlpha = .24; ctx.fillStyle = '#d8f2f2';
+        for (let i = 0; i < 4; i++) {
+          const mx = ((i * 360 + t * (10 + i * 3)) % (W + 320)) - 160;
+          ctx.beginPath(); ctx.ellipse(mx, 360 + i * 35, 220, 26, 0, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+        // Ancient stone temple arch & pagoda silhouette
+        ctx.fillStyle = '#253242';
+        ctx.fillRect(540, 310, 200, 230);
+        ctx.fillStyle = '#1a2432';
+        ctx.beginPath(); ctx.moveTo(490, 322); ctx.quadraticCurveTo(640, 265, 790, 322); ctx.lineTo(775, 336); ctx.lineTo(505, 336); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#ffd984'; ctx.shadowColor = '#ffd984'; ctx.shadowBlur = 18;
+        for (const lx of [220, 470, 810, 1060]) {
+          ctx.fillStyle = '#334252'; ctx.fillRect(lx - 10, 455, 20, 85);
+          ctx.fillStyle = '#ffe599'; ctx.fillRect(lx - 7, 435, 14, 20);
+        }
+        ctx.shadowBlur = 0;
+        // Carved stone tile pathway floor
+        const stone = ctx.createLinearGradient(0, 538, 0, H);
+        stone.addColorStop(0, '#5a6875'); stone.addColorStop(.28, '#3a4652'); stone.addColorStop(1, '#1c242e');
+        ctx.fillStyle = stone; ctx.fillRect(0, 538, W, H - 538);
+        ctx.strokeStyle = 'rgba(220,240,255,.18)'; ctx.lineWidth = 1.5;
+        for (let y = 556; y < H; y += 26) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+        for (let i = -5; i <= 5; i++) { ctx.beginPath(); ctx.moveTo(640 + i * 70, 538); ctx.lineTo(640 + i * 190, H); ctx.stroke(); }
+        return;
+      }
       const sky = ctx.createLinearGradient(0, 0, 0, H);
       sky.addColorStop(0, '#0b1020'); sky.addColorStop(.45, '#211834'); sky.addColorStop(.72, '#382144'); sky.addColorStop(1, '#111525');
       ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
@@ -3047,6 +3279,46 @@
       const buildX = isFemale ? .88 : 1.06;
       const buildY = isFemale ? .98 : 1.02;
       const walking = f.state === 'move' || f.moving;
+      // Glossy arena floor reflection & ambient-occlusion contact shadow.
+      const heightRatio = Math.max(.35, 1 - Math.max(0, FLOOR - f.y) / 260);
+      ctx.save();
+      ctx.globalAlpha = .26 * heightRatio;
+      const reflGrad = ctx.createRadialGradient(f.x, FLOOR + 14, 6, f.x, FLOOR + 14, 64 * heightRatio);
+      reflGrad.addColorStop(0, m.glow); reflGrad.addColorStop(.55, 'rgba(18,22,44,.45)'); reflGrad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = reflGrad;
+      ctx.beginPath(); ctx.ellipse(f.x, FLOOR + 14, 64 * heightRatio, 16 * heightRatio, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = .52 * heightRatio; ctx.fillStyle = '#040610';
+      ctx.beginPath(); ctx.ellipse(f.x, FLOOR + 5, 42 * heightRatio, 9 * heightRatio, 0, 0, Math.PI * 2); ctx.fill();
+      // Subtle Super-ready energy aura or Expended crimson warning pulse.
+      if (f.expended) {
+        ctx.globalAlpha = .16 + .08 * Math.sin(t * 14);
+        ctx.strokeStyle = '#ff4d73'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.ellipse(f.x, f.y - 88, 44, 78, 0, 0, Math.PI * 2); ctx.stroke();
+      } else if (f.super >= 100) {
+        const lv = Math.floor(f.super / 100);
+        ctx.globalAlpha = (.08 + lv * .045) + .04 * Math.sin(t * 10);
+        const aura = ctx.createRadialGradient(f.x, f.y - 88, 12, f.x, f.y - 88, 72 + lv * 10);
+        aura.addColorStop(0, m.glow); aura.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = aura;
+        ctx.beginPath(); ctx.ellipse(f.x, f.y - 88, 56 + lv * 8, 92 + lv * 6, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      // SF6-style street-art paint splash burst during Drive Impact, EX Specials & Super Arts.
+      if (f.attack && (f.attack.family === 'super' || f.attack.kind === 'driveImpact' || f.attack.ex)) {
+        const sp = Math.min(1, f.attack.elapsed / Math.max(.08, f.attack.wind + f.attack.active));
+        const splashCol = f.attack.kind === 'driveImpact' ? '#ff9d3b' : m.glow;
+        ctx.globalAlpha = (1 - sp * .65) * .62;
+        ctx.strokeStyle = splashCol; ctx.shadowColor = splashCol; ctx.shadowBlur = 22;
+        ctx.lineWidth = 5; ctx.lineCap = 'round';
+        for (let i = 0; i < 6; i++) {
+          const ang = (i / 6) * Math.PI * 2 + t * 4.5;
+          const r1 = 32 + sp * 28, r2 = 64 + sp * 56;
+          ctx.beginPath();
+          ctx.moveTo(f.x + Math.cos(ang) * r1, f.y - 86 + Math.sin(ang) * r1 * .75);
+          ctx.lineTo(f.x + Math.cos(ang) * r2, f.y - 86 + Math.sin(ang) * r2 * .75);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
       const airborne = f.y < FLOOR - 2;
       const phase = t * (f.type === 'rook' ? 10.5 : 12.5) + (f.isPlayer ? 0 : .8);
       const bob = !airborne ? (walking ? Math.sin(phase * 2) * -2.1 : Math.sin(t * 2.7 + (f.isPlayer ? 0 : 1)) * -1.5) : 0;
@@ -3302,6 +3574,49 @@
       ctx.save(); ctx.globalAlpha = .75; ctx.strokeStyle = m.accent; ctx.lineWidth = 4.5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-12,-104); ctx.lineTo(13,-81); ctx.stroke(); ctx.restore();
       ctx.save(); ctx.globalAlpha = .36; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.7; ctx.beginPath(); ctx.moveTo(-20,-103); ctx.lineTo(-26,-84); ctx.stroke(); ctx.restore();
       ctx.save(); ctx.globalAlpha = .24; ctx.strokeStyle = '#09101b'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(-18,-74); ctx.quadraticCurveTo(-2,-69,15,-77); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-13,-111); ctx.quadraticCurveTo(2,-115,16,-108); ctx.stroke(); ctx.restore();
+      // Street Fighter 6–style signature costume details & neon rim lighting per fighter.
+      ctx.save();
+      if (f.type === 'ryu') {
+        // Open karate gi V-neck showing sculpted chest, plus knotted black belt with flowing tails.
+        ctx.fillStyle = m.skin; ctx.beginPath(); ctx.moveTo(-2,-115); ctx.lineTo(14,-113); ctx.lineTo(18,-92); ctx.lineTo(5,-96); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = 'rgba(70,35,28,.45)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(6,-107); ctx.lineTo(13,-100); ctx.stroke();
+        ctx.fillStyle = '#151822'; ctx.fillRect(-16, -67, 36, 7);
+        ctx.strokeStyle = '#151822'; ctx.lineWidth = 4.5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(14,-63); ctx.quadraticCurveTo(20 + Math.sin(t * 7) * 5, -50, 14 + Math.sin(t * 7) * 8, -38); ctx.stroke();
+      } else if (f.type === 'akuma') {
+        // Iconic crimson prayer beads necklace & dark Satsui no Hado wisps.
+        for (let b = 0; b < 7; b++) {
+          const bx = -13 + b * 5.2, by = -109 + Math.sin((b / 6) * Math.PI) * 11;
+          ctx.fillStyle = '#8b162a'; ctx.beginPath(); ctx.arc(bx, by, 4.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#ff4b66'; ctx.beginPath(); ctx.arc(bx - 1, by - 1, 1.5, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#09070e'; ctx.lineWidth = 1.2; ctx.stroke();
+        }
+        ctx.fillStyle = '#2d1c1c'; ctx.fillRect(-15, -67, 35, 6);
+      } else if (f.type === 'cammy') {
+        // Cropped tactical jacket with athletic midriff & crimson Delta Red chest harness.
+        ctx.fillStyle = m.skin; ctx.beginPath(); ctx.moveTo(-10,-75); ctx.lineTo(18,-75); ctx.lineTo(16,-60); ctx.lineTo(-10,-61); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#ff4f6d'; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(-14,-108); ctx.lineTo(18,-78); ctx.moveTo(16,-108); ctx.lineTo(-12,-78); ctx.stroke();
+        ctx.fillStyle = '#d7e8ff'; ctx.fillRect(6, -104, 10, 3);
+      } else if (f.type === 'juri') {
+        // Spider-web cropped harness & glowing purple Feng Shui chest core.
+        ctx.fillStyle = m.skin; ctx.beginPath(); ctx.moveTo(-11,-77); ctx.lineTo(18,-77); ctx.lineTo(16,-61); ctx.lineTo(-11,-61); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#ff48b8'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(-12,-110); ctx.lineTo(6,-88); ctx.lineTo(18,-108); ctx.stroke();
+        ctx.fillStyle = '#df5cff'; ctx.shadowColor = '#df5cff'; ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.arc(7, -89, 4.2, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+      } else if (f.type === 'chunli') {
+        // Royal-blue qipao gold brocade trim & flowing white waist sash.
+        ctx.strokeStyle = '#ffd86b'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(-14,-111); ctx.lineTo(16,-109); ctx.lineTo(22,-80); ctx.lineTo(-13,-80); ctx.stroke();
+        ctx.fillStyle = '#f2f6ff'; ctx.fillRect(-15, -67, 35, 6);
+        ctx.strokeStyle = '#f2f6ff'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(-12,-63); ctx.quadraticCurveTo(-22 - Math.sin(t * 6) * 5, -48, -18 - Math.sin(t * 6) * 9, -32); ctx.stroke();
+      }
+      // Crisp SF6 neon rim light along the front silhouette edge.
+      ctx.globalAlpha = .55; ctx.strokeStyle = m.glow; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(14,-113); ctx.quadraticCurveTo(28,-94,21,-62); ctx.stroke();
+      ctx.restore();
       const belt = ctx.createLinearGradient(0, -67, 0, -56); belt.addColorStop(0, '#35435b'); belt.addColorStop(.48, '#101526'); belt.addColorStop(1, '#060a14');
       ctx.fillStyle = belt; roundedRect(ctx, -20,-66,41,9,2); ctx.fill();
       const buckle = ctx.createLinearGradient(-4,-67,8,-57); buckle.addColorStop(0, shadeColor(m.accent,.34)); buckle.addColorStop(.5,m.accent); buckle.addColorStop(1,shadeColor(m.accent,-.3));
