@@ -1083,8 +1083,12 @@
     let lastTime = 0;
     let hudClock = 0;
     let clock = 0;
+    const HITBOX_STEP = 1 / 12;
+    let hitboxClock = 0;
     let roundEndedByTime = false;
     let winner = null;
+    let victoryTimer = 0;
+    let victoryBannerText = '';
     let p1Rounds = 0, p2Rounds = 0, currentRound = 1;
     const STAGES = [
       { id: 'suzaku', name: 'SUZAKU CASTLE' },
@@ -2256,6 +2260,20 @@
     function update(dt) {
       clock += dt;
       if (shake > 0) shake = Math.max(0, shake - dt * 29);
+      if (state === 'victory') {
+        victoryTimer = Math.max(0, victoryTimer - dt);
+        if (winner) {
+          cameraX += (winner.x - cameraX) * Math.min(1, dt * 5);
+          cameraZoom += (1.42 - cameraZoom) * Math.min(1, dt * 4);
+          if (Math.random() < dt * 7) emitBurst(winner.x + (Math.random() - .5) * 90, winner.y - 60 - Math.random() * 110, '#ffe985', 6);
+        }
+        updateEffects(dt);
+        if (victoryTimer <= 0) {
+          state = 'over';
+          overScreen.hidden = false;
+        }
+        return;
+      }
       if (state !== 'fight') { updateEffects(dt); return; }
       if (intro > 0) intro = Math.max(0, intro - dt);
       const locked = intro > 0;
@@ -2280,6 +2298,7 @@
       const firstUpdate = gameMode === 'online' && onlineLocalSlot === 1
         ? [[rival, player, remote], [player, rival, human]]
         : [[player, rival, human], [rival, player, remote]];
+      updateHitboxes(dt);
       for (const [fighter, target, input] of firstUpdate) {
         updateFighter(fighter, target, input, dt);
         if (state !== 'fight') { updateEffects(dt); return; }
@@ -2323,6 +2342,55 @@
         }
       }
       return { axis, block: false, crouch: false };
+    }
+    function computeHurtbox(f) {
+      if (!f) return null;
+      const h = f.crouching ? 118 : 172;
+      const w = 62;
+      return { x: f.x - w / 2, y: f.y - h, w, h };
+    }
+    function computeBodyHitbox(f) {
+      if (!f || !f.attack) return null;
+      const a = f.attack;
+      if (a.elapsed < a.wind || a.elapsed > a.wind + a.active) return null;
+      const dir = f.facing || 1;
+      const prog = Math.min(1, Math.max(0, (a.elapsed - a.wind) / Math.max(.01, a.active)));
+      const extend = Math.sin(prog * Math.PI);
+      const reach = (a.range || 110) * (.55 + .45 * extend);
+      // Position hitbox directly on the striking body part (fist, elbow, foot, uppercut fist, tornado kick, grab hands).
+      let limbY = f.y - (f.crouching ? 52 : 108);
+      let boxW = Math.max(48, reach * .58);
+      let boxH = 54;
+      if (a.family === 'kick') {
+        limbY = f.y - (f.crouching ? 24 : a.overhead ? 74 : 92);
+        boxH = 52;
+      } else if (a.family === 'uppercut') {
+        limbY = f.y - 125 - extend * 70;
+        boxW = 72; boxH = 110;
+      } else if (a.family === 'tornado') {
+        limbY = f.y - 84;
+        boxW = Math.max(90, a.range * .85); boxH = 74;
+        return { x: f.x - boxW / 2, y: limbY - boxH / 2, w: boxW, h: boxH };
+      } else if (a.kind === 'grab') {
+        limbY = f.y - 96;
+        boxW = a.range; boxH = 68;
+      } else if (a.superLevel || a.kind === 'driveImpact') {
+        limbY = f.y - 96;
+        boxW = Math.max(84, reach * .72); boxH = 118;
+      }
+      const x = dir > 0 ? f.x + reach - boxW * .75 : f.x - reach - boxW * .25;
+      return { x, y: limbY - boxH / 2, w: boxW, h: boxH };
+    }
+    function boxesOverlap(a, b) {
+      if (!a || !b) return false;
+      return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+    }
+    function updateHitboxes(dt) {
+      hitboxClock += dt;
+      if (hitboxClock < HITBOX_STEP && player?.hurtBox && rival?.hurtBox) return;
+      hitboxClock %= HITBOX_STEP;
+      if (player) { player.hurtBox = computeHurtbox(player); player.attackBox = computeBodyHitbox(player); }
+      if (rival) { rival.hurtBox = computeHurtbox(rival); rival.attackBox = computeBodyHitbox(rival); }
     }
     function updateFighter(f, target, input, dt) {
       if (f.isTrainingDummy) {
@@ -2477,10 +2545,9 @@
           const interval = a.active / totalHits;
           const readyForHit = totalHits === 1 ? !a.hit : (hitsDone < totalHits && a.elapsed >= hitAt + hitsDone * interval);
           if (readyForHit) {
-            const dx = target.x - f.x;
-            const verticalRange = a.antiAir || a.superLevel ? 320 : a.overhead ? 280 : 154;
             const grabTargetGrounded = a.kind !== 'grab' || (target.y >= FLOOR - 1 && target.vy >= 0 && !target.throwPhase);
-            if (grabTargetGrounded && Math.abs(dx) <= a.range && Math.abs(target.y - f.y) < verticalRange && Math.sign(dx || f.facing) === f.facing) {
+            const hitboxConnects = boxesOverlap(f.attackBox || computeBodyHitbox(f), target.hurtBox || computeHurtbox(target));
+            if (grabTargetGrounded && hitboxConnects) {
               a.hitsDone = hitsDone + 1;
               a.hit = a.hitsDone >= totalHits;
               const isFinalHit = a.hitsDone >= totalHits;
@@ -2732,7 +2799,13 @@
         target.throwPhase = null; target.throwTime = 0; target.throwOwner = null; target.throwKnockoutPending = false;
       }
       const isSuperHit = move.family === 'super' || move.kind === 'super' || move.kind === 'super1' || move.kind === 'super2' || move.kind === 'super3';
-      const scaledDamage = Math.max(1, move.damage * (isSuperHit ? 1 : comboDamageMultiplier(priorHits)) * (attacker.fengShuiTime > 0 ? 1.25 : 1));
+      let scaledDamage = Math.max(1, move.damage * (isSuperHit ? 1 : comboDamageMultiplier(priorHits)) * (attacker.fengShuiTime > 0 ? 1.25 : 1));
+      if (isSuperHit) {
+        const superCap = MAX_HEALTH * 0.5;
+        const dealtSoFar = attacker.attack?.superDamageDealt || 0;
+        scaledDamage = Math.min(scaledDamage, Math.max(0, superCap - dealtSoFar));
+        if (attacker.attack) attacker.attack.superDamageDealt = dealtSoFar + scaledDamage;
+      }
       target.health = Math.max(0, target.health - scaledDamage);
       const isGrab = move.kind === 'grab';
       const knockdown = Boolean(!driveImpactStun && (move.knockdown || isGrab));
@@ -2844,17 +2917,28 @@
         }
       }
       winner = roundWinner;
-      state = 'over'; keys.clear(); showTouch(false); document.getElementById('pause-button').hidden = true; botToggleButton.hidden = true; controlsButton.hidden = true; controlsScreen.hidden = true;
+      const winName = winner === player
+        ? (currentUsername || player.meta.name)
+        : winner === rival
+          ? (gameMode === 'online' ? (onlineOpponentName || rival.meta.name) : rival.meta.name)
+          : 'DRAW';
+      victoryBannerText = winner ? `${winName} WINS` : 'DRAW GAME';
+      victoryTimer = 2.0;
+      if (winner) {
+        winner.attack = null; winner.stun = 0; winner.vx = 0; winner.vy = 0; winner.state = 'victory';
+        emitBurst(winner.x, winner.y - 120, '#ffe985', 30);
+      }
+      state = 'victory'; keys.clear(); showTouch(false); document.getElementById('pause-button').hidden = true; botToggleButton.hidden = true; controlsButton.hidden = true; controlsScreen.hidden = true;
       document.getElementById('resume-button').hidden = false;
       document.getElementById('pause-rematch').hidden = gameMode === 'online';
       document.getElementById('pause-menu').textContent = 'TITLE';
-      document.getElementById('result-title').textContent = timeout ? 'TIME' : 'KNOCKOUT';
-      document.getElementById('result-eyebrow').textContent = gameMode === 'online' ? 'PRIVATE ROOM · MATCH COMPLETE' : timeout ? 'RING ZERO · TIME EXPIRED' : 'RING ZERO · MATCH COMPLETE';
-      document.getElementById('result-copy').textContent = gameMode === 'online'
-        ? winner === player ? `VICTORY · ${winner.meta.name} takes the night.` : winner === rival ? `DEFEAT · ${winner.meta.name} takes the night.` : 'A draw. The room is still open.'
-        : winner ? `${winner.meta.name} takes the night.` : 'A draw. The ring belongs to nobody.';
+      document.getElementById('result-title').textContent = victoryBannerText;
+      document.getElementById('result-eyebrow').textContent = `${currentStage.name} · SET COMPLETE (${p1Rounds} - ${p2Rounds})`;
+      document.getElementById('result-copy').textContent = winner
+        ? `${winName} (${winner.meta.name}) wins the Best of 3 set!`
+        : 'A draw. The ring belongs to nobody.';
       document.getElementById('rematch-button').disabled = false;
-      overScreen.hidden = false; updateHud();
+      updateHud();
       if (gameMode === 'online' && notifyServer) {
         const winnerSlot = winner === player ? onlineLocalSlot : winner === rival ? 1 - onlineLocalSlot : null;
         sendOnlineMessage({ type: 'result', winnerSlot, timeout });
@@ -2871,9 +2955,9 @@
     function updateHud() {
       if (!player || !rival) return;
       document.getElementById('p1-name').textContent = currentUsername || 'PLAYER';
-      document.getElementById('p1-tag').textContent = player.meta.name;
+      document.getElementById('p1-tag').textContent = `${player.meta.name}  ${p1Rounds >= 1 ? '★' : '☆'}${p1Rounds >= 2 ? '★' : '☆'}`;
       document.getElementById('p2-name').textContent = gameMode === 'online' ? (onlineOpponentName || 'OPPONENT') : (!rival.isTrainingDummy ? 'CPU BOT' : 'DUMMY');
-      document.getElementById('p2-tag').textContent = rival.meta.name;
+      document.getElementById('p2-tag').textContent = `${p2Rounds >= 1 ? '★' : '☆'}${p2Rounds >= 2 ? '★' : '☆'}  ${rival.meta.name}`;
       document.getElementById('p1-health').style.width = `${player.health / MAX_HEALTH * 100}%`;
       document.getElementById('p2-health').style.width = `${rival.health / MAX_HEALTH * 100}%`;
       document.getElementById('p1-drive').style.width = `${player.drive}%`;
@@ -3290,6 +3374,14 @@
       ctx.globalAlpha = .52 * heightRatio; ctx.fillStyle = '#040610';
       ctx.beginPath(); ctx.ellipse(f.x, FLOOR + 5, 42 * heightRatio, 9 * heightRatio, 0, 0, Math.PI * 2); ctx.fill();
       // Subtle Super-ready energy aura or Expended crimson warning pulse.
+      if (f.state === 'victory') {
+        ctx.save();
+        const beam = ctx.createLinearGradient(f.x, 0, f.x, FLOOR + 10);
+        beam.addColorStop(0, 'rgba(255,233,133,.36)'); beam.addColorStop(1, 'rgba(255,233,133,0)');
+        ctx.fillStyle = beam;
+        ctx.beginPath(); ctx.moveTo(f.x - 28, 0); ctx.lineTo(f.x + 28, 0); ctx.lineTo(f.x + 95, FLOOR + 10); ctx.lineTo(f.x - 95, FLOOR + 10); ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
       if (f.expended) {
         ctx.globalAlpha = .16 + .08 * Math.sin(t * 14);
         ctx.strokeStyle = '#ff4d73'; ctx.lineWidth = 2.5;
@@ -3965,13 +4057,28 @@
       }
     }
     function drawAnnouncer() {
+      if (state === 'victory' && victoryBannerText) {
+        ctx.save(); ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(5,7,18,.76)'; ctx.fillRect(0, 250, W, 132);
+        ctx.fillStyle = '#ffe985'; ctx.font = '900 13px system-ui, sans-serif'; ctx.letterSpacing = '6px';
+        ctx.fillText(`SET COMPLETE · ${p1Rounds} - ${p2Rounds}`, 640, 290);
+        ctx.font = '1000 48px system-ui, sans-serif'; ctx.letterSpacing = '5px';
+        ctx.shadowColor = '#ffe985'; ctx.shadowBlur = 24; ctx.fillStyle = '#ffffff';
+        ctx.fillText(victoryBannerText, 640, 348); ctx.shadowBlur = 0; ctx.restore();
+        return;
+      }
       if (state !== 'fight' || intro <= 0) return;
       const round = intro > 1.05;
       const alpha = Math.min(1, (round ? (1.85-intro)*3 : intro*2.8));
+      const roundText = currentRound >= 3 ? 'FINAL ROUND' : `ROUND ${currentRound}`;
       ctx.save(); ctx.globalAlpha = Math.max(.15, Math.min(1, alpha)); ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(5,7,18,.7)'; ctx.fillRect(0, 263, W, 116);
-      ctx.fillStyle = 'rgba(210,226,255,.5)'; ctx.font = '900 11px system-ui, sans-serif'; ctx.letterSpacing = '5px'; ctx.fillText(round ? (gameMode === 'training' ? 'RING ZERO · FREE PRACTICE' : 'RING ZERO · PRIVATE ROOM') : (gameMode === 'training' ? 'TRAINING MODE' : 'ONLINE MATCH'), 640, 300);
-      ctx.font = '1000 43px system-ui, sans-serif'; ctx.letterSpacing = '5px'; ctx.shadowColor = '#60ebf3'; ctx.shadowBlur = round ? 0 : 20; ctx.fillStyle = round ? '#f4f3ff' : '#6bf0f2'; ctx.fillText(round ? 'TAKE YOUR MARK' : (gameMode === 'training' ? 'PRACTICE!' : 'FIGHT!'), 640, 350); ctx.shadowBlur = 0; ctx.restore();
+      ctx.fillStyle = 'rgba(5,7,18,.72)'; ctx.fillRect(0, 263, W, 116);
+      ctx.fillStyle = 'rgba(210,226,255,.62)'; ctx.font = '900 12px system-ui, sans-serif'; ctx.letterSpacing = '5px';
+      ctx.fillText(round ? `${currentStage.name} · BEST OF 3` : roundText, 640, 300);
+      ctx.font = '1000 46px system-ui, sans-serif'; ctx.letterSpacing = '5px';
+      ctx.shadowColor = round ? '#ffe985' : '#60ebf3'; ctx.shadowBlur = 22;
+      ctx.fillStyle = round ? '#fff7d6' : '#6bf0f2';
+      ctx.fillText(round ? roundText : 'FIGHT!', 640, 352); ctx.shadowBlur = 0; ctx.restore();
     }
     function draw() {
       ctx.save();
